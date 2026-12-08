@@ -1,4 +1,5 @@
 *.pdf
+!Salihu-equal-covariance.pdf
 *.aux
 *.log
 *.bbl

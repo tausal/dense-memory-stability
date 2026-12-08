@@ -4,11 +4,17 @@ Manuscript, simulation code, data and a Lean check for a study of strict
 one-spin stability of stored patterns in the dense associative memory
 E(s) = −Σ_μ (s·ξ^μ)^p, p odd, under the exact energy-flip rule.
 
+**Read the paper:** [paper/Salihu-equal-covariance.pdf](paper/Salihu-equal-covariance.pdf).
+It is a preprint and has not been peer reviewed. The date on its first
+page is the date of the build; the PDF is rebuilt from `paper/main.tex`
+whenever the manuscript changes.
+
 ## Contents
 
 | Path | What it is |
 |---|---|
-| `paper/main.tex`, `paper/references.bib` | The manuscript (amsart). |
+| `paper/Salihu-equal-covariance.pdf` | The manuscript, built from the source below. |
+| `paper/main.tex`, `paper/references.bib` | The manuscript source (amsart). |
 | `paper/simulation-supplement.zip` | The archive cited in the paper: scripts, CSV data and reproduction commands. |
 | `formal/simulate_threshold_reversal.py` | Exact integer one-spin costs for the iid, shuffled-block and moment-matched mixture laws (Figure 1). |
 | `formal/simulate_noisy_cue.py` | One synchronous pass from a corrupted cue (Figure 2). |
@@ -17,7 +23,7 @@ E(s) = −Σ_μ (s·ξ^μ)^p, p odd, under the exact energy-flip rule.
 | `formal/simulate_stability.py` | Snapshot sampler and an earlier iid/shuffled-block comparison. |
 | `formal/figures/` | Figures and the raw counts behind them. |
 | `formal/ShuffleVariance.lean`, `formal/lean-toolchain` | Lean 4 check of the orbit-variance identity behind the tensor projection lemma. |
-| `formal/README.md` | Working notes with the full derivations. Their theorem numbering follows an earlier draft, not the manuscript. |
+| `formal/README.md` | Overview of the simulation scripts and the Lean check. |
 
 ## Building the paper
 
