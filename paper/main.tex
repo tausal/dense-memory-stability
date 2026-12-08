@@ -47,22 +47,24 @@
 \begin{abstract}
 We study strict one-spin stability of stored patterns in the dense
 associative memory $E(s)=-\sum_\mu(s\cdot\xi^\mu)^p$, $p$ odd, under the
-exact energy-flip rule. For $p=3$ and iid fair patterns, a typical
-stored pattern is a strict fixed point with probability tending to one
-when $P\sim N^2/(c\log N)$ with $c>6$, and has an energy-lowering flip
-when $c<6$; every stored pattern is a strict fixed point when $c>18$.
-When each pattern's total spin is of order $N^{3/4}$, the threshold
-depends on the target's magnetization. For critical Curie--Weiss
-patterns the limiting probability that a typical pattern is stable is
-an explicit continuous function of $c$, positive exactly when $c>6$.
-We construct two coordinate-exchangeable laws with identical means and
-covariance matrices whose typical-stability ordering reverses between
-$c=30$ and $c=10$, as simulations up to $N=512$ confirm. The reversal
-persists, in a window that shrinks in ratio, for exact recovery in one
-pass from a cue with a fixed fraction of flipped spins; simulations show it at
-$10\%$ and $20\%$ corruption, while the mean bit error rate does not
-reverse. A block forced on the same sites in every pattern lowers the
-scale to $N^{(p-1)/2}/\log N$.
+exact energy-flip rule, and ask whether the covariance of the pattern
+law determines it. It does not. For $p=3$ and $P\sim N^2/(c\log N)$ we
+construct two coordinate-exchangeable laws with identical means and
+covariance matrices such that a typical pattern of the first is stable
+more often at $c=30$ and one of the second at $c=10$, as simulations up
+to $N=512$ confirm. For the laws we treat, mixtures of fair spins with
+blocks of $+1$ spins of size of order $N^{3/4}$ on uniformly random
+sites, and critical Curie--Weiss patterns, a pattern's total spin on
+the scale $N^{3/4}$ changes its stability constant but not the scale. For iid
+fair patterns we prove the constant $6$ for the exact rule, with a
+matching converse, and stability of every stored pattern for $c>18$.
+For critical Curie--Weiss patterns the limiting probability that a
+typical pattern is stable is an explicit continuous function of $c$,
+positive exactly when $c>6$, while some stored pattern fails at every
+$c$. The reversal persists, in a window that shrinks in ratio, for
+exact recovery in one pass from a cue with a fixed fraction of flipped
+spins; the mean bit error rate does not reverse. A block on the same
+sites in every pattern lowers the scale to $N^{(p-1)/2}/\log N$.
 \end{abstract}
 
 \maketitle
@@ -180,23 +182,30 @@ of $\mathcal L_1$, and its large-block targets fail earlier
 \Cref{thm:intro-sharp,thm:intro-cw,thm:intro-reversal} are the case
 $p=3$ of \cref{thm:sharp,thm:cw}, which hold for every fixed odd $p\ge3$
 with thresholds $P\sim N^{p-1}/(2C_p\log N)$ for a Gaussian moment
-$C_p$ of order $2(p-1)$. Three further results use the same estimates.
-For whole-codebook stability, \cref{prop:whole} gives the sufficient
-constants $c>18$ for iid patterns and $c>60$ for the shuffled block law
-at $p=3$. A codebook of $\mathcal L_2^{(2)}$ contains about
-$\theta_{N,2}P$ large-block targets, hence at least one with
-probability tending to one, so for $60<c<182$ the shuffled block
-codebook is whole-codebook stable with probability tending to one and
-the covariance-matched one is not: the reversal is specific to typical
-stability. For one synchronous pass of
-\eqref{eq:update} from a cue with $\lfloor\rho N\rfloor$ uniformly chosen
-spins flipped, \cref{cor:cue} gives exact-recovery thresholds in which
-the target amplitude $z$ becomes $(1-2\rho)z$ and the signal
-$(1-2\rho)^{p-1}$; the reversal persists for every $\rho<1/2$, in a
-window that narrows in ratio as $\rho$ grows. Finally, a block forced on the
-\emph{same} sites in every pattern lowers the scale to
-$N^{(p-1)/2}/\log N$ (\cref{thm:fixed-block}), so equal moments can
-also hide a change of scale (\cref{thm:scalar-limits}).
+$C_p$ of order $2(p-1)$. Further results use the same estimates; the
+constants are for $p=3$.
+\begin{itemize}
+\item \emph{Whole codebook.} \Cref{prop:whole} gives stability of
+every stored pattern for $c>18$ (iid) and $c>60$ (shuffled block). A
+codebook of $\mathcal L_2^{(2)}$ contains about $\theta_{N,2}P$
+large-block targets, hence at least one with probability tending to
+one, and fails for $c<182$. So for $60<c<182$ the shuffled block
+codebook is whole-codebook stable and the covariance-matched one is
+not: the reversal is specific to typical stability.
+\item \emph{Curie--Weiss codebooks.} Some stored pattern fails at every
+$c$ (\cref{cor:cw-whole}), although typical stability has a positive
+limit for every $c>6$.
+\item \emph{Corrupted cue.} For one synchronous pass of
+\eqref{eq:update} from a cue with $\lfloor\rho N\rfloor$ uniformly
+chosen spins flipped, \cref{cor:cue} gives exact-recovery thresholds in
+which the target amplitude $z$ becomes $(1-2\rho)z$ and the signal
+$(1-2\rho)^{p-1}$. The reversal persists for every $\rho<1/2$, in a
+window that narrows in ratio as $\rho$ grows.
+\item \emph{Fixed sites.} A block forced on the \emph{same} sites in
+every pattern lowers the scale to $N^{(p-1)/2}/\log N$
+(\cref{thm:fixed-block}), so equal moments can also hide a change of
+scale (\cref{thm:scalar-limits}).
+\end{itemize}
 
 Blocks of size $N^{3/4}$ are the case in which the magnetization
 changes the constant but not the scale. Blocks of size $N^a$ give a
@@ -460,6 +469,8 @@ thresholds of types with positive limiting mass, the limiting
 typical-stability probability is $\nu(\{z:2\alpha C_p(z)<1\})$.
 \end{theorem}
 
+In the notation of the introduction, $P\sim N^{p-1}/(c\log N)$, so
+$\alpha=1/c$ and the threshold $2\alpha C_p(z)=1$ reads $c=2C_p(z)$.
 For $p=3$, $C(z)=C_3(z)=\E[3+6(zB)^2+(zB)^4]$; the iid and shuffled
 block constants $C_3(0)=3$ and $C_3(1)=10$ give \cref{thm:intro-sharp}.
 For general odd $p$ these are $(2p-3)!!$ and $\E[(1+G)^{2(p-1)}]$, equal
@@ -721,10 +732,11 @@ largest rescaled magnetization among the $P$ stored patterns is
 therefore $(12(p-1)\log N)^{1/4}(1+o_{\Pr}(1))$, which lies in the
 range above. Since $C_p^{\mathrm{CW}}(z)\sim\E[B^{2(p-1)}]z^{2(p-1)}$, a
 union bound of the kind in \cref{prop:whole} suggests whole-codebook
-stability only at loads of order $N^{p-1}/(\log N)^{(p+1)/2}$, and the
-argument of part (2) suggests failure at every load of order
-$N^{p-1}/\log N$. We prove neither: both need the estimates of
-\cref{thm:cw} for targets whose magnetization grows with $N$.
+stability only at loads of order $N^{p-1}/(\log N)^{(p+1)/2}$. We do
+not prove this: it needs the estimates of \cref{thm:cw} for targets
+whose magnetization grows with $N$. Failure at every load of order
+$N^{p-1}/\log N$ needs only targets of fixed magnetization, and
+\cref{cor:cw-whole} proves it.
 \end{remark}
 
 \begin{corollary}[One pass from a corrupted cue]\label{cor:cue}
@@ -789,29 +801,39 @@ $(\sigma^D_i)^2=\sum_jw_p(q^D_j-\eps_ix_{ji})^2=(C_p(az)+o_{\Pr}(1))L^2$
 uniformly in $i$.
 
 \emph{\Cref{lem:independent-sites}.} Set
-$Y_i=\sum_j(g_0g_j)x_{ji}b_j\one_{i\notin A_j}$. Conditional on $t$,
-$D$, the blocks, the competitor spins outside $I$ and the signs, the
-spins $u^j_i$ with $i\in I\setminus A_j$ are independent and fair, and
-the $b_j$ are fixed. So the $Y_i$ are independent and centred with
-variance $V_i=\sum_{j:i\notin A_j}b_j^2$, and the Berry--Esseen bound
-is unchanged. Conditional on the snapshots and $D$, $Z^D_i-Y_i$ is a
-signed sum in the fair signs $g_0g_j$ with the variance bound of that
-proof. So $\max_{i\in I}|Z^D_i-Y_i|\le L/\log N$ with probability
-tending to one.
+$Y_i=\sum_j(g_0g_j)x_{ji}b_j\one_{i\notin A_j}$ and
+$V_i=\sum_{j:i\notin A_j}b_j^2$ for $i\in I$. That lemma uses two
+conditionings, and both carry over because $D$ is independent of the
+codebook. First, conditional on $t$, $D$, the blocks, the competitor
+spins outside $I$ and the global signs, the $b_j$ and $V_i$ are fixed
+and the spins $u^j_i$ with $i\in I\setminus A_j$ are independent and
+fair. So the $Y_i$ are independent and centred with variance $V_i$,
+$V_i=(C_p(az)+o_{\Pr}(1))L^2$ uniformly by the dropped-square bound,
+and the Berry--Esseen bound is unchanged. Second, conditional on all
+snapshots and $D$, $Z^D_i-Y_i$ is a signed sum in the fair signs
+$g_0g_j$ with the variance bound of that proof, so
+$\max_{i\in I}|Z^D_i-Y_i|\le L/\log N$ with probability tending to
+one.
 
-\emph{Both directions.} Conditional on the snapshots and $D$, the
-one-sided form of \eqref{eq:two-sided} bounds the probability that
-some site has $w_p(N-2|D|-\eps_i)+Z^D_i\le0$ by
+\emph{Both directions.} Below threshold only the second conditioning
+is needed. Conditional on the snapshots and $D$, the one-sided form of
+\eqref{eq:two-sided} bounds the probability that some site has
+$w_p(N-2|D|-\eps_i)+Z^D_i\le0$ by
 $\sum_i\exp[-a^{2(p-1)}(1+O(1/N))/(2(\sigma^D_i)^2)]$. This is
 $N^{1-a^{2(p-1)}/(2\alpha C_p(az))+o(1)}$ on the event of
 \cref{lem:removal}, and it tends to zero when
-$2\alpha C_p(az)<a^{2(p-1)}$. In the other case, the Gaussian lower tail
-at $-(a^{p-1}+3L/\log N)/\sqrt{V_i}$ is
+$2\alpha C_p(az)<a^{2(p-1)}$. Above threshold both are used. Under the
+first conditioning the Gaussian lower tail at
+$-(a^{p-1}+3L/\log N)/\sqrt{V_i}$ is
 $N^{-a^{2(p-1)}/(2\alpha C_p(az))+o_{\Pr}(1)}$ uniformly, and the
-test-site argument of the proof of \cref{thm:sharp} gives a site of
-$I$ with $Y_i\le-a^{p-1}-3L/\log N$. There, on the approximation event,
-the left side of the identity above is negative, and that site is
-output wrongly.
+test-site argument of the proof of \cref{thm:sharp} gives, with
+probability tending to one, a site $i\in I$ with
+$Y_i\le-a^{p-1}-3L/\log N$. Under the second, the approximation event
+$\max_{i\in I}|Z^D_i-Y_i|\le L/\log N$ has probability tending to one.
+Both events therefore have unconditional probability tending to one,
+and so does their intersection. On it, at that site, the left side of
+the identity above is at most $a^{p-1}O(1/N)-2L/\log N<0$, since
+$L\asymp(\log N)^{-1/2}$, and the site is output wrongly.
 \end{proof}
 
 For the fraction of wrong output bits the proof gives only an upper
@@ -836,6 +858,13 @@ that is in general nonzero. Even $p$ is not covered here.
 %======================================================================
 \section{Equal moments with reversed stability ordering}\label{sec:reversal}
 %======================================================================
+
+This section proves \cref{thm:intro-reversal}: two laws with the same
+$M_r$, one with a single target type of amplitude $1$ and one mixing
+amplitudes $0$ and $2$, whose typical-stability ordering reverses
+between $c=30$ and $c=10$. It then extends the reversal to every odd
+$p$ and to a corrupted cue, shows that two moments cannot be matched at
+once within this family, and compares with simulations.
 
 \begin{proof}[Proof of \cref{thm:intro-reversal}]
 Let $F_{N,r}(b)$ be the $r$th normalized overlap moment of two
@@ -869,8 +898,10 @@ variances, and at $N=256$ the common off-diagonal covariance is
 $21/340\approx0.06176$. Every pattern has probability at most
 $2^{-(N-K)}$.
 
-\Cref{thm:sharp} gives $C(1)=10$ for $\mathcal L_1$, and $C(0)=3$ and
-$C(2)=3+352\theta_r$ for the two target types of the mixture; $C(2)$ is
+\Cref{thm:sharp} gives $C(1)=10$ for $\mathcal L_1$. In the mixture a
+competitor amplitude $B$ has $\E B^2=4\theta_r$ and $\E B^4=16\theta_r$
+in the limit, so the two target types have $C(0)=3$ and
+$C(2)=3+6\cdot4\,\E B^2+16\,\E B^4=3+352\theta_r$; $C(2)$ is
 $91$ for $r=2$ and approximately $52.64$ and $32.55$ for $r=4,6$, so
 $2C(2)>30$ in each case. At $\alpha=1/30$ the limiting stability is $1$
 for $\mathcal L_1$, since $30>20$, and $1-\theta_r$ for the mixture,
@@ -893,8 +924,7 @@ The reversal survives a corrupted cue. By \cref{cor:cue}, with
 $a=1-2\rho$, the $p=3$ thresholds in $c$ for exact one-pass recovery
 are $6/a^4$ for fair targets, $2(3+6a^2+a^4)/a^4$ for $\mathcal L_1$,
 and $2(3+96\theta_ra^2+256\theta_ra^4)/a^4$ for the large-block targets
-of $\mathcal L_2^{(r)}$, whose competitors have $\E B^2=4\theta_r$ and
-$\E B^4=16\theta_r$. Since $96\theta_r>6$ and $256\theta_r>1$ for
+of $\mathcal L_2^{(r)}$. Since $96\theta_r>6$ and $256\theta_r>1$ for
 $r\in\{2,4,6\}$, the three are strictly ordered for every $\rho<1/2$,
 and both orderings of \cref{thm:intro-reversal} hold at loads between
 successive thresholds. For odd $p$ the same follows from
@@ -1015,22 +1045,6 @@ fails and either law recovers exactly in at least $5\%$ of trials, the
 mixture has more wrong bits, because its large-block targets fail at
 many sites. The reversal concerns exact recovery, not the bit error
 rate.
-
-\paragraph{Code and data.}
-The archive \texttt{simulation-supplement.zip} contains the simulation scripts,
-reproduction commands, and per-stratum counts for the covariance and
-fourth-moment comparisons, both run with seed $20261207$ and $200$
-trials per size and stratum (\texttt{--moment 2} and
-\texttt{--moment 4}), and for the corrupted-cue comparison, run with
-seed $20261208$, exact recovery and corrected and wrong bit counts per
-stratum. A separate script computes the trial-variance approximation
-and the interpolated crossings from these files. The Curie--Weiss
-script, run with seed $20261210$ and $400$ trials per size, records
-each trial's target magnetization and stability at every load, and its
-own trial-variance approximation. The archive, the same files
-unpacked, the \LaTeX{} source and the Lean check are in the public
-repository
-\url{https://github.com/tausal/dense-memory-stability}.
 
 %======================================================================
 \section{Critical Curie--Weiss patterns}\label{sec:cw}
@@ -1155,6 +1169,59 @@ Truncating large $|z_N|$ and shrinking the excluded neighbourhood of the
 threshold gives the limit, its continuity, and its vanishing when
 $2\alpha(2p-3)!!\ge1$.
 \end{proof}
+
+Whole-codebook failure needs only targets of a fixed magnetization, and
+at the critical scale a codebook contains many of them.
+
+\begin{corollary}[Whole-codebook failure]\label{cor:cw-whole}
+Let $P\log N/N^{p-1}\to\alpha\in(0,\infty)$. In a critical Curie--Weiss
+codebook some stored pattern has a strictly energy-lowering flip with
+probability tending to one.
+\end{corollary}
+
+\begin{proof}
+Since $C_p^{\mathrm{CW}}$ is even, increasing in $|z|$ and unbounded,
+there is $z_0>0$ with $2\alpha C_p^{\mathrm{CW}}(z_0)>1$; put
+$J=[z_0,z_0+1]$. Let $B_{N,0},\dots,B_{N,P-1}$ be the rescaled latent
+means of the stored snapshots, as in the proof of \cref{thm:cw}. They
+are iid, converge in law to $\lambda$, which has a positive continuous
+density, and have bounded moments of every fixed order. So
+$\Prob(B_{N,j}\in J)\to\lambda(J)>0$, and some $B_{N,j}$ lies in $J$
+with probability tending to one; let $\mu$ be the least such index.
+The same moment bounds, Chebyshev's inequality and the latent tail give
+$\delta_N\to0$ and events $\mathcal E_N$ of probability tending to one,
+measurable with respect to the latent fields, on which $\mu$ exists,
+$\max_j|B_{N,j}|=O((\log N)^{1/4})$, and for every $m\le4(p-1)$ the
+empirical $m$th moment of $(B_{N,j})_{j\ne\mu}$ is within $\delta_N$
+of $\E B^m$; removing the single bounded entry $B_{N,\mu}$ changes these
+averages by $O(1/P)$.
+
+Conditional on the latent fields, the snapshots are independent, with
+independent coordinates of means $\eta_j$, and independent of the
+global signs. So $\xi^\mu$ is a target whose field lies in $J$, with
+competitors of fixed fields. The converse part of the proof of
+\cref{thm:cw} uses the competitor fields only through the average over
+$j\ne\mu$ of the conditional moments of the exterior overlaps and
+through $\max_j|\eta_j|$. By the moment expansion in that proof, with
+$\eta_j^2=N^{-1/2}B_{N,j}^2$, the conditional moment
+$N^{p-1}\E[b_j^2\mid t,B_{N,j}]$ is a polynomial of degree at most
+$2(p-1)$ in $B_{N,j}$, up to an error
+$O(N^{-1/2}(1+|B_{N,j}|)^{2(p-1)})$, whose coefficients converge,
+uniformly for bounded $z_N^{\rm out}$, to those of
+$\E_G[(z_N^{\rm out}B_{N,j}+G)^{2(p-1)}]$. On $\mathcal E_N$ the
+average over $j\ne\mu$ is therefore $C_p^{\mathrm{CW}}(z_N^{\rm
+out})+o(1)$ uniformly for bounded $z_N^{\rm out}$, and the other
+estimates of that proof hold uniformly. The
+target's rescaled sum is within $o_{\Pr}(1)$ of $B_{N,\mu}\in J$, so
+$2\alpha C_p^{\mathrm{CW}}(z_N)$ exceeds one by a fixed margin, and that
+converse gives $\xi^\mu$ a strictly energy-lowering flip with
+probability tending to one, uniformly over $\mathcal E_N$.
+\end{proof}
+
+On the critical scale the two notions thus separate completely:
+typical stability has a positive limit for every $c>6$, and
+whole-codebook stability fails at every $c$. \Cref{rem:cw-whole}
+suggests the smaller scale on which whole-codebook stability holds.
 
 Weak convergence of the rescaled magnetization alone does not give
 this conclusion for every exchangeable law. Add a mass $N^{-1/2}$ of a
@@ -1298,6 +1365,52 @@ with probability tending to one whenever $P=o(N^{p-1}/\log N)$. Since
 $\eps_N\to0$ this holds for a uniformly chosen stored pattern. The
 fixed-block instability is \cref{thm:fixed-block}.
 \end{proof}
+
+%======================================================================
+\section{Open problems}\label{sec:open}
+%======================================================================
+
+\begin{itemize}
+\item \emph{Whole-codebook constants.} \Cref{prop:whole} leaves a gap
+between failure below $2C_p(b)$ and stability above $2pC_p(z_*)$, for
+iid patterns between $c=6$ and $c=18$. A converse needs the dependence
+between targets that share competitors.
+\item \emph{Curie--Weiss codebooks.} Whole-codebook stability fails on
+the scale $N^{p-1}/\log N$ (\cref{cor:cw-whole}). The scale at which it
+holds, suggested in \cref{rem:cw-whole} to be
+$N^{p-1}/(\log N)^{(p+1)/2}$, needs the estimates of \cref{thm:cw} for
+targets whose magnetization grows with $N$.
+\item \emph{Other exchangeable laws.} The remark after \cref{thm:cw}
+shows that weak convergence of the rescaled magnetization does not
+determine the limit. Which further condition suffices is open, as is
+the claim that blocks of size $N^a$ give the iid constant for $a<3/4$
+and a smaller scale for $a>3/4$.
+\item \emph{Retrieval dynamics.} \Cref{cor:cue} covers one synchronous
+pass. Further passes, asynchronous dynamics and basins of attraction
+are not treated, nor a lower bound for the fraction of wrong bits.
+\item \emph{Even $p$.} \Cref{lem:sign} fails because the global signs
+cancel (\cref{rem:evenp}).
+\item \emph{Finite size.} For the block laws the observed transitions
+lie below both Gaussian approximations of \cref{sec:simulation}, most
+where the load is smallest. Lighter-than-Gaussian tails of sign sums
+point in this direction, but the size of the effect is not quantified.
+\end{itemize}
+
+\section*{Code and data}
+
+The archive \texttt{simulation-supplement.zip} contains the simulation
+scripts, reproduction commands, and per-stratum counts for the
+covariance and fourth-moment comparisons, both run with seed
+$20261207$ and $200$ trials per size and stratum (\texttt{--moment 2}
+and \texttt{--moment 4}), and for the corrupted-cue comparison, run
+with seed $20261208$, exact recovery and corrected and wrong bit counts
+per stratum. A separate script computes the trial-variance
+approximation and the interpolated crossings from these files. The
+Curie--Weiss script, run with seed $20261210$ and $400$ trials per
+size, records each trial's target magnetization and stability at every
+load, and its own trial-variance approximation. The archive, the same
+files unpacked, the \LaTeX{} source and the Lean check are in the
+public repository \url{https://github.com/tausal/dense-memory-stability}.
 
 \bibliographystyle{amsplain}
 \bibliography{references}
