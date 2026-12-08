@@ -9,15 +9,6 @@
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage[capitalize,nameinlink]{cleveref}
-\IfFileExists{simulation-supplement.zip}{%
-  \usepackage{attachfile2}
-  \newcommand{\SimulationSupplement}{%
-    \textattachfile[mimetype=application/zip,description={Simulation code and data}]%
-      {simulation-supplement.zip}{\texttt{simulation-supplement.zip}}}
-}{%
-  \newcommand{\SimulationSupplement}{\texttt{simulation-supplement.zip}}
-}
-
 \graphicspath{{../formal/figures/}}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -41,11 +32,10 @@
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\pto}{\xrightarrow{\ \Pr\ }}
 
-\title[Equal covariance and different stability thresholds]{Equal covariance, different fixed-point stability\\in cubic dense associative memory}
+\title[Equal covariance and different stability thresholds]{Equal covariance, different fixed-point stability\\in odd-degree dense associative memory}
 
 \author{Taulant Salihu}
-% \address{Affiliation}
-% \email{}
+\address{Independent researcher}
 
 \date{\today}
 
@@ -831,6 +821,9 @@ site by $N^{-a^{2(p-1)}/(2\alpha C_p(az))+o(1)}$, so the expected
 fraction of wrong bits tends to zero for every $\alpha$, on both sides
 of the threshold. We prove no lower bound for this fraction and do not
 treat loads of order $N^{p-1}$, where a nonzero limit is expected.
+\Cref{cor:cue} also says nothing about a second pass: after one pass
+the wrongly set sites depend on the codebook, so the new cue is not of
+the form assumed there, with $D$ independent of the codebook.
 
 \begin{remark}[Even $p$]\label{rem:evenp}
 For even $p$ the global signs cancel, $g^p=1$, so given the snapshots
@@ -1024,7 +1017,7 @@ many sites. The reversal concerns exact recovery, not the bit error
 rate.
 
 \paragraph{Code and data.}
-The archive \SimulationSupplement{} contains the simulation scripts,
+The archive \texttt{simulation-supplement.zip} contains the simulation scripts,
 reproduction commands, and per-stratum counts for the covariance and
 fourth-moment comparisons, both run with seed $20261207$ and $200$
 trials per size and stratum (\texttt{--moment 2} and
@@ -1034,8 +1027,9 @@ stratum. A separate script computes the trial-variance approximation
 and the interpolated crossings from these files. The Curie--Weiss
 script, run with seed $20261210$ and $400$ trials per size, records
 each trial's target magnetization and stability at every load, and its
-own trial-variance approximation. The same files, the \LaTeX{} source
-and the Lean check are in the public repository
+own trial-variance approximation. The archive, the same files
+unpacked, the \LaTeX{} source and the Lean check are in the public
+repository
 \url{https://github.com/tausal/dense-memory-stability}.
 
 %======================================================================
@@ -1166,8 +1160,9 @@ Weak convergence of the rescaled magnetization alone does not give
 this conclusion for every exchangeable law. Add a mass $N^{-1/2}$ of a
 signed all-plus pattern to the shuffled block law: the limiting
 rescaled magnetization is unchanged, but at the cubic critical scale
-order $N^{3/2}/\log N$ competitors have overlap of order $N^{3/4}$ with
-a typical block target. Their conditional variance at a fixed site is
+$P\asymp N^2/\log N$ there are of order $N^{3/2}/\log N$ all-plus
+competitors, each with overlap of order $N^{3/4}$ with a typical block
+target. Their conditional variance at a fixed site is
 of order $N^{1/2}/\log N$, so by Berry--Esseen a lowering flip occurs
 with probability at least $1/2-o(1)$, at loads where the block law alone
 is stable.

@@ -1,4 +1,4 @@
-# Equal covariance, different fixed-point stability in cubic dense associative memory
+# Equal covariance, different fixed-point stability in odd-degree dense associative memory
 
 Manuscript, simulation code, data and a Lean check for a study of strict
 one-spin stability of stored patterns in the dense associative memory
@@ -9,7 +9,7 @@ E(s) = −Σ_μ (s·ξ^μ)^p, p odd, under the exact energy-flip rule.
 | Path | What it is |
 |---|---|
 | `paper/main.tex`, `paper/references.bib` | The manuscript (amsart). |
-| `paper/simulation-supplement.zip` | The archive attached to the PDF: scripts, CSV data and reproduction commands. |
+| `paper/simulation-supplement.zip` | The archive cited in the paper: scripts, CSV data and reproduction commands. |
 | `formal/simulate_threshold_reversal.py` | Exact integer one-spin costs for the iid, shuffled-block and moment-matched mixture laws (Figure 1). |
 | `formal/simulate_noisy_cue.py` | One synchronous pass from a corrupted cue (Figure 2). |
 | `formal/simulate_curie_weiss.py` | Exact sampling and stability of critical Curie–Weiss codebooks (Figure 3). |
@@ -29,8 +29,7 @@ or, with Tectonic,
 
     tectonic -X compile main.tex
 
-The figures are read from `../formal/figures/`. If `simulation-supplement.zip`
-is present, it is embedded in the PDF.
+The figures are read from `../formal/figures/`.
 
 ## Reproducing the simulations
 
