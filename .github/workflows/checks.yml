@@ -1,0 +1,68 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r requirements.txt
+      - name: Editor type check
+        run: |
+          pip install pyright==1.1.414
+          pyright --pythonpath "$(which python)" formal paper
+      - name: Brute-force kernel tests
+        run: python -m pytest formal -q
+      - name: Supplement archive matches the repository
+        run: python paper/build_supplement.py --check
+      - name: Smoke run of every experiment at small sizes
+        working-directory: formal
+        run: |
+          out=$(mktemp -d)
+          python simulate_threshold_reversal.py --sizes 32 64 --trials 3 --jobs 2 --output "$out/reversal"
+          python simulate_noisy_cue.py --sizes 32 64 --trials 3 --jobs 2 --output "$out/cue"
+          python simulate_curie_weiss.py --sizes 32 64 --trials 3 --heuristic-trials 3 --jobs 2 --output "$out/cw"
+          python simulate_stability.py --sizes 32 --trials 3
+          python gaussian_heuristic.py "$out/reversal.csv" --trials 3 --jobs 2
+
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check the Lean files
+        working-directory: formal
+        run: |
+          lean ShuffleVariance.lean
+          lean FlipCost.lean
+
+  paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-base texlive-latex-recommended \
+            texlive-latex-extra texlive-fonts-recommended
+      - name: Build the manuscript
+        working-directory: paper
+        run: |
+          latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+          if grep -E "LaTeX Warning: (Reference|Citation) .* undefined" main.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manuscript
+          path: paper/main.pdf

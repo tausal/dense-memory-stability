@@ -10,16 +10,10 @@ import math
 
 import numpy as np
 
+from dense_memory import fields_by_load, snapshots
+
 
 LOAD_MULTIPLIERS = (0.75, 1.0, 1.5, 2.0, 3.0, 4.0)
-
-
-def snapshots(rng, count, sites, block_size):
-    spins = 2 * rng.integers(0, 2, size=(count, sites), dtype=np.int8) - 1
-    if block_size:
-        order = rng.random((count, sites)).argpartition(block_size - 1, axis=1)
-        spins[np.arange(count)[:, None], order[:, :block_size]] = 1
-    return spins
 
 
 def stored_loads(sites, moment_constant):
@@ -76,23 +70,13 @@ def predicted_stability(sites, moment_constant, block_size):
 def run(rng, sites, trials, moment_constant, block_size):
     loads = stored_loads(sites, moment_constant)
     stable = np.zeros(len(loads), dtype=int)
-    signal = sites**3 - (sites - 2)**3
     for _ in range(trials):
         target = snapshots(rng, 1, sites, block_size)[0]
-        competitors = snapshots(rng, loads[-1] - 1, sites, block_size)
-        products = (competitors * target).astype(np.int64)
-        overlaps = products.sum(axis=1)
-        signs = 2 * rng.integers(0, 2, size=len(overlaps), dtype=np.int64) - 1
-        weights = signs * (6 * overlaps**2 + 8)
-        offsets = 12 * signs * overlaps
-        interference = np.zeros(sites, dtype=np.int64)
-        start = 0
-        for index, load in enumerate(loads):
-            stop = load - 1
-            window = slice(start, stop)
-            interference += weights[window] @ products[window] - offsets[window].sum()
-            stable[index] += (signal + interference).min() > 0
-            start = stop
+        products = snapshots(rng, loads[-1] - 1, sites, block_size)
+        products *= target
+        signs = 2 * rng.integers(0, 2, size=len(products), dtype=np.int64) - 1
+        for index, cost in enumerate(fields_by_load(products, signs, loads)):
+            stable[index] += cost.min() > 0
     return stable
 
 

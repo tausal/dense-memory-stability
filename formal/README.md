@@ -13,12 +13,25 @@ The [simulation supplement](../paper/simulation-supplement.zip) includes the scr
 | Critical Curie–Weiss codebooks | [simulate_curie_weiss.py](simulate_curie_weiss.py) |
 | Gaussian approximation and observed median crossings for the block laws | [gaussian_heuristic.py](gaussian_heuristic.py) |
 
+The supplement is built from this directory by [build_supplement.py](../paper/build_supplement.py). The scripts were refactored after the paper's data was produced to share [dense_memory.py](dense_memory.py); on the same machine and versions they write the same CSV files as the original scripts, byte for byte, and with the versions in [requirements.txt](../requirements.txt) they reproduce every recorded count. Every script accepts `--jobs K` to run its independent tasks in K processes with the same output.
+
+## Shared code and tests
+
+[dense_memory.py](dense_memory.py) holds everything the experiments share. Its kernel, `fields_by_load`, computes the exact integer one-spin fields for any odd degree p from the expansion
+
+$$q^p-(q-2x)^p=\mathrm{odd}_p(q)\,x-\mathrm{even}_p(q),\qquad x=\pm1,$$
+
+which for p = 3 gives the weights 6q² + 8 and 12q. The threshold lines in the figures come from `threshold_constant`, which evaluates the paper's $2C_p(z)=2\,\mathbb E[(zB+G)^{2(p-1)}]$ with exact Gaussian moments. [test_dense_memory.py](test_dense_memory.py) checks the kernel, and the counts each script reports, against the energy evaluated directly on small codebooks. Run `python -m pytest formal` from the repository root.
+
 ## Lean algebra checks
 
-[ShuffleVariance.lean](ShuffleVariance.lean) checks two integer identities. `orbitVariance` gives the loss in squared norm when entries on a permutation orbit are averaged; it is the denominator-cleared orbit decomposition behind the tensor-projection lemma of the manuscript. `cubicWeightPolynomial` sums squared cubic flip weights over the two possible site signs; the current manuscript does not use it. The probabilistic proofs are in the manuscript.
+[ShuffleVariance.lean](ShuffleVariance.lean) checks two integer identities. `orbitVariance` gives the loss in squared norm when entries on a permutation orbit are averaged; it is the denominator-cleared orbit decomposition behind the tensor-projection lemma of the manuscript. `cubicWeightPolynomial` sums squared cubic flip weights over the two possible site signs; the manuscript does not use it, but `predicted_stability` in [simulate_stability.py](simulate_stability.py) does.
+
+[FlipCost.lean](FlipCost.lean) proves the identities the simulation kernel evaluates: the change of a cubic or quintic overlap term when one spin flips, and the form of the target's term in the corrupted-cue field. The probabilistic proofs are in the manuscript.
 
 From this directory, with the [pinned Lean toolchain](lean-toolchain) installed, run:
 
 ```sh
 lean ShuffleVariance.lean
+lean FlipCost.lean
 ```

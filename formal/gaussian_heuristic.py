@@ -18,11 +18,10 @@ import argparse
 import csv
 import math
 from pathlib import Path
-from statistics import NormalDist
 
 import numpy as np
 
-from simulate_threshold_reversal import matched_mass
+from dense_memory import add_jobs_argument, gaussian_stability, matched_mass, run_jobs
 
 STRATA = ("iid", "single_block", "mixture_fair_target", "mixture_large_target")
 
@@ -42,12 +41,14 @@ def heuristic_stability(rng, sites, rho, target_block, competitor_block, mass, l
         if competitor_block and blocked.any():
             shared[blocked] = rng.hypergeometric(cue_plus, sites - cue_plus, competitor_block, size=blocked.sum())
         q = (2 * shared - sizes + 2 * rng.binomial(sites - sizes, 0.5) - (sites - sizes)).astype(float)
-        weight = 6 * q**2 + 8
-        cumulative = np.cumsum(weight**2 - 24 * q**2 * weight / sites + 144 * q**2)
-        for index, load in enumerate(loads):
-            deviation = math.sqrt(cumulative[load - 2]) / signal
-            total[index] += NormalDist().cdf(1 / deviation) ** sites
+        total += gaussian_stability(q, signal, sites, loads)
     return total / trials
+
+
+def stratum_prediction(seed, sites, rho, stratum, setting, loads, trials):
+    rng = np.random.default_rng(np.random.SeedSequence([seed, sites, round(1000 * rho), stratum]))
+    target_block, competitor_block, mass = setting
+    return heuristic_stability(rng, sites, rho, target_block, competitor_block, mass, loads, trials)
 
 
 def crossing(cs, rates):
@@ -64,11 +65,12 @@ def main():
     parser.add_argument("csv", type=Path, help="covariance_reversal.csv or noisy_cue.csv")
     parser.add_argument("--trials", type=int, default=2000)
     parser.add_argument("--seed", type=int, default=20261209)
+    add_jobs_argument(parser)
     args = parser.parse_args()
     rows = list(csv.DictReader(args.csv.open()))
     noisy = "rho" in rows[0]
     suffix = "_exact" if noisy else "_stable"
-    print("N, rho, stratum, observed crossing, heuristic crossing")
+    lines, tasks = [], []
     for sites in sorted({int(row["N"]) for row in rows}):
         single = math.isqrt(math.isqrt(sites**3))
         large = math.isqrt(math.isqrt(16 * sites**3))
@@ -79,10 +81,12 @@ def main():
             cs = [float(row["c"]) for row in subset]
             loads = [int(row["P"]) for row in subset]
             for stratum, (name, setting) in enumerate(zip(STRATA, settings)):
-                rng = np.random.default_rng(np.random.SeedSequence([args.seed, sites, round(1000 * rho), stratum]))
                 observed = [int(row[name + suffix]) / int(row["trials_per_stratum"]) for row in subset]
-                predicted = heuristic_stability(rng, sites, rho, *setting, loads, args.trials)
-                print(f"{sites}, {rho}, {name}, {crossing(cs, observed):.1f}, {crossing(cs, predicted):.1f}", flush=True)
+                lines.append((sites, rho, name, cs, observed))
+                tasks.append((args.seed, sites, rho, stratum, setting, loads, args.trials))
+    print("N, rho, stratum, observed crossing, heuristic crossing")
+    for (sites, rho, name, cs, observed), predicted in zip(lines, run_jobs(stratum_prediction, tasks, args.jobs)):
+        print(f"{sites}, {rho}, {name}, {crossing(cs, observed):.1f}, {crossing(cs, predicted):.1f}", flush=True)
 
 
 if __name__ == "__main__":
