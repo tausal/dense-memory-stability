@@ -47,8 +47,8 @@
 \begin{document}
 
 \begin{abstract}
-We study strict one-spin stability of stored patterns in the dense
-associative memory $E(s)=-\sum_\mu(s\cdot\xi^\mu)^p$, $p$ odd, under the
+We study strict one-spin stability in the dense associative memory
+$E(s)=-\sum_\mu(s\cdot\xi^\mu)^p$, $p$ odd, under the
 exact energy-flip rule of Krotov and Hopfield, at loads
 $P\sim N^{p-1}/(c\log N)$. For iid fair patterns we prove their
 prediction for this rule with a matching converse: a typical stored
@@ -56,15 +56,13 @@ pattern is a strict fixed point with probability tending to one if
 $c>2(2p-3)!!$, that is $c>6$ for $p=3$, and has an energy-lowering
 flip with probability tending to one if $c<2(2p-3)!!$. We then
 magnetize the patterns, keeping the law sign-symmetric, with total spin
-of order $N^{3/4}$ from blocks of $+1$ spins on random sites or from a
+of order $N^{3/4}$ from blocks of $+1$ spins on random sites or a
 random mean shared by all coordinates, as for critical Curie--Weiss
-patterns. The
-magnetization changes the constant, not the scale: the limiting
-probability that a
-typical pattern is stable is the mass, under the limit law of the
-rescaled magnetization, of the patterns whose magnetization is small
-enough for the load. For critical Curie--Weiss patterns this is an
-explicit continuous function of $c$, positive exactly when
+patterns. The magnetization changes the constant, not the scale: the
+limiting probability that a typical pattern is stable is the mass that
+the limit law of the rescaled magnetization gives to magnetizations
+small enough for the load, if it has no atom at the threshold. For
+critical Curie--Weiss patterns this is an explicit continuous function of $c$, positive exactly when
 $c>2(2p-3)!!$, while some stored pattern fails at every load of this
 order. Because the limit depends on the whole magnetization law, the
 covariance matrix does not determine it. For $p=3$ we give two laws
@@ -302,7 +300,15 @@ bound over targets in their polynomial proof gives $c_p>2p(2p-3)!!$,
 that is $c>18$ for $p=3$, for the induced-field rule. For the exact
 flip rule, with $d=p-1$, \cref{thm:sharp} proves the typical constant
 with a matching converse and \cref{prop:whole} the sufficient
-all-pattern constant $2p(2p-3)!!$, without a converse.
+all-pattern constant $2p(2p-3)!!$, without a converse. Bao, Zhang and
+Mao study the energy-difference update with convergence in one step
+from probes within a given Hamming radius of a stored pattern, radius
+zero included, and give lower and upper bounds on the capacity; for
+$p=3$ their upper bound is $N^2/6$ (their Theorem~1)
+\cite{BaoZhangMao2022}. The converse in \cref{thm:sharp} locates the
+instability on a finer scale: for $p=3$ a typical stored pattern
+already has a strictly energy-lowering flip at $P\sim N^2/(c\log N)$
+for every fixed $c<6$.
 McEliece, Posner, Rodemich and Venkatesh separate most-pattern from
 all-pattern recovery in the quadratic model \cite{McEliece1987}, and
 Bovier proves a sharp converse there \cite{Bovier1999}. Gardner and
@@ -341,8 +347,16 @@ through the law of each target's magnetization, not through a bias or
 the strength of the correlations.
 
 L\"owe studies Markov-correlated patterns in the quadratic model
-\cite{Lowe1998}. De Marzo and Iannelli analyse spatially correlated
-Ising patterns in dense memories with the induced field
+\cite{Lowe1998}. Upgang extends the polynomial result of
+\cite{Demircigil2017} to Curie--Weiss patterns at inverse temperature
+$\beta<1$ under the induced-field update \cite{Upgang2020}: for odd
+$p$, a specified stored pattern is a fixed point if
+$c_p>2(2p-3)!!(1-\beta)^{-(p-1)}$, and every stored pattern is if
+$c_p>2p(2p-3)!!(1-\beta)^{-(p-1)}$, with a version for corrupted cues.
+These sufficient conditions degenerate as $\beta\to1$. At $\beta=1$ the
+magnetization has order $N^{3/4}$, and \cref{thm:cw} gives the
+limiting probability for the exact flip rule. De Marzo and Iannelli
+analyse spatially correlated Ising patterns in dense memories with the induced field
 \cite{DeMarzoIannelli2023}. With $X=\xi_i^1h_i(\xi^1)$, their
 criterion, Eq.~(6), is $\sqrt{C}\,\E[X]\ge\sqrt{\Var(X)}$ with $C$ set
 by the tolerated fault level, and for odd-order Ising patterns their
