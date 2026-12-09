@@ -9,7 +9,7 @@ bits corrected and the number of bits wrong after the pass.
 For a competitor j with sign s_j, x_ji = t_i u^j_i, cue flips eps_i = -1 on
 the corrupted set and q_j = (t * eps) . u^j, the competitor term of
 xi^0_i h_i is s_j [(6 q_j^2 + 8) x_ji - 12 q_j eps_i]. The target term is
-6 (N - 2|D| - eps_i)^2 + 2.
+6 (N - 2|D| - eps_i)^2 + 2. Both are computed by dense_memory.fields_by_load.
 """
 
 import argparse
@@ -20,8 +20,8 @@ from pathlib import Path
 import matplotlib
 import numpy as np
 
-from simulate_stability import snapshots
-from simulate_threshold_reversal import draw_competitors, matched_mass, wilson
+from dense_memory import (add_jobs_argument, draw_competitors, fields_by_load, matched_limit_mass, matched_mass,
+                          run_jobs, snapshots, threshold_constant, wilson)
 
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
@@ -40,8 +40,8 @@ def recovery_counts(rng, sites, trials, loads, noise, target_block, competitor_b
     wrong = np.zeros_like(exact)
     for _ in range(trials):
         target = snapshots(rng, 1, sites, target_block)[0]
-        competitors = draw_competitors(rng, loads[-1] - 1, sites, competitor_block, block_mass)
-        products = competitors * target
+        products = draw_competitors(rng, loads[-1] - 1, sites, competitor_block, block_mass)
+        products *= target
         signs = 2 * rng.integers(0, 2, size=len(products), dtype=np.int64) - 1
         for level, rho in enumerate(noise):
             flipped = math.floor(rho * sites)
@@ -49,26 +49,23 @@ def recovery_counts(rng, sites, trials, loads, noise, target_block, competitor_b
             if flipped:
                 eps[rng.choice(sites, size=flipped, replace=False)] = -1
             corrupted = eps < 0
-            overlaps = products @ eps
-            weights = signs * (6 * overlaps**2 + 8)
-            offsets = 12 * signs * overlaps
-            field = 6 * (sites - 2 * flipped - eps) ** 2 + 2
-            start = 0
-            for index, load in enumerate(loads):
-                stop = load - 1
-                window = slice(start, stop)
-                field += np.einsum("j,ji->i", weights[window], products[window], dtype=np.int64)
-                field -= eps * offsets[window].sum()
+            for index, field in enumerate(fields_by_load(products, signs, loads, cue=eps)):
                 correct = field > 0
                 exact[level, index] += correct.all()
                 corrected[level, index] += np.count_nonzero(correct & corrupted)
                 wrong[level, index] += sites - np.count_nonzero(correct)
-                start = stop
     return exact, corrected, wrong
 
 
-def simulate(sizes, trials, seed, noise, denominators):
-    results = {}
+def stratum_counts(seed, sites, stratum, trials, loads, noise, setting):
+    rng = np.random.default_rng(np.random.SeedSequence([seed, sites, stratum]))
+    counts = recovery_counts(rng, sites, trials, loads, noise, *setting)
+    print(f"N={sites}, stratum={stratum + 1}/4 complete", flush=True)
+    return tuple(values[:, ::-1] for values in counts)
+
+
+def simulate(sizes, trials, seed, noise, denominators, jobs=1):
+    plans, tasks = {}, []
     for sites in sizes:
         loads = np.maximum(2, np.rint(sites**2 / (denominators[::-1] * math.log(sites))).astype(int))
         actual_c = (sites**2 / (loads * math.log(sites)))[::-1]
@@ -76,20 +73,16 @@ def simulate(sizes, trials, seed, noise, denominators):
         large_size = math.isqrt(math.isqrt(16 * sites**3))
         mass = matched_mass(sites, single_size, large_size, 2)
         settings = ((0, 0, 0.0), (single_size, single_size, 1.0), (0, large_size, mass), (large_size, large_size, mass))
-        strata = []
-        for stratum, (target, competitor, probability) in enumerate(settings):
-            rng = np.random.default_rng(np.random.SeedSequence([seed, sites, stratum]))
-            counts = recovery_counts(rng, sites, trials, loads, noise, target, competitor, probability)
-            strata.append(tuple(values[:, ::-1] for values in counts))
-            print(f"N={sites}, stratum={stratum + 1}/4 complete", flush=True)
-        results[sites] = (actual_c, loads[::-1], mass, strata)
-    return results
+        plans[sites] = (actual_c, loads[::-1], mass)
+        tasks += [(seed, sites, stratum, trials, loads, noise, setting) for stratum, setting in enumerate(settings)]
+    finished = iter(run_jobs(stratum_counts, tasks, jobs))
+    return {sites: (*plan, [next(finished) for _ in range(4)]) for sites, plan in plans.items()}
 
 
 def save_data(results, trials, noise, path, denominators):
     names = ("iid", "single_block", "mixture_fair_target", "mixture_large_target")
     with path.open("w", newline="") as output:
-        writer = csv.writer(output)
+        writer = csv.writer(output, lineterminator="\n")
         header = ["N", "rho", "flipped", "c_requested", "c", "P", "large_block_mass", "trials_per_stratum"]
         for name in names:
             header += [f"{name}_exact", f"{name}_corrected_bits", f"{name}_wrong_bits"]
@@ -104,9 +97,10 @@ def save_data(results, trials, noise, path, denominators):
 
 
 def asymptotic_thresholds(rho):
-    a2 = (1 - 2 * rho) ** 2
-    a4 = a2 * a2
-    return 6 / a4, 2 * (3 + 6 * a2 + a4) / a4, 2 * (3 + 24 * a2 + 64 * a4) / a4
+    """Thresholds for the iid law, the single block and large-block targets of the covariance-matched mixture."""
+    mass, scale = matched_limit_mass(2), 1 - 2 * rho
+    return (threshold_constant(0, {0: 1}, scale=scale), threshold_constant(1, {1: 1}, scale=scale),
+            threshold_constant(2, {0: 1 - mass, 2: mass}, scale=scale))
 
 
 def plot(results, trials, noise, output):
@@ -158,12 +152,13 @@ def main():
     parser.add_argument("--seed", type=int, default=20261208)
     parser.add_argument("--noise", type=float, nargs="+", default=NOISE)
     parser.add_argument("--output", type=Path, default=Path(__file__).with_name("figures") / "noisy_cue")
+    add_jobs_argument(parser)
     args = parser.parse_args()
     if min(args.sizes) < 32 or args.trials < 1 or not all(0 <= rho < 0.5 for rho in args.noise):
         parser.error("supply sizes of at least 32, positive trials and noise levels in [0, 1/2)")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     denominators = np.array(DENOMINATORS)
-    results = simulate(args.sizes, args.trials, args.seed, args.noise, denominators)
+    results = simulate(args.sizes, args.trials, args.seed, args.noise, denominators, args.jobs)
     save_data(results, args.trials, args.noise, args.output.with_suffix(".csv"), denominators)
     plot(results, args.trials, args.noise, args.output)
 

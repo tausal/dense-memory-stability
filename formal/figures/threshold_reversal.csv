@@ -1,4 +1,4 @@
-N,c_requested,c,P,a_N4,trials_per_stratum,iid_stable,single_block_stable,mixture_fair_target_stable,mixture_large_target_stable,mixture_stability
+N,c_requested,c,P,large_block_mass,trials_per_stratum,iid_stable,single_block_stable,mixture_fair_target_stable,mixture_large_target_stable,mixture_stability
 64,2.5,2.4996949608634496,394,0.13493962758725656,200,37,1,36,0,0.15571086703429382
 64,3.5,3.504910372171527,281,0.13493962758725656,200,98,8,97,0,0.4195542806201806
 64,5.0,4.999389921726899,197,0.13493962758725656,200,160,35,161,0,0.6963735997922585

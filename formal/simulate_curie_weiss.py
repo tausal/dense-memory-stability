@@ -23,6 +23,8 @@ from statistics import NormalDist
 import matplotlib
 import numpy as np
 
+from dense_memory import add_jobs_argument, fields_by_load, gaussian_stability, row_chunks, run_jobs, wilson
+
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
 
@@ -40,33 +42,26 @@ def plus_count_law(sites):
     return weight / weight.sum()
 
 
-def curie_weiss_snapshots(rng, count, sites, law):
+def curie_weiss_snapshots(rng, count, sites, law, chunk_rows=None):
     plus = rng.choice(sites + 1, size=count, p=law)
-    keys = rng.random((count, sites))
-    ordered = np.sort(keys, axis=1)
-    threshold = np.where(plus > 0, ordered[np.arange(count), np.maximum(plus - 1, 0)], -1.0)
-    return np.where(keys <= threshold[:, None], 1, -1).astype(np.int8)
+    spins = np.empty((count, sites), dtype=np.int8)
+    for chunk in row_chunks(count, sites, chunk_rows):
+        keys = rng.random((chunk.stop - chunk.start, sites))
+        ordered = np.sort(keys, axis=1)
+        rows = plus[chunk]
+        threshold = np.where(rows > 0, ordered[np.arange(len(rows)), np.maximum(rows - 1, 0)], -1.0)
+        spins[chunk] = np.where(keys <= threshold[:, None], 1, -1)
+    return spins
 
 
 def trial_stability(rng, sites, loads, law):
-    signal = sites**3 - (sites - 2)**3
     target = curie_weiss_snapshots(rng, 1, sites, law)[0]
-    competitors = curie_weiss_snapshots(rng, loads[-1] - 1, sites, law)
-    products = competitors * target
-    overlaps = products.sum(axis=1, dtype=np.int64)
-    signs = 2 * rng.integers(0, 2, size=len(overlaps), dtype=np.int64) - 1
-    weights = signs * (6 * overlaps**2 + 8)
-    offsets = 12 * signs * overlaps
-    cost = np.full(sites, signal, dtype=np.int64)
+    products = curie_weiss_snapshots(rng, loads[-1] - 1, sites, law)
+    products *= target
+    signs = 2 * rng.integers(0, 2, size=len(products), dtype=np.int64) - 1
     stable = np.zeros(len(loads), dtype=np.int8)
-    start = 0
-    for index, load in enumerate(loads):
-        stop = load - 1
-        window = slice(start, stop)
-        cost += np.einsum("j,ji->i", weights[window], products[window], dtype=np.int64)
-        cost -= offsets[window].sum()
+    for index, cost in enumerate(fields_by_load(products, signs, loads)):
         stable[index] = cost.min() > 0
-        start = stop
     return int(target.sum()), stable
 
 
@@ -79,16 +74,28 @@ def heuristic_stability(rng, sites, loads, law, trials):
         plus = rng.choice(sites + 1, size=loads[-1] - 1, p=law)
         shared = rng.hypergeometric(target_plus, sites - target_plus, plus)
         q = (4 * shared - 2 * target_plus - 2 * plus + sites).astype(float)
-        weight = 6 * q**2 + 8
-        cumulative = np.cumsum(weight**2 - 24 * q**2 * weight / sites + 144 * q**2)
-        for index, load in enumerate(loads):
-            deviation = math.sqrt(cumulative[load - 2]) / signal
-            total[index] += NormalDist().cdf(1 / deviation) ** sites
+        total += gaussian_stability(q, signal, sites, loads)
     return total / trials
 
 
+def size_job(kind, seed, sites, loads, trials):
+    """Exact trials (kind "trials") or the Gaussian approximation (kind "heuristic") at one size."""
+    law = plus_count_law(sites)
+    if kind == "heuristic":
+        rng = np.random.default_rng(np.random.SeedSequence([seed, sites, 1]))
+        return heuristic_stability(rng, sites, loads, law, trials)[::-1]
+    rng = np.random.default_rng(np.random.SeedSequence([seed, sites]))
+    sums, flags = [], []
+    for _ in range(trials):
+        total, stable = trial_stability(rng, sites, loads, law)
+        sums.append(total)
+        flags.append(stable[::-1])
+    print(f"N={sites} complete", flush=True)
+    return np.array(sums), np.array(flags)
+
+
 def limit_curve(cs):
-    """Limit of Theorem 1.2: lambda-mass of {z : 6 + 12 m2 z^2 + 6 z^4 < c}."""
+    """Limit for critical Curie--Weiss patterns: lambda-mass of {z : 6 + 12 m2 z^2 + 6 z^4 < c}."""
     z = np.linspace(-8, 8, 160001)
     density = np.exp(-z**4 / 12)
     density /= density.sum()
@@ -104,31 +111,27 @@ def main():
     parser.add_argument("--heuristic-trials", type=int, default=2000)
     parser.add_argument("--seed", type=int, default=20261210)
     parser.add_argument("--output", type=Path, default=Path(__file__).with_name("figures") / "curie_weiss")
+    add_jobs_argument(parser)
     args = parser.parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     denominators = np.array(DENOMINATORS, dtype=float)
+    loads = {sites: np.maximum(2, np.rint(sites**2 / (denominators[::-1] * math.log(sites))).astype(int))
+             for sites in args.sizes}
+    tasks = [(kind, args.seed, sites, loads[sites], trials) for sites in args.sizes
+             for kind, trials in (("trials", args.trials), ("heuristic", args.heuristic_trials))]
+    finished = iter(run_jobs(size_job, tasks, args.jobs))
     results = {}
     with args.output.with_suffix(".csv").open("w", newline="") as handle:
-        writer = csv.writer(handle)
+        writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(["N", "trial", "target_sum", *[f"stable_c{c:g}" for c in denominators]])
         for sites in args.sizes:
-            loads = np.maximum(2, np.rint(sites**2 / (denominators[::-1] * math.log(sites))).astype(int))
-            actual_c = (sites**2 / (loads * math.log(sites)))[::-1]
-            law = plus_count_law(sites)
-            rng = np.random.default_rng(np.random.SeedSequence([args.seed, sites]))
-            sums, flags = [], []
-            for trial in range(args.trials):
-                total, stable = trial_stability(rng, sites, loads, law)
-                stable = stable[::-1]
-                sums.append(total)
-                flags.append(stable)
-                writer.writerow([sites, trial, total, *stable.tolist()])
-            heuristic_rng = np.random.default_rng(np.random.SeedSequence([args.seed, sites, 1]))
-            heuristic = heuristic_stability(heuristic_rng, sites, loads, law, args.heuristic_trials)[::-1]
-            results[sites] = (actual_c, np.array(sums), np.array(flags), heuristic)
-            print(f"N={sites} complete", flush=True)
+            (sums, flags), heuristic = next(finished), next(finished)
+            for trial, (total, stable) in enumerate(zip(sums, flags)):
+                writer.writerow([sites, trial, int(total), *stable.tolist()])
+            actual_c = (sites**2 / (loads[sites] * math.log(sites)))[::-1]
+            results[sites] = (actual_c, sums, flags, heuristic)
     with args.output.with_name(args.output.name + "_summary").with_suffix(".csv").open("w", newline="") as handle:
-        writer = csv.writer(handle)
+        writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(["N", "c_requested", "c", "trials", "stable", "heuristic_stable"])
         for sites, (actual_c, _, flags, heuristic) in results.items():
             for index, c in enumerate(actual_c):
@@ -141,14 +144,10 @@ def plot(results, output):
     fig, (left, right) = plt.subplots(1, 2, figsize=(9.2, 3.7))
     grid = np.geomspace(3, 400, 300)
     limit, m2 = limit_curve(grid)
-    left.plot(grid, limit, color="#444", linewidth=1.4, label="limit (Theorem 1.2)")
-    z = NormalDist().inv_cdf((1 + 0.95) / 2)
+    left.plot(grid, limit, color="#444", linewidth=1.4, label="asymptotic limit")
     for color, (sites, (actual_c, _, flags, heuristic)) in zip(COLORS, sorted(results.items())):
-        trials = len(flags)
-        rate = flags.mean(axis=0)
-        center = (rate + z**2 / (2 * trials)) / (1 + z**2 / trials)
-        radius = z * np.sqrt(rate * (1 - rate) / trials + z**2 / (4 * trials**2)) / (1 + z**2 / trials)
-        left.fill_between(actual_c, center - radius, center + radius, color=color, alpha=0.15, linewidth=0)
+        rate, low, high = wilson(flags.sum(axis=0), len(flags), 0.95)
+        left.fill_between(actual_c, low, high, color=color, alpha=0.15, linewidth=0)
         left.plot(actual_c, rate, color=color, marker="o", markersize=2.6, linewidth=1.3, label=f"$N={sites}$")
         if sites == largest:
             left.plot(actual_c, heuristic, color=color, linestyle="--", linewidth=1.1,

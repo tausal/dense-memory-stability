@@ -7,3 +7,5 @@
 *.out
 *.xdv
 arxiv-v1*
+*.fdb_latexmk
+*.fls
