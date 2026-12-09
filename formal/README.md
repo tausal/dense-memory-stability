@@ -1,6 +1,6 @@
-# Equal covariance, different fixed-point stability in odd-degree dense associative memory
+# Strict fixed points in odd-degree dense associative memory: sharp thresholds and magnetized patterns
 
-The [manuscript](../paper/main.tex) contains the theorem statements, proofs, and open problems. For cubic energy, two coordinate-exchangeable pattern laws with identical covariance matrices reverse their ordering in typical strict one-spin stability between the loads $P\sim N^2/(30\log N)$ and $P\sim N^2/(10\log N)$. The paper also treats fixed odd degrees $p\ge 3$, critical Curie–Weiss patterns, simultaneous stability of the codebook, and exact recovery in one synchronous pass from a randomly corrupted cue.
+The [manuscript](../paper/main.tex) contains the theorem statements, proofs, and open problems. For every odd degree $p\ge 3$ and loads $P\sim N^{p-1}/(c\log N)$, it proves the sharp threshold $c=2(2p-3)!!$ for typical strict one-spin stability of iid patterns under the exact energy-flip rule, with a matching converse, and the limiting stability probability for sign-symmetric patterns with total spin of order $N^{3/4}$: randomly placed blocks, product mixtures and critical Curie–Weiss patterns. It also gives coordinate-exchangeable laws with identical covariance matrices whose ordering in typical stability reverses, results on simultaneous stability of the codebook, and exact recovery in one synchronous pass from a randomly corrupted cue.
 
 ## Reproducing the figures and tables
 

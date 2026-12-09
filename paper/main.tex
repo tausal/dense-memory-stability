@@ -32,7 +32,7 @@
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\pto}{\xrightarrow{\ \Pr\ }}
 
-\title[Equal covariance and different stability thresholds]{Equal covariance, different fixed-point stability\\in odd-degree dense associative memory}
+\title[Strict fixed points in dense associative memory]{Strict fixed points in odd-degree dense associative memory:\\sharp thresholds and magnetized patterns}
 
 \author{Taulant Salihu}
 \address{Independent researcher, Prishtina, Kosova}
@@ -49,28 +49,30 @@
 \begin{abstract}
 We study strict one-spin stability of stored patterns in the dense
 associative memory $E(s)=-\sum_\mu(s\cdot\xi^\mu)^p$, $p$ odd, under the
-exact energy-flip rule, and ask whether the covariance of the pattern
-law determines it. It does not. For $p=3$ and $P\sim N^2/(c\log N)$ we
-construct two coordinate-exchangeable laws with identical means and
-covariance matrices such that a typical pattern of the first is stable
-more often at $c=30$ and one of the second at $c=10$, as simulations up
-to $N=512$ confirm. Critical Curie--Weiss patterns and a block law with
-the same covariance also reverse: for $p=3$ the first is stable more
-often for $6<c<c_\star\approx26.2$ and the second for $c>c_\star$. For
-the laws we
-treat, fair spins mixed with blocks of $+1$ spins of size of order
-$N^{3/4}$ on random sites, and critical Curie--Weiss patterns, a
-pattern's total spin on the scale $N^{3/4}$ changes the stability
-constant, not the scale. For $p=3$ and iid fair patterns we prove the
-constant $6$, with a matching converse, and
-stability of every stored pattern for $c>18$. For $p=3$ and critical
-Curie--Weiss patterns the limiting probability that a typical pattern
-is stable is an explicit continuous function of $c$, positive exactly
-when $c>6$; for every odd $p$ some stored pattern fails at every load
-of order $N^{p-1}/\log N$. The constructed reversal persists for exact
-one-pass recovery from a corrupted cue; in our simulations the mean bit
-error rate does not reverse. A block on the same sites in every pattern
-lowers the scale to $N^{(p-1)/2}/\log N$.
+exact energy-flip rule of Krotov and Hopfield, at loads
+$P\sim N^{p-1}/(c\log N)$. For iid fair patterns we prove their
+prediction for this rule with a matching converse: a typical stored
+pattern is a strict fixed point with probability tending to one if
+$c>2(2p-3)!!$, that is $c>6$ for $p=3$, and has an energy-lowering
+flip with probability tending to one if $c<2(2p-3)!!$. We then
+magnetize the patterns, keeping the law sign-symmetric, with total spin
+of order $N^{3/4}$ from blocks of $+1$ spins on random sites or from a
+random mean shared by all coordinates, as for critical Curie--Weiss
+patterns. The
+magnetization changes the constant, not the scale: the limiting
+probability that a
+typical pattern is stable is the mass, under the limit law of the
+rescaled magnetization, of the patterns whose magnetization is small
+enough for the load. For critical Curie--Weiss patterns this is an
+explicit continuous function of $c$, positive exactly when
+$c>2(2p-3)!!$, while some stored pattern fails at every load of this
+order. Because the limit depends on the whole magnetization law, the
+covariance matrix does not determine it. For $p=3$ we give two laws
+with identical covariance matrices whose stability ordering reverses
+between $c=10$ and $c=30$, as simulations up to $N=512$ show, and
+critical Curie--Weiss patterns and a covariance-matched
+block law reverse at $c_\star\approx26.2$. A block on the same sites in
+every pattern lowers the scale to $N^{(p-1)/2}/\log N$.
 \end{abstract}
 
 \maketitle
@@ -102,11 +104,17 @@ patterns, Krotov and Hopfield assert from a signal-to-noise calculation
 that a stored pattern is stable at $P=N^{p-1}/(c_p\log N)$ for
 $c_p>2(2p-3)!!$.
 
-For independent patterns $\xi,\xi'$ write $M_r=\E[(\xi\cdot\xi'/N)^r]$.
-We ask whether a single ensemble moment $M_r$, or the covariance
-matrix, determines typical stability. It does not. What matters in the
-cases we can treat is the law of each target's magnetization, which
-enters through a target-conditioned overlap moment of order $2(p-1)$.
+We prove this assertion for the exact rule, with a matching converse,
+for every odd $p$, and then ask what changes when the patterns are
+magnetized. For the laws we treat, whose total spin is of order
+$N^{3/4}$, the scale of the critical Curie--Weiss law, the
+magnetization changes the stability constant but not the scale, and
+the limiting probability that a typical pattern is stable is fixed by
+the limit law of the rescaled magnetization. For independent patterns
+$\xi,\xi'$ write $M_r=\E[(\xi\cdot\xi'/N)^r]$. Neither the covariance
+matrix nor any single $M_r$ determines that law, and accordingly
+neither determines typical stability: laws with identical covariance
+matrices can reverse their stability ordering.
 
 \subsection{Main results}
 
@@ -116,21 +124,56 @@ $g$. The \emph{shuffled block law} sets a uniformly random set of
 $\lfloor N^{3/4}\rfloor$ sites of $u$ to $+1$ and the other spins
 independently and fairly.
 
-\begin{theorem}[Sharp cubic thresholds]\label{thm:intro-sharp}
-Let $p=3$, let the patterns be iid, and let $P\sim N^2/(c\log N)$ for a
-fixed $c\in(0,\infty)$.
+\begin{theorem}[Sharp thresholds]\label{thm:intro-sharp}
+Let $p\ge3$ be odd, let the patterns be iid, let $P\sim N^{p-1}/(c\log
+N)$ for a fixed $c\in(0,\infty)$, and let $G$ be standard normal.
 \begin{enumerate}
 \item For iid fair spins, a uniformly chosen stored pattern is a strict
-fixed point with probability tending to one if $c>6$, and has a strictly
-energy-lowering one-spin flip with probability tending to one if $c<6$.
-\item For the shuffled block law, the same holds with $6$ replaced
-by $20$.
+fixed point with probability tending to one if $c>2(2p-3)!!$, and has a
+strictly energy-lowering one-spin flip with probability tending to one
+if $c<2(2p-3)!!$.
+\item For the shuffled block law, the same holds with
+$2(2p-3)!!=2\E[G^{2(p-1)}]$ replaced by $2\E[(1+G)^{2(p-1)}]$.
 \end{enumerate}
+For $p=3$ the two constants are $6$ and $20$.
 \end{theorem}
 
-The shuffled block law has no fixed site alignment; the loss from $6$
-to $20$ comes from the magnetization of order $N^{3/4}$ that each
-pattern keeps. The most natural law with this magnetization needs no
+Part~(1) is the Krotov--Hopfield assertion, with its converse. The
+shuffled block law has no fixed site alignment; the loss from $6$ to
+$20$ for $p=3$ comes from the magnetization of order $N^{3/4}$ that
+each pattern keeps. The same mechanism decides stability in two
+classes of magnetized laws.
+
+\begin{theorem}[Magnetized patterns]\label{thm:intro-general}
+Let $p\ge3$ be odd, let $P\log N/N^{p-1}\to\alpha\in(0,\infty)$, and
+let the snapshots be iid draws from one of the following laws.
+\begin{enumerate}
+\item[(a)] A \emph{block-amplitude law}: draw $B$ from a law $\nu_N$ on
+a fixed finite set of amplitudes $b\ge0$, with $\nu_N\to\nu$, and
+given $B=b$ set a uniformly random set of $\lfloor bN^{3/4}\rfloor$
+sites to $+1$ and the other spins independently and fairly.
+\item[(b)] A \emph{product mixture}: draw a latent mean $\eta\in[-1,1]$
+and, given $\eta$, set the coordinates independently with mean $\eta$,
+where $N^{1/4}\eta$ converges in law to $\nu$ and
+$\Prob(N^{1/4}|\eta|>x)\le Ce^{-c'x^q}$ for all $x\ge0$, with constants
+$C,c'>0$ and $q>3$ not depending on $N$.
+\end{enumerate}
+In both cases $N^{-3/4}\sum_iu_i$ converges in law to $\nu$. Put
+$C_p(z)=\E[(zB+G)^{2(p-1)}]$ with $B\sim\nu$ and $G$ an independent
+standard normal. If $\nu(\{z:2\alpha C_p(z)=1\})=0$, the probability
+that a uniformly chosen stored pattern is a strict fixed point tends to
+\[
+ \nu\bigl(\{z:2\alpha C_p(z)<1\}\bigr).
+\]
+\end{theorem}
+
+A target of rescaled magnetization $z$ is stable when $c=1/\alpha$
+exceeds $2C_p(z)$, and the limit is the $\nu$-mass of the targets whose
+magnetization is small enough for the load. The competitors enter
+through the even moments of $\nu$ up to order $2(p-1)$, which fix
+$C_p$, and the target through the whole law $\nu$. Convergence in law
+of the rescaled magnetization alone does not suffice
+(\cref{rem:rare-mass}). The most natural law in class~(b) needs no
 chosen block size.
 
 \begin{theorem}[Critical Curie--Weiss patterns]\label{thm:intro-cw}
@@ -149,12 +192,20 @@ for $c>6$, and tends to one as $c\to\infty$.
 \end{theorem}
 
 The law $\lambda$ is the limit of $N^{-3/4}\sum_iu_i$
-\cite{EllisNewman1978}. A target with rescaled magnetization $z$
-behaves like a block target of amplitude $z$, and the limit is the
-$\lambda$-mass of the targets whose magnetization is small enough for
-the load: about $0.30$ at $c=10$, $0.51$ at $c=20$, where the shuffled
-block law switches, and $0.79$ at $c=60$. The magnetization has order
-$N^{3/4}$ because the law is critical, not by construction.
+\cite{EllisNewman1978}, and the critical Curie--Weiss law is a product
+mixture with $\nu=\lambda$, so \cref{thm:intro-cw} is the case $p=3$ of
+\cref{thm:intro-general}(b), with $2C_3(z)=6+12m_2z^2+6z^4$. The limit
+is about $0.30$ at $c=10$, $0.51$ at $c=20$, where the shuffled block
+law switches, and $0.79$ at $c=60$. There is no sharp threshold. The
+magnetization has order $N^{3/4}$ because the law is critical, not by
+construction.
+
+Since the limit in \cref{thm:intro-general} depends on the whole
+magnetization law, a reversal of stability between two laws with the
+same covariance matrix is to be expected; the content of the next
+theorem is that it occurs between exchangeable laws with exactly
+matched covariance, or exactly matched $M_4$ or $M_6$, at explicit
+loads.
 
 \begin{theorem}[Equal covariance or equal single moment, reversed ordering]\label{thm:intro-reversal}
 Let $p=3$. For each $r\in\{2,4,6\}$ separately there are two
@@ -185,11 +236,13 @@ $M_r$ matches. Its fair targets survive to higher loads than any target
 of $\mathcal L_1$, and its large-block targets fail earlier
 (\cref{fig:reversal}).
 
-\Cref{thm:intro-sharp,thm:intro-cw,thm:intro-reversal} are the case
-$p=3$ of \cref{thm:sharp,thm:cw}, which hold for every fixed odd $p\ge3$
-with thresholds $P\sim N^{p-1}/(2C_p\log N)$ for a Gaussian moment
-$C_p$ of order $2(p-1)$. Further results use the same estimates; the
-constants are for $p=3$.
+\Cref{thm:intro-sharp} and case~(a) of \cref{thm:intro-general} are
+\cref{thm:sharp}, case~(b) is \cref{thm:mixture}, and
+\cref{thm:intro-cw} is the case $p=3$ of \cref{thm:cw}.
+\Cref{thm:intro-reversal} is derived from \cref{thm:sharp} in
+\cref{sec:reversal}, where \cref{prop:odd-reversal} extends it to
+every odd $p$. Further results use the same estimates; the constants
+are for $p=3$.
 \begin{itemize}
 \item \emph{Whole codebook.} \Cref{prop:whole} gives stability of
 every stored pattern for $c>18$ (iid) and $c>60$ (shuffled block). A
@@ -198,14 +251,17 @@ large-block targets, hence at least one with probability tending to
 one, and fails for $c<182$. So for $60<c<182$ the shuffled block
 codebook is whole-codebook stable and the covariance-matched one is
 not: the reversal is specific to typical stability.
-\item \emph{Curie--Weiss codebooks.} Some stored pattern fails at every
-$c$ (\cref{cor:cw-whole}), although typical stability has a positive
-limit for every $c>6$.
-\item \emph{A natural pair.} Critical Curie--Weiss patterns and a
-block law with exactly the same covariance matrix reverse as well: the
-first is stable more often for $6<c<c_\star$, the second for $c>c_\star$,
-where $c_\star=2(3+6m_2^2+m_2^4)\approx26.2$
-(\cref{prop:cw-natural}).
+\item \emph{Curie--Weiss codebooks.} In a product mixture whose $\nu$
+has unbounded support, such as the critical Curie--Weiss law, some
+stored pattern fails at every $c$ (\cref{cor:cw-whole}), although for
+Curie--Weiss patterns typical stability has a positive limit for every
+$c>6$.
+\item \emph{A natural pair.} The Curie--Weiss limit is continuous in
+$c$, while a block law with a single amplitude jumps from $0$ to $1$,
+so the two curves cross. The crossing survives matching the covariance
+matrix exactly: critical Curie--Weiss patterns are stable more often
+for $6<c<c_\star$ and a covariance-matched block law for $c>c_\star$,
+where $c_\star=2(3+6m_2^2+m_2^4)\approx26.2$ (\cref{prop:cw-natural}).
 \item \emph{Corrupted cue.} For one synchronous pass of
 \eqref{eq:update} from a cue with $\lfloor\rho N\rfloor$ uniformly
 chosen spins flipped, \cref{cor:cue} gives exact-recovery thresholds in
@@ -384,9 +440,13 @@ deterministic condition implies the first by Markov's inequality,
 since $M_{2(p-1)}=\E_t[m(t)]$.
 \end{proof}
 
-Every law in our theorems gives each pattern exponentially small
-probability: at most $2^{-N/2}$, or $(\sqrt e/2)^N$ for the
-Curie--Weiss law of \cref{sec:cw}. Two of $P$ stored patterns therefore
+Every law in our theorems gives each pattern a probability that decays
+faster than any power of $N$: at most $2^{-N/2}$ for the block laws,
+$(\sqrt e/2)^N$ for the Curie--Weiss law of \cref{sec:cw}, and, for the
+product mixtures there, at most
+$\E[((1+|\eta|)/2)^N]\le(3/4)^N+\Prob(|B_N|>N^{1/4}/2)$, which
+\eqref{eq:mixture-tail} makes superpolynomially small. Two of $P$
+stored patterns therefore
 coincide or are antipodal with probability tending to zero at
 polynomial loads. Antipodal pairs, which cannot both be strict fixed points
 because $E$ is odd, therefore play no role.
@@ -402,10 +462,11 @@ the sites, drawn separately for every pattern, and let $\bar T_r$ and
 $\bar M_r$ belong to the shuffled law. It is coordinate-exchangeable
 with the same magnetization law, and a coordinate-exchangeable law on
 $\{\pm1\}^N$ is determined by its magnetization law. Shuffling thus
-removes shared site alignment and keeps magnetization. A single
-orthogonal map shared by all patterns gives no such decomposition: it
-preserves every overlap, hence every $M_r$, and, if states are
-transported with the patterns, every flip cost.
+removes shared site alignment and keeps magnetization. The
+permutations must be independent across patterns: one permutation
+applied to every pattern preserves all overlaps $\xi^\mu\cdot\xi^\nu$,
+hence every $M_r$, and, applied also to the state, every flip cost, so
+it changes nothing studied here.
 
 \begin{lemma}[Tensor projection]\label{lem:projection}
 For every law on $\{\pm1\}^N$ and every $r\ge1$,
@@ -498,10 +559,11 @@ typical-stability probability is $\nu(\{z:2\alpha C_p(z)<1\})$.
 
 In the notation of the introduction, $P\sim N^{p-1}/(c\log N)$, so
 $\alpha=1/c$ and the threshold $2\alpha C_p(z)=1$ reads $c=2C_p(z)$.
-For $p=3$, $C(z)=C_3(z)=\E[3+6(zB)^2+(zB)^4]$; the iid and shuffled
-block constants $C_3(0)=3$ and $C_3(1)=10$ give \cref{thm:intro-sharp}.
-For general odd $p$ these are $(2p-3)!!$ and $\E[(1+G)^{2(p-1)}]$, equal
-to $105$ and $764$ for $p=5$. No boundary value is asserted at equality.
+The iid and shuffled block constants $C_p(0)=(2p-3)!!$ and
+$C_p(1)=\E[(1+G)^{2(p-1)}]$ give \cref{thm:intro-sharp}. For $p=3$,
+$C(z)=C_3(z)=\E[3+6(zB)^2+(zB)^4]$ and the constants are $3$ and $10$;
+for $p=5$ they are $105$ and $764$. No boundary value is asserted at
+equality.
 
 \begin{remark}[Block sizes]\label{rem:block-sizes}
 \Cref{thm:sharp}, \cref{cor:above-window,prop:whole,cor:cue} and their
@@ -898,7 +960,7 @@ This section proves \cref{thm:intro-reversal}: two laws with the same
 $M_r$, one with a single target type of amplitude $1$ and one mixing
 amplitudes $0$ and $2$, whose typical-stability ordering reverses
 between $c=30$ and $c=10$. It then extends the reversal to every odd
-$p$ and to a corrupted cue, shows that two moments cannot be matched at
+$p$ (\cref{prop:odd-reversal}) and to a corrupted cue, shows that two moments cannot be matched at
 once within this family, and compares with simulations.
 
 \begin{proof}[Proof of \cref{thm:intro-reversal}]
@@ -945,15 +1007,38 @@ At $\alpha=1/10$ it is $0$ for $\mathcal L_1$ and still $1-\theta_r$ for
 the mixture.
 \end{proof}
 
-The same laws reverse for every odd $p$. With
-$\varphi_p(x)=\E[(x+G)^{2(p-1)}]$, all nonconstant coefficients are
-positive and of even degree, so
-$\varphi_p(4)-\varphi_p(0)\ge16[\varphi_p(1)-\varphi_p(0)]$. As
-$16\theta_r>1$, the large-target constant
-$\varphi_p(0)+\theta_r[\varphi_p(4)-\varphi_p(0)]$ exceeds the
-single-block constant $\varphi_p(1)$, which exceeds the fair-target
-constant $\varphi_p(0)$, and \cref{thm:sharp} at loads between the
-successive thresholds gives the two orderings.
+The same laws reverse for every odd $p$. Let
+$\varphi_p(x)=\E[(x+G)^{2(p-1)}]$ with $G$ standard normal, and let
+$\theta_r=\lim_N\theta_{N,r}$.
+
+\begin{proposition}[Every odd $p$]\label{prop:odd-reversal}
+Let $p\ge3$ be odd, $r\in\{2,4,6\}$ and $P\sim N^{p-1}/(c\log N)$. Put
+\[
+ c_0=2\varphi_p(0),\qquad c_1=2\varphi_p(1),\qquad
+ c_2=2\bigl[\varphi_p(0)+\theta_r(\varphi_p(4)-\varphi_p(0))\bigr].
+\]
+Then $c_0<c_1<c_2$. For $c_0<c<c_1$ the limiting typical-stability
+probability is $0$ for $\mathcal L_1$ and $1-\theta_r$ for
+$\mathcal L_2^{(r)}$; for $c_1<c<c_2$ it is $1$ for $\mathcal L_1$ and
+$1-\theta_r$ for $\mathcal L_2^{(r)}$.
+\end{proposition}
+
+\begin{proof}
+The amplitude law of $\mathcal L_1$ is $\delta_1$, so its only target
+type has $C_p(1)=\varphi_p(1)$. The amplitude law of
+$\mathcal L_2^{(r)}$ tends to $(1-\theta_r)\delta_0+\theta_r\delta_2$,
+so its fair targets have $C_p(0)=\varphi_p(0)$ and its large-block
+targets $C_p(2)=(1-\theta_r)\varphi_p(0)+\theta_r\varphi_p(4)$. The
+odd moments of $G$ vanish, so $\varphi_p$ is a polynomial in $x^2$ with
+positive coefficients; hence $\varphi_p(1)>\varphi_p(0)$ and
+$\varphi_p(4)-\varphi_p(0)\ge16[\varphi_p(1)-\varphi_p(0)]$. Since
+$16\theta_r>1$ for $r\in\{2,4,6\}$, this gives $c_2>c_1$. With
+$\alpha=1/c$, \cref{thm:sharp} gives, for $c_0<c<c_1$, limit $0$ for
+$\mathcal L_1$ and, for $\mathcal L_2^{(r)}$, stable fair targets and
+unstable large-block targets, hence limit $1-\theta_r$; for $c_1<c<c_2$
+it gives limit $1$ for $\mathcal L_1$ and still $1-\theta_r$ for
+$\mathcal L_2^{(r)}$.
+\end{proof}
 
 The reversal survives a corrupted cue. By \cref{cor:cue}, with
 $a=1-2\rho$, the $p=3$ thresholds in $c$ for exact one-pass recovery
@@ -1086,83 +1171,77 @@ many sites. The reversal concerns exact recovery, not the bit error
 rate.
 
 %======================================================================
-\section{Critical Curie--Weiss patterns}\label{sec:cw}
+\section{Product mixtures and critical Curie--Weiss patterns}\label{sec:cw}
 %======================================================================
 
-Let the snapshots be independent draws from the critical Curie--Weiss
-law
-\[
- \Prob(u)=\frac1{\mathcal Z_N}
-       \exp\!\left(\frac{(\sum_i u_i)^2}{2N}\right),
- \qquad u\in\{\pm1\}^N ,
-\]
-and let $\lambda$ be the law with density proportional to
-$e^{-z^4/12}$, the classical limit of $N^{-3/4}\sum_iu_i$
-\cite{EllisNewman1978}. Below, $B\sim\lambda$ plays the role that
-$B\sim\nu$ plays in \cref{sec:sharp}: in both sections $B$ is the
-limiting rescaled magnetization $N^{-3/4}\sum_iu_i$ of a competitor
-snapshot.
+The block laws produce a magnetization by forcing sites. A second class
+produces it through the mean of every coordinate. A \emph{product
+mixture} draws a latent mean $\eta\in[-1,1]$ from a law $\mu_N$ and,
+given $\eta$, sets the coordinates of the snapshot independently with
+mean $\eta$; patterns carry independent fair global signs. Write
+$\eta_j$ for the latent mean of snapshot $j$ and $B_{N,j}=N^{1/4}\eta_j$;
+the $B_{N,j}$ are iid copies of $B_N=N^{1/4}\eta$. Conditional on all
+latent means, the snapshots are independent, with independent
+coordinates of means $\eta_j$, and independent of the global signs. We
+assume that $B_N$ converges in law to a probability measure $\nu$ on
+$\mathbb R$ and that there are constants $C_{\mathrm{tail}}$,
+$c_{\mathrm{tail}}>0$ and $q>3$, not depending on $N$, with
+\begin{equation}\label{eq:mixture-tail}
+ \Prob(|B_N|>x)\le C_{\mathrm{tail}}e^{-c_{\mathrm{tail}}x^q},
+ \qquad x\ge0.
+\end{equation}
+Then every power of $|B_N|$ is uniformly integrable, so $\nu$ has
+moments of every order and $\E B_N^m\to\E B^m$ for $B\sim\nu$. Given
+$\eta$, $\sum_iu_i=N\eta+O_{\Pr}(\sqrt N)$, so the rescaled
+magnetization $N^{-3/4}\sum_iu_i$ also converges in law to $\nu$. As in
+\cref{sec:sharp} put $C_p(z)=\E[(zB+G)^{2(p-1)}]$, with $B\sim\nu$ and
+$G$ an independent standard normal; in both sections $B$ is the
+limiting rescaled magnetization of a competitor snapshot. Odd moments
+of $G$ vanish, so $C_p$ is an even polynomial with nonnegative
+coefficients and minimum $C_p(0)=(2p-3)!!$. Unless $\nu=\delta_0$, the
+coefficient of $z^2$ is positive, and $C_p$ is strictly increasing in
+$|z|$ and unbounded.
 
-\begin{theorem}[Critical Curie--Weiss stability]\label{thm:cw}
-Let $P\log N/N^{p-1}\to\alpha\in(0,\infty)$. For the critical
-Curie--Weiss codebook the typical strict-stability probability tends to
-\[
- \lambda\bigl(\{z:2\alpha C_p^{\mathrm{CW}}(z)<1\}\bigr),
- \qquad
- C_p^{\mathrm{CW}}(z)=\E[(zB+G)^{2(p-1)}],
-\]
-where $B\sim\lambda$ and $G$ is an independent standard normal. The
-limit is a continuous function of $\alpha$, and it is zero when
-$2\alpha(2p-3)!!\ge1$.
+\begin{theorem}[Product mixtures]\label{thm:mixture}
+Consider a product mixture with $B_N\to\nu$ in law and
+\eqref{eq:mixture-tail}, and let $P\log N/N^{p-1}\to\alpha\in(0,\infty)$.
+If $\nu(\{z:2\alpha C_p(z)=1\})=0$, the typical strict-stability
+probability tends to $\nu(\{z:2\alpha C_p(z)<1\})$.
 \end{theorem}
 
-For $p=3$, $C_3^{\mathrm{CW}}(z)=3+6z^2\E[B^2]+3z^4$, using $\E[B^4]=3$
-from integration by parts in the quartic density. This gives
-\cref{thm:intro-cw}, with $m_2=\E[B^2]$; the limit is strictly
-increasing for $c>6$ because $\lambda$ has a positive density and the
-sets $\{z:2C_3^{\mathrm{CW}}(z)<c\}$ are intervals that grow strictly
-with $c$.
+This is the conclusion of \cref{thm:sharp}, with $\nu$ now any limit
+law that satisfies the tail bound. Unless $\nu=\delta_0$, the level set
+$\{z:2\alpha C_p(z)=1\}$ has at most two points, so the hypothesis only
+excludes atoms of $\nu$ there. The tail bound controls the largest of
+the $P$ latent means, and some such condition is needed. The product
+mixture with latent mean $N^{-1/4}$ satisfies it with $\nu=\delta_1$,
+so for $\alpha<1/(2C_p(1))$ its typical-stability limit is one. Giving
+latent mean $1/2$ instead, with probability $N^{-1/2}$, leaves
+$\nu=\delta_1$ unchanged, but the computation of \cref{rem:rare-mass}
+applies with the same orders and bounds the limit superior by $1/2$.
 
-We prove \cref{thm:cw} by conditioning on latent fields. The Gaussian
-integral for the Curie--Weiss weight represents each snapshot by a
-latent field $\mathcal H$ of density proportional to $e^{-N\psi(h)}$,
-$\psi(h)=h^2/2-\log\cosh h$; given $\mathcal H=h$ the coordinates are
-independent with mean $\eta=\tanh h$. Independent global signs may be
-attached because the law is sign-symmetric. Put $B_N=N^{1/4}\eta$. The
-expansion $\psi(h)=h^4/12+O(h^6)$ and $\psi(h)\ge c_\psi\min(h^4,h^2)$
-for a constant $c_\psi>0$ show that $B_N$ converges in law and in all
-fixed moments to $\lambda$: with $\tilde h=N^{1/4}h$ the normalizing
-integral is bounded above and away from zero, and splitting at
-$|\tilde h|=N^{1/4}$ bounds the two tails by integrals of
-$e^{-c_\psi\tilde h^4}$ and $e^{-c_\psi\sqrt N\tilde h^2}$. Since
-$|N^{1/4}\tanh h|\le\min(|\tilde h|,N^{1/4})$, also
-$\Prob(|B_N|>x)\le C_{\mathrm{tail}}e^{-c_{\mathrm{tail}}x^4}$. Write
-$\eta_j$ and $B_{N,j}=N^{1/4}\eta_j$ for the latent mean of snapshot
-$j$; the $B_{N,j}$ are iid. Conditional on all latent fields, the
-snapshots are independent, with independent coordinates of means
-$\eta_j$, and independent of the global signs.
-
-\begin{lemma}[Fixed latent fields]\label{lem:cw-fields}
-Let $P\log N/N^{p-1}\to\alpha\in(0,\infty)$, $n=P-1$ and $B\sim\lambda$.
+\begin{lemma}[Fixed latent means]\label{lem:cw-fields}
+Let $P\log N/N^{p-1}\to\alpha\in(0,\infty)$, $n=P-1$, and let $B\sim\nu$ for a
+probability measure $\nu$ on $\mathbb R$ with moments of every order.
 Fix $M<\infty$, $\delta>0$ and $\delta_N\to0$, and let $\mathcal F_N$
-be the set of latent fields with $|B_{N,0}|\le M$,
+be the set of latent means with $|B_{N,0}|\le M$,
 $\max_{1\le j\le n}|B_{N,j}|\le(\log N)^{1/3}$ and
 \[
  \Bigl|\frac1n\sum_{j=1}^nB_{N,j}^m-\E B^m\Bigr|\le\delta_N
  \qquad\text{for even }m\text{ with }2\le m\le2(p-1).
 \]
-Conditional on latent fields in $\mathcal F_N$, and uniformly over
+Conditional on latent means in $\mathcal F_N$, and uniformly over
 $\mathcal F_N$, the target $\xi^0$ is a strict fixed point with
-probability tending to one if $2\alpha C_p^{\mathrm{CW}}(B_{N,0})\le1-\delta$,
+probability tending to one if $2\alpha C_p(B_{N,0})\le1-\delta$,
 and has a strictly energy-lowering flip with probability tending to one
-if $2\alpha C_p^{\mathrm{CW}}(B_{N,0})\ge1+\delta$.
+if $2\alpha C_p(B_{N,0})\ge1+\delta$.
 \end{lemma}
 
 \begin{proof}
-Fix fields in $\mathcal F_N$. All probabilities below are conditional
+Fix latent means in $\mathcal F_N$. All probabilities below are conditional
 on them, and all bounds are uniform over $\mathcal F_N$; in particular
 $X=o_{\Pr}(1)$ means that $\Prob(|X|>\eps)\to0$ for every $\eps>0$
-uniformly over fields in $\mathcal F_N$, and likewise for $O_{\Pr}$.
+uniformly over latent means in $\mathcal F_N$, and likewise for $O_{\Pr}$.
 Then $|\eta_0|\le MN^{-1/4}$ and
 $\max_{1\le j\le n}|\eta_j|\le N^{-1/4}(\log N)^{1/3}$; below, $j$
 ranges over $1,\dots,n$.
@@ -1206,14 +1285,14 @@ empirical moments through order $2(p-1)$ are bounded.
 As a function of $x$, $\varphi_p(zx)$ is a
 polynomial of degree $2(p-1)$ with only even powers of $x$, whose
 coefficients are polynomials in $z$, and
-$\E[\varphi_p(zB)]=C_p^{\mathrm{CW}}(z)$. The empirical-moment
+$\E[\varphi_p(zB)]=C_p(z)$. The empirical-moment
 condition therefore gives
-$n^{-1}\sum_j\varphi_p(z_N^{\rm out}B_{N,j})=C_p^{\mathrm{CW}}(z_N^{\rm
+$n^{-1}\sum_j\varphi_p(z_N^{\rm out}B_{N,j})=C_p(z_N^{\rm
 out})+o(1)$ on $\mathcal T_N$. The bound on $\max_j|B_{N,j}|$ gives
 $\sum_j\E[b_j^4\mid t]=O(nN^{-2(p-1)}(\log N)^{4(p-1)/3})=o(L^4)$,
 since $L^4=n^2/N^{2(p-1)}$. The competitors are independent given $t$,
-so conditional Chebyshev and continuity of $C_p^{\mathrm{CW}}$ give
-$\sum_jb_j^2=(C_p^{\mathrm{CW}}(B_{N,0})+o_{\Pr}(1))L^2$.
+so conditional Chebyshev and continuity of $C_p$ give
+$\sum_jb_j^2=(C_p(B_{N,0})+o_{\Pr}(1))L^2$.
 
 \emph{Maxima and stability.} The exterior-overlap means are at most
 $\max_j|\eta_j|\,|\sum_{\ell\notin I}t_\ell|=O(\sqrt N(\log N)^{1/3})$,
@@ -1226,8 +1305,8 @@ Hoeffding's inequality and union bounds over competitors give
 $\max_j|\widehat q_j|=O(\sqrt{N\log N})$ and
 $\max_j|q_j-\widehat q_j|=O(\sqrt{d_I\log N})$, and the derivative
 argument of \cref{lem:removal} gives the weight error of that lemma and
-$\sigma_i^2=(C_p^{\mathrm{CW}}(B_{N,0})+o_{\Pr}(1))L^2$ uniformly in
-$i$. If $2\alpha C_p^{\mathrm{CW}}(B_{N,0})\le1-\delta$, then
+$\sigma_i^2=(C_p(B_{N,0})+o_{\Pr}(1))L^2$ uniformly in
+$i$. If $2\alpha C_p(B_{N,0})\le1-\delta$, then
 $\max_i\sigma_i^2\le c_0/\log N$ for some $c_0<1/2$ with probability
 tending to one, and \cref{lem:sign} gives stability.
 
@@ -1236,10 +1315,10 @@ $Y_i=\sum_j(g_0g_j)b_j(x_{ji}-t_i\eta_j)$. First, conditional on the
 target, the competitor spins outside $I$ and the global signs, the $b_j$
 are fixed and the spins $u^j_i$, $i\in I$, are independent with means
 $\eta_j$. So the $Y_i$ are independent and centered with variance
-$V_i=\sum_jb_j^2(1-\eta_j^2)=(C_p^{\mathrm{CW}}(B_{N,0})+o_{\Pr}(1))L^2$,
+$V_i=\sum_jb_j^2(1-\eta_j^2)=(C_p(B_{N,0})+o_{\Pr}(1))L^2$,
 and the maximum weight gives the Berry--Esseen rate of
 \cref{lem:independent-sites}. If
-$2\alpha C_p^{\mathrm{CW}}(B_{N,0})\ge1+\delta$, the test-site argument
+$2\alpha C_p(B_{N,0})\ge1+\delta$, the test-site argument
 of the proof of \cref{thm:sharp} gives, with probability tending to
 one, a site $i\in I$ with $Y_i\le-1-2L/\log N$. Second, conditional on
 all snapshots, $Z_i-Y_i$ is a signed sum in the fair signs $g_0g_j$.
@@ -1250,68 +1329,73 @@ $\max_{i\in I}|Z_i-Y_i|\le L/\log N$ with probability tending to one.
 On the intersection of the two events, $Z_i<-1$ at that site.
 \end{proof}
 
-\begin{proof}[Proof of \cref{thm:cw}]
-The $B_{N,j}$ are iid, converge to $\lambda$ in law and in every fixed
-moment, and satisfy the quartic tail bound. So
-$\max_j|B_{N,j}|\le(\log N)^{1/3}$ with probability tending to one,
-and Chebyshev's inequality gives $\delta_N\to0$ for which the
-empirical-moment condition of \cref{lem:cw-fields} holds with
-probability tending to one. Both events concern the competitor fields,
-which are independent of $B_{N,0}$. Fix $M$ and $\delta$. By
-\cref{lem:cw-fields}, the probability that the target is a strict
-fixed point differs from
-$\Prob(|B_{N,0}|\le M,\ 2\alpha C_p^{\mathrm{CW}}(B_{N,0})\le1-\delta)$
-by at most $\Prob(|B_{N,0}|>M)+\Prob(|2\alpha
-C_p^{\mathrm{CW}}(B_{N,0})-1|<\delta)+o(1)$.
+\begin{proof}[Proof of \cref{thm:mixture}]
+The $B_{N,j}$ are iid copies of $B_N$. Since $q>3$, a union bound and
+\eqref{eq:mixture-tail} give
+$\Prob(\max_j|B_{N,j}|>(\log N)^{1/3})\le PC_{\mathrm{tail}}
+\exp[-c_{\mathrm{tail}}(\log N)^{q/3}]\to0$. The moments of $B_N$
+converge to those of $\nu$ and are bounded, so Chebyshev's inequality
+gives $\delta_N\to0$ for which the empirical-moment condition of
+\cref{lem:cw-fields} holds with probability tending to one. Both events
+concern the competitor means, which are independent of $B_{N,0}$.
+Choose $M$ and $\delta$ with $\nu(\{\pm M\})=0$ and
+$\nu(\{z:2\alpha C_p(z)=1\pm\delta\})=0$; all but countably many
+values qualify. By \cref{lem:cw-fields}, the probability that the
+target is a strict fixed point differs from
+$\Prob(|B_{N,0}|\le M,\ 2\alpha C_p(B_{N,0})\le1-\delta)$ by at most
+$\Prob(|B_{N,0}|>M)+\Prob(|2\alpha C_p(B_{N,0})-1|<\delta)+o(1)$.
 
-The function $C_p^{\mathrm{CW}}$ is an even polynomial, strictly
-increasing in $|z|$ because its coefficients on positive even powers
-are positive, and its minimum is $C_p^{\mathrm{CW}}(0)=(2p-3)!!$. Its
-level sets are therefore finite, and $\lambda$, which has a continuous
-density, gives them zero mass. Letting $N\to\infty$, then $\delta\to0$
-and $M\to\infty$, the probability tends to
-$\lambda(\{z:2\alpha C_p^{\mathrm{CW}}(z)<1\})$. The same null level
-sets give continuity in $\alpha$, and the limit vanishes when
-$2\alpha(2p-3)!!\ge1$.
+As $N\to\infty$, $B_{N,0}\to\nu$ in law and $C_p$ is continuous. The
+boundary of $\{z:|z|\le M,\ 2\alpha C_p(z)\le1-\delta\}$ is
+$\nu$-null by the choice of $M$ and $\delta$, so the main term tends to
+$\nu(\{z:|z|\le M,\ 2\alpha C_p(z)\le1-\delta\})$. By the portmanteau
+theorem the error terms have limits superior at most
+$\nu(\{z:|z|\ge M\})$ and $\nu(\{z:|2\alpha C_p(z)-1|\le\delta\})$.
+Letting $\delta\to0$ and using $\nu(\{z:2\alpha C_p(z)=1\})=0$, then
+$M\to\infty$, the probability tends to $\nu(\{z:2\alpha C_p(z)<1\})$.
 \end{proof}
 
-Whole-codebook failure needs only targets of a fixed magnetization, and
-at the critical scale a codebook contains many of them.
+Whole-codebook failure needs only targets of a fixed magnetization.
+When $\nu$ has unbounded support, a codebook at the critical scale
+contains many of them.
 
 \begin{corollary}[Whole-codebook failure]\label{cor:cw-whole}
-Let $\alpha_1\le P\log N/N^{p-1}\le\alpha_2$ for all large $N$, with
-fixed $0<\alpha_1\le\alpha_2<\infty$. In a critical Curie--Weiss
-codebook some stored pattern has a strictly energy-lowering flip with
-probability tending to one.
+Consider a product mixture with $B_N\to\nu$ in law and
+\eqref{eq:mixture-tail}, where $\nu$ has unbounded support, and let
+$\alpha_1\le P\log N/N^{p-1}\le\alpha_2$ for all large $N$, with fixed
+$0<\alpha_1\le\alpha_2<\infty$. Then some stored pattern has a strictly
+energy-lowering flip with probability tending to one.
 \end{corollary}
 
 \begin{proof}
-First let $P\log N/N^{p-1}\to\alpha\in(0,\infty)$. Since
-$C_p^{\mathrm{CW}}$ is even, increasing in $|z|$ and unbounded, there
-is $z_0>0$ with $2\alpha C_p^{\mathrm{CW}}(z_0)>1$; put
-$J=[z_0,z_0+1]$. The $P$ fields $B_{N,0},\dots,B_{N,P-1}$ are iid with
-law converging to $\lambda$, which has a positive density, so
-$\Prob(B_{N,j}\in J)\to\lambda(J)>0$, and some $B_{N,j}$ lies in $J$
-with probability tending to one; let $\mu$ be the least such index. As
-in the proof of \cref{thm:cw}, with probability tending to one the
-maximum of all $P$ fields is at most $(\log N)^{1/3}$ and their
-empirical moments of even order $m\le2(p-1)$, taken over all $P$
-indices, are within some $\delta_N\to0$ of $\E B^m$. Removing the
-entry $B_{N,\mu}\in J$ changes each of these moments by $O(1/n)$. So,
-with probability tending to one, the conditions of \cref{lem:cw-fields}
-hold with $\mu$ as the target index, its $n$ competitors
-$j\neq\mu$, $M=z_0+1$ and $\delta_N+O(1/n)$ in place of $\delta_N$.
+First let $P\log N/N^{p-1}\to\alpha\in(0,\infty)$. Since $\nu\ne\delta_0$,
+$C_p$ is even, increasing in $|z|$ and unbounded, so there is $z_0>0$
+with $2\alpha C_p(z_0)>1$. Since the support of $\nu$ is unbounded, it
+contains a point $z_1$ with $|z_1|>z_0+1/2$; the open interval
+$J=(z_1-1/2,z_1+1/2)$ then has $\nu(J)>0$ and lies in
+$\{z:|z|>z_0\}$. The $P$ means $B_{N,0},\dots,B_{N,P-1}$ are iid, and
+by the portmanteau theorem $\liminf_N\Prob(B_{N,j}\in J)\ge\nu(J)>0$,
+so some $B_{N,j}$ lies in $J$ with probability tending to one; let
+$\mu$ be the least such index. As in the proof of \cref{thm:mixture},
+with probability tending to one the maximum of all $P$ means is at
+most $(\log N)^{1/3}$ and their empirical moments of even order
+$m\le2(p-1)$, taken over all $P$ indices, are within some
+$\delta_N\to0$ of $\E B^m$. Removing the entry $B_{N,\mu}$, which is
+bounded by $M=|z_1|+1/2$, changes each of these moments by $O(1/n)$.
+So, with probability tending to one, the conditions of
+\cref{lem:cw-fields} hold with $\mu$ as the target index, its $n$
+competitors $j\neq\mu$, this $M$ and $\delta_N+O(1/n)$ in place of
+$\delta_N$.
 
-Choosing the target by its field introduces no bias. The index $\mu$
-is a function of the latent fields, and \cref{lem:cw-fields} is a
-statement conditional on them: given the fields, $\mu$ is fixed and the
+Choosing the target by its latent mean introduces no bias. The index
+$\mu$ is a function of the latent means, and \cref{lem:cw-fields} is a
+statement conditional on them: given the means, $\mu$ is fixed and the
 patterns are independent, with independent coordinates of means
 $\eta_j$ and independent global signs, which is the setting of the
-lemma with the indices $0$ and $\mu$ exchanged. Since
-$2\alpha C_p^{\mathrm{CW}}(B_{N,\mu})\ge2\alpha
-C_p^{\mathrm{CW}}(z_0)>1$, the lemma, uniform over the fields, gives
-$\xi^\mu$ a strictly energy-lowering flip with probability tending to
-one.
+lemma with the indices $0$ and $\mu$ exchanged. Since $|B_{N,\mu}|>z_0$,
+$2\alpha C_p(B_{N,\mu})\ge2\alpha C_p(z_0)>1$, and the lemma, uniform
+over the latent means, gives $\xi^\mu$ a strictly energy-lowering flip
+with probability tending to one.
 
 In general, suppose the claim fails. Then there are $\eps>0$ and a
 subsequence along which the probability is at most $1-\eps$. A further
@@ -1320,14 +1404,75 @@ the argument above, whose estimates all hold along subsequences, gives
 probability tending to one along it, a contradiction.
 \end{proof}
 
-On the critical scale the two notions thus separate completely. With
-$c=1/\alpha$, typical stability has a positive limit exactly when
-$c>2(2p-3)!!$, that is $c>6$ for $p=3$, and whole-codebook stability
-fails at every $c$.
+\subsection{Critical Curie--Weiss patterns}
 
-The Curie--Weiss law also gives a reversal without a constructed
-mixture. Its covariance matrix is matched by a block law whose
-magnetization does not fluctuate on the scale $N^{3/4}$.
+Let the snapshots be independent draws from the critical Curie--Weiss
+law
+\[
+ \Prob(u)=\frac1{\mathcal Z_N}
+       \exp\!\left(\frac{(\sum_i u_i)^2}{2N}\right),
+ \qquad u\in\{\pm1\}^N ,
+\]
+and let $\lambda$ be the law with density proportional to
+$e^{-z^4/12}$, the classical limit of $N^{-3/4}\sum_iu_i$
+\cite{EllisNewman1978}. The Gaussian integral for the Curie--Weiss
+weight represents each snapshot by a latent field $\mathcal H$ of
+density proportional to $e^{-N\psi(h)}$, $\psi(h)=h^2/2-\log\cosh h$;
+given $\mathcal H=h$ the coordinates are independent with mean
+$\eta=\tanh h$. So the law is a product mixture, and independent global
+signs may be attached because it is sign-symmetric. The expansion
+$\psi(h)=h^4/12+O(h^6)$ and $\psi(h)\ge c_\psi\min(h^4,h^2)$ for a
+constant $c_\psi>0$ show that $B_N=N^{1/4}\eta$ converges in law to
+$\lambda$: with $\tilde h=N^{1/4}h$ the normalizing integral is
+bounded above and away from zero, and splitting at $|\tilde h|=N^{1/4}$
+bounds the two tails by integrals of $e^{-c_\psi\tilde h^4}$ and
+$e^{-c_\psi\sqrt N\tilde h^2}$. Since
+$|N^{1/4}\tanh h|\le\min(|\tilde h|,N^{1/4})$, also
+$\Prob(|B_N|>x)\le C_{\mathrm{tail}}e^{-c_{\mathrm{tail}}x^4}$, which is
+\eqref{eq:mixture-tail} with $q=4$.
+
+\begin{theorem}[Critical Curie--Weiss stability]\label{thm:cw}
+Let $P\log N/N^{p-1}\to\alpha\in(0,\infty)$. For the critical
+Curie--Weiss codebook the typical strict-stability probability tends to
+\[
+ \lambda\bigl(\{z:2\alpha C_p^{\mathrm{CW}}(z)<1\}\bigr),
+ \qquad
+ C_p^{\mathrm{CW}}(z)=\E[(zB+G)^{2(p-1)}],
+\]
+where $B\sim\lambda$ and $G$ is an independent standard normal. The
+limit is a continuous function of $\alpha$, and it is zero when
+$2\alpha(2p-3)!!\ge1$.
+\end{theorem}
+
+\begin{proof}
+The critical Curie--Weiss law is a product mixture with $\nu=\lambda$
+that satisfies \eqref{eq:mixture-tail}, and $C_p^{\mathrm{CW}}$ is the
+function $C_p$ of \cref{thm:mixture} for this $\nu$. Since
+$\lambda\ne\delta_0$, every level set of $C_p^{\mathrm{CW}}$ has at most
+two points, and $\lambda$, which has a continuous density, gives it
+zero mass. \Cref{thm:mixture} gives the limit, the same null level sets
+give continuity in $\alpha$, and $C_p^{\mathrm{CW}}\ge(2p-3)!!$ makes the
+limit vanish when $2\alpha(2p-3)!!\ge1$.
+\end{proof}
+
+For $p=3$, $C_3^{\mathrm{CW}}(z)=3+6z^2\E[B^2]+3z^4$, using $\E[B^4]=3$
+from integration by parts in the quartic density. This gives
+\cref{thm:intro-cw}, with $m_2=\E[B^2]$; the limit is strictly
+increasing for $c>6$ because $\lambda$ has a positive density and the
+sets $\{z:2C_3^{\mathrm{CW}}(z)<c\}$ are intervals that grow strictly
+with $c$.
+
+On the critical scale the two notions of stability thus separate
+completely. With $c=1/\alpha$, typical stability has a positive limit
+exactly when $c>2(2p-3)!!$, that is $c>6$ for $p=3$, while $\lambda$
+has unbounded support, so by \cref{cor:cw-whole} whole-codebook
+stability fails at every $c$.
+
+The Curie--Weiss limit is continuous in $c$ and lies strictly between
+$0$ and $1$ for $c>2(2p-3)!!$, whereas a block law with one amplitude
+jumps from $0$ to $1$ at a single threshold. The two curves must
+therefore cross. The next proposition shows that the crossing survives
+matching the covariance matrix exactly, and locates it.
 
 \begin{proposition}[A covariance-matched block law]\label{prop:cw-natural}
 For each $N$ let $\mathcal L^{\mathrm{blk}}_N$ force a uniformly random
@@ -1406,7 +1551,8 @@ fixed magnetization; \cref{cor:cw-whole} proves it.
 
 \begin{remark}[The magnetization law is not enough]\label{rem:rare-mass}
 Weak convergence of the rescaled magnetization alone does not give the
-conclusion of \cref{thm:cw} for every exchangeable law. Add to the
+conclusion of \cref{thm:sharp,thm:mixture} for every exchangeable law.
+Add to the
 shuffled block law a mass $N^{-1/2}$ of the rare snapshots of the proof
 of \cref{thm:scalar-limits}, which force a uniformly random set of
 $\lfloor N/2\rfloor$ sites to $+1$. The law stays coordinate-exchangeable,
@@ -1573,13 +1719,17 @@ between targets that share competitors.
 \item \emph{Curie--Weiss codebooks.} Whole-codebook stability fails on
 the scale $N^{p-1}/\log N$ (\cref{cor:cw-whole}). The scale at which it
 holds, suggested in \cref{rem:cw-whole} to be
-$N^{p-1}/(\log N)^{(p+1)/2}$, needs the estimates of \cref{thm:cw} for
-targets whose magnetization grows with $N$.
-\item \emph{Other exchangeable laws.} \Cref{rem:rare-mass} shows that
-weak convergence of the rescaled magnetization does not determine the
-limit. Which further condition suffices is open, as is
-the claim that blocks of size $N^a$ give the iid constant for $a<3/4$
-and a smaller scale for $a>3/4$.
+$N^{p-1}/(\log N)^{(p+1)/2}$, needs the estimates of
+\cref{lem:cw-fields} for targets whose magnetization grows with $N$.
+\item \emph{Other exchangeable laws.} \Cref{thm:sharp,thm:mixture} give
+the limit $\nu(\{z:2\alpha C_p(z)<1\})$ for block laws and for product
+mixtures with a tail bound, and \cref{rem:rare-mass} shows that
+convergence in law of the rescaled magnetization alone does not
+suffice. Every coordinate-exchangeable law is a mixture, over its total
+spin, of uniform laws with a fixed total spin. Whether a tail bound on
+the rescaled magnetization gives the same limit for all such laws is
+open, as is the claim that blocks of size $N^a$ give the iid constant
+for $a<3/4$ and a smaller scale for $a>3/4$.
 \item \emph{Retrieval dynamics.} \Cref{cor:cue} covers one synchronous
 pass. Further passes, asynchronous dynamics and basins of attraction
 are not treated, nor a lower bound for the fraction of wrong bits.

@@ -1,4 +1,4 @@
-# Equal covariance, different fixed-point stability in odd-degree dense associative memory
+# Strict fixed points in odd-degree dense associative memory: sharp thresholds and magnetized patterns
 
 Manuscript, simulation code, data and a Lean check for a study of strict
 one-spin stability of stored patterns in the dense associative memory
