@@ -47,7 +47,8 @@ def heuristic_stability(rng, sites, rho, target_block, competitor_block, mass, l
 
 def stratum_prediction(seed, sites, rho, stratum, setting, loads, trials):
     rng = np.random.default_rng(np.random.SeedSequence([seed, sites, round(1000 * rho), stratum]))
-    return heuristic_stability(rng, sites, rho, *setting, loads, trials)
+    target_block, competitor_block, mass = setting
+    return heuristic_stability(rng, sites, rho, target_block, competitor_block, mass, loads, trials)
 
 
 def crossing(cs, rates):

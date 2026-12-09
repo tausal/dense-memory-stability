@@ -7,12 +7,19 @@ on:
 jobs:
   python:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.14"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.14"
+          python-version: ${{ matrix.python-version }}
       - run: pip install -r requirements.txt
+      - name: Editor type check
+        run: |
+          pip install pyright==1.1.414
+          pyright --pythonpath "$(which python)" formal paper
       - name: Brute-force kernel tests
         run: python -m pytest formal -q
       - name: Supplement archive matches the repository

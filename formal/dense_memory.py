@@ -150,7 +150,7 @@ def flip_polynomials(q, degree=3):
     """
     if degree < 1 or degree % 2 == 0:
         raise ValueError("degree must be odd and positive")
-    odd = even = 0
+    odd = even = q * 0
     for k in range(1, degree + 1):
         term = math.comb(degree, k) * 2**k * q**(degree - k)
         if k % 2:

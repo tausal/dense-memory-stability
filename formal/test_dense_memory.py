@@ -124,7 +124,7 @@ def test_flip_polynomials_cubic_case():
     assert np.array_equal(even, 12 * q)
 
 
-@pytest.mark.parametrize("degree", [3, 5])
+@pytest.mark.parametrize("degree", [1, 3, 5])
 @pytest.mark.parametrize("law", LAWS)
 def test_strict_costs_match_brute_force(degree, law):
     rng = np.random.default_rng([degree, *law[:2]])
@@ -137,7 +137,7 @@ def test_strict_costs_match_brute_force(degree, law):
             assert np.array_equal(cost, expected)
 
 
-@pytest.mark.parametrize("degree", [3, 5])
+@pytest.mark.parametrize("degree", [1, 3, 5])
 @pytest.mark.parametrize("flipped", [0, 1, 6, 11])
 def test_cue_fields_match_brute_force(degree, flipped):
     rng = np.random.default_rng([degree, flipped])

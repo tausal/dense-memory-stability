@@ -9,6 +9,24 @@ It is a preprint and has not been peer reviewed. The date on its first
 page is the date of the build; the PDF is rebuilt from `paper/main.tex`
 whenever the manuscript changes.
 
+## Quick start
+
+With Python 3.12 or newer, from the repository root:
+
+    python3 -m venv .venv
+    .venv/bin/pip install -r requirements.txt
+    .venv/bin/python -m pytest formal
+
+On Windows, use `.venv\Scripts\pip` and `.venv\Scripts\python`. The
+tests take a few seconds. To rerun an experiment, for example Figure 1
+at small sizes:
+
+    cd formal
+    ../.venv/bin/python simulate_threshold_reversal.py --moment 2 --sizes 64 128 --trials 50 --output ../reproduction/figure1
+
+Editors that use Pyright or Pylance, such as VS Code, pick up `.venv`
+and the `formal/` imports from `pyrightconfig.json`.
+
 ## Contents
 
 | Path | What it is |
@@ -25,6 +43,7 @@ whenever the manuscript changes.
 | `formal/gaussian_heuristic.py` | Gaussian approximation of the 50% crossings with the per-trial variance. |
 | `formal/simulate_stability.py` | An earlier iid/shuffled-block comparison with a Gaussian prediction. |
 | `requirements.txt` | The package versions with which the recorded CSVs reproduce exactly. |
+| `pyrightconfig.json` | Points editors at `.venv` and the `formal/` modules. |
 | `formal/figures/` | Figures and the raw counts behind them. |
 | `formal/ShuffleVariance.lean`, `formal/lean-toolchain` | Lean 4 check of the orbit-variance identity behind the tensor projection lemma. |
 | `formal/FlipCost.lean` | Lean 4 check of the flip identities the simulation kernel evaluates. |
