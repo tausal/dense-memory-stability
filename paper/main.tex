@@ -1382,40 +1382,62 @@ energy-lowering flip with probability tending to one.
 \end{corollary}
 
 \begin{proof}
-First let $P\log N/N^{p-1}\to\alpha\in(0,\infty)$. Since $\nu\ne\delta_0$,
-$C_p$ is even, increasing in $|z|$ and unbounded, so there is $z_0>0$
-with $2\alpha C_p(z_0)>1$. Since the support of $\nu$ is unbounded, it
-contains a point $z_1$ with $|z_1|>z_0+1/2$; the open interval
-$J=(z_1-1/2,z_1+1/2)$ then has $\nu(J)>0$ and lies in
-$\{z:|z|>z_0\}$. The $P$ means $B_{N,0},\dots,B_{N,P-1}$ are iid, and
-by the portmanteau theorem $\liminf_N\Prob(B_{N,j}\in J)\ge\nu(J)>0$,
-so some $B_{N,j}$ lies in $J$ with probability tending to one; let
-$\mu$ be the least such index. As in the proof of \cref{thm:mixture},
-with probability tending to one the maximum of all $P$ means is at
-most $(\log N)^{1/3}$ and their empirical moments of even order
-$m\le2(p-1)$, taken over all $P$ indices, are within some
-$\delta_N\to0$ of $\E B^m$. Removing the entry $B_{N,\mu}$, which is
-bounded by $M=|z_1|+1/2$, changes each of these moments by $O(1/n)$.
-So, with probability tending to one, the conditions of
-\cref{lem:cw-fields} hold with $\mu$ as the target index, its $n$
-competitors $j\neq\mu$, this $M$ and $\delta_N+O(1/n)$ in place of
-$\delta_N$.
+First let $P\log N/N^{p-1}\to\alpha\in(0,\infty)$, so that $P\to\infty$
+and $n=P-1\to\infty$. Since the support of $\nu$ is unbounded,
+$\nu\ne\delta_0$, so $C_p$ is strictly increasing in $|z|$ and
+unbounded, and there is $z_0>0$ with $2\alpha C_p(z_0)>1$; put
+$\delta=2\alpha C_p(z_0)-1>0$. The support of $\nu$ contains a point
+$z_1$ with $|z_1|>z_0+1/2$, so the open interval
+$J=(z_1-1/2,z_1+1/2)$ lies in $\{z:|z|>z_0\}$ and has $\nu(J)>0$. Put
+$M=|z_1|+1/2$ and $\pi_N=\Prob(B_N\in J)$. By the portmanteau theorem,
+$\liminf_N\pi_N\ge\nu(J)>0$.
 
-Choosing the target by its latent mean introduces no bias. The index
-$\mu$ is a function of the latent means, and \cref{lem:cw-fields} is a
-statement conditional on them: given the means, $\mu$ is fixed and the
+\emph{The target.} Let $E_N$ be the event that $B_{N,j}\in J$ for some
+$j\in\{0,\dots,P-1\}$. On $E_N$ let $\mu$ be the least such $j$, and off
+$E_N$ put $\mu=0$. The $B_{N,j}$ are iid, so
+$\Prob(E_N^c)=(1-\pi_N)^P\le e^{-P\pi_N}\to0$. On $E_N$,
+$|B_{N,\mu}|<M$ and $2\alpha C_p(B_{N,\mu})\ge2\alpha
+C_p(z_0)=1+\delta$.
+
+\emph{The competitors.} As in the proof of \cref{thm:mixture}, a union
+bound and \eqref{eq:mixture-tail} give
+$\max_{0\le j<P}|B_{N,j}|\le(\log N)^{1/3}$ with probability tending
+to one. Chebyshev's inequality gives a deterministic sequence
+$\delta_N\to0$ such that, with probability tending to one, the averages
+$A_m=P^{-1}\sum_{j=0}^{P-1}B_{N,j}^m$ satisfy $|A_m-\E B^m|\le\delta_N$
+for every even $m$ with $2\le m\le2(p-1)$. The average of $B_{N,j}^m$
+over the $n$ indices $j\ne\mu$ equals $A_m+(A_m-B_{N,\mu}^m)/n$. On
+$E_N$ and the moment event, for large $N$, $|A_m|\le\E B^m+1$ and
+$B_{N,\mu}^m\le M^m$, so this average is within
+$\delta_N'=\delta_N+K/n$ of $\E B^m$, where
+$K=\max_m(\E B^m+1+M^m)$ is a constant. Let $\mathcal G_N$ be the
+intersection of $E_N$, the maximum event and the moment event. It is
+determined by the latent means, and $\Prob(\mathcal G_N)\to1$.
+
+\emph{Conditioning.} The index $\mu$ is a function of the latent means,
+so conditioning on them fixes $\mu$. Given the latent means, the
 patterns are independent, with independent coordinates of means
-$\eta_j$ and independent global signs, which is the setting of the
-lemma with the indices $0$ and $\mu$ exchanged. Since $|B_{N,\mu}|>z_0$,
-$2\alpha C_p(B_{N,\mu})\ge2\alpha C_p(z_0)>1$, and the lemma, uniform
-over the latent means, gives $\xi^\mu$ a strictly energy-lowering flip
-with probability tending to one.
+$\eta_j$ and independent global signs. After the labels $0$ and $\mu$
+are exchanged, this is the setting of \cref{lem:cw-fields}. On
+$\mathcal G_N$, its hypotheses hold with target $\xi^\mu$, competitors
+$\xi^j$ for $j\ne\mu$, and $M$, $\delta$ and $\delta_N'$ as above, and
+$2\alpha C_p(B_{N,\mu})\ge1+\delta$. The lemma is uniform over latent
+means in its set $\mathcal F_N$, which contains $\mathcal G_N$, so
+\[
+ \inf_{\mathcal G_N}\Prob\bigl(\xi^\mu\text{ has a strictly
+ energy-lowering flip}\bigm|\text{latent means}\bigr)\to1,
+\]
+where the infimum is over latent means in $\mathcal G_N$. Averaging
+over the latent means, the unconditional probability of such a flip is
+at least this infimum times $\Prob(\mathcal G_N)$, which tends to one.
 
-In general, suppose the claim fails. Then there are $\eps>0$ and a
-subsequence along which the probability is at most $1-\eps$. A further
-subsequence has $P\log N/N^{p-1}\to\alpha\in[\alpha_1,\alpha_2]$, and
-the argument above, whose estimates all hold along subsequences, gives
-probability tending to one along it, a contradiction.
+\emph{General loads.} Suppose the claim fails. Then there are $\eps>0$
+and a subsequence of sizes along which the probability is at most
+$1-\eps$, and a further subsequence along which
+$P\log N/N^{p-1}\to\alpha\in[\alpha_1,\alpha_2]$. Every step above,
+\cref{lem:cw-fields} included, uses only that $N\to\infty$ along the
+sizes considered, so it applies along this subsequence and gives
+probability tending to one, a contradiction.
 \end{proof}
 
 \subsection{Critical Curie--Weiss patterns}
