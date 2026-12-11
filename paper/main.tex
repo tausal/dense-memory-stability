@@ -417,7 +417,8 @@ Bao--Zhang--Mao \cite{BaoZhangMao2022} & random & energy difference;
 proof & lower and upper capacity bounds for one-step convergence within
 a Hamming radius; for $p=3$ the upper bound is $N^2/6$\\\addlinespace[2pt]
 De Marzo--Iannelli \cite{DeMarzoIannelli2023} & correlated Ising &
-induced field; signal-to-noise & criterion through one field variance\\\addlinespace[2pt]
+induced field; signal-to-noise & criterion, Eq.~(6), with an ensemble
+aligned-field variance\\\addlinespace[2pt]
 Sakurai et al.\ \cite{Sakurai2026} & iid biased & conditioned-Gaussian
 signal-to-noise & scale $N^{p-1}/\log N$ without bias; change of scale for $p\ge4$
 under fixed bias\\\addlinespace[2pt]
@@ -431,7 +432,8 @@ McEliece et al.\ \cite{McEliece1987}, Bovier \cite{Bovier1999} & iid
 fair, $p=2$ & quadratic model & typical scale $N/(2\log N)$, all
 $N/(4\log N)$; sharp converse \cite{Bovier1999}\\\addlinespace[2pt]
 this paper & iid fair; magnetized & exact flip; proof & sharp typical
-thresholds with converse; all for $c>2pC_p(z_*)$\\
+thresholds with converse; a sufficient condition for all, for finite
+block-amplitude laws\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -446,7 +448,8 @@ $1/30$ for all memories to be stable and $1/18$ for the expected
 fraction of stable memories, and leaves tight upper capacities open.
 These are sufficient conditions for their update rule; for the exact
 flip rule at $p=d+1=3$ the corresponding prefactors here are $1/18$,
-sufficient (\cref{prop:whole}), and $1/6$, sharp (\cref{thm:sharp}).
+sufficient for all patterns, and $1/6$, sharp for a typical pattern
+(\cref{thm:sharp}, and \cref{cor:subcritical-blocks} with $k_N=0$).
 Demircigil, Heusel, L\"owe, Upgang and Vermet prove the sufficient
 condition $c_p>2(2p-3)!!$ for one specified stored pattern under the
 induced-field update built from $N^{-(p-1)}\sum_\mu(\xi^\mu)^{\otimes p}$
@@ -520,14 +523,13 @@ analyse spatially correlated Ising patterns in dense memories with the induced f
 \cite{DeMarzoIannelli2023}. With $X=\xi_i^1h_i(\xi^1)$, their
 criterion, Eq.~(6), is $\sqrt{C}\,\E[X]\ge\sqrt{\Var(X)}$ with $C$ set
 by the tolerated fault level, and for odd-order Ising patterns their
-Appendix~B gives $\E[X]=1$, so the criterion uses one ensemble field
-variance; for interaction degree $p$ its leading term is a multiple of
-$M_{2(p-1)}$. No criterion that depends on the pattern law only through
-one $M_r$ can decide exact stability: \cref{thm:scalar-limits} gives,
+Appendix~B gives $\E[X]=1$. Their signal-to-noise criterion thus uses
+an ensemble aligned-field variance. For the exact flip rule studied
+here, \cref{prop:odd-reversal} shows that even matching $M_{2(p-1)}$
+exactly permits a reversal of typical-target stability, and it does
+the same for $M_2$, $M_4$ and $M_6$; \cref{thm:scalar-limits} gives,
 for every $r$, two laws with equal $M_r$ that are stable on different
-scales, and \cref{prop:odd-reversal} reverses the typical-stability
-ordering at the critical scale for $r\in\{2,4,6\}$ and for
-$r=2(p-1)$.
+scales.
 
 \subsection{Notation}\label{sec:notation}
 
@@ -942,12 +944,11 @@ allows. Then $\nu=\delta_0$ and $C_p(0)=\E[G^{2(p-1)}]=(2p-3)!!$, so
 \cref{prop:whole}, with $z_*=0$, the whole-codebook statement.
 \end{proof}
 
-A shuffled block of size $o(N^{3/4})$ is therefore invisible to
-stability: the constants are those of iid fair spins. At size
-$\lfloor bN^{3/4}\rfloor$ the typical constant is
-$2C_p(b)=2\E[(b^2+G)^{2(p-1)}]$, which tends to the iid constant as
-$b\to0$, so $N^{3/4}$ is the smallest block size that the stability
-threshold detects.
+A shuffled block of size $o(N^{3/4})$ leaves the first-order
+typical-target threshold unchanged. At size $\lfloor bN^{3/4}\rfloor$
+the typical constant is $2C_p(b)=2\E[(b^2+G)^{2(p-1)}]$, which tends to
+the iid constant as $b\to0$, so $N^{3/4}$ is the smallest block size
+that the first-order threshold detects.
 
 The proof reduces to \cref{lem:master} through a general estimate for
 the weights, \cref{lem:weights}, whose hypotheses
@@ -1407,10 +1408,15 @@ $N^{p-1}\E[b_j^2\mid t,\kappa_j]\pto\E[(b\kappa_j+G)^{2(p-1)}]$
 uniformly over the finitely many values of $\kappa_j$, so the average
 over $j\ne\mu$ tends to $C_p(b)$ on $\mathcal E_N$ and (iii) holds with
 $C_N=C_p(b)$; (i) needs only the conditional independence, and the
-fourth-moment bound is uniform. In \cref{lem:block-test-sites}, the
-number of competitors forced at a site is dominated by a binomial
-variable with parameters $n,K/N$ for every $\kappa$, and the removal
-bound of \cref{lem:block-overlaps} is conditional on the blocks. So
+fourth-moment bound is uniform. Conditional on $\kappa$, the block
+positions remain independent and uniform at their prescribed sizes. So
+in \cref{lem:block-test-sites} the number of competitors forced at a
+site is dominated by a binomial variable with parameters $n,K/N$ for
+every $\kappa$, and in \cref{lem:block-overlaps} the intersection-moment
+bound of \cref{lem:intersection} controls the intersection count $H_j$
+of its proof uniformly over $\kappa\in\mathcal E_N$; conditional on the realized
+blocks, the remaining removed overlap has the fair-sign tail used
+there. So
 \cref{lem:weights,lem:master} apply as in the proof of
 \cref{thm:sharp}, conditionally on $\kappa$, with error bounds that
 depend on $\kappa\in\mathcal E_N$ only through $\delta_N$ and the
@@ -2376,11 +2382,17 @@ probability,
 \[
 M_r=\mu_{N,r}+\eps_N^2(\rho_{N,r}-\mu_{N,r}).
 \]
-The fixed-block law has $M_r=F^{\mathrm{fix}}_{N,r}=\E[((k+R_{N-k})/N)^r]$,
-of order $N^{-r/4}$, so
+The fixed-block law has $M_r=F^{\mathrm{fix}}_{N,r}=\E[((k+R_{N-k})/N)^r]$
+with $k=\lfloor N^{3/4}\rfloor$. In the binomial expansion of
+$(k+R_{N-k})^r$ the odd moments of $R_{N-k}$ vanish and
+$\E[R_{N-k}^{2m}]=O(N^m)$, so each further term is smaller than $k^r$ by
+a factor $O(N/k^2)=O(N^{-1/2})$; hence
+$F^{\mathrm{fix}}_{N,r}=(k/N)^r(1+O(N^{-1/2}))\sim N^{-r/4}$, with
+leading coefficient one. Since $\mu_{N,r}=O(N^{-r/2})$ and
+$\rho_{N,r}\to4^{-r}$,
 \[
 \eps_N=\sqrt{\frac{F^{\mathrm{fix}}_{N,r}-\mu_{N,r}}{\rho_{N,r}-\mu_{N,r}}}
-\sim 4^{r/2}N^{-r/8}
+\sim\sqrt{4^rN^{-r/4}}=4^{r/2}N^{-r/8}
 \]
 matches $M_r$ and lies in $[0,1]$ for large $N$.
 
