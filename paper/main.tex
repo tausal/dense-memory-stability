@@ -576,8 +576,8 @@ $\alpha=1/c$ and the threshold $2\alpha C_p(z)=1$ reads $c=2C_p(z)$.
 The iid and shuffled block constants $C_p(0)=(2p-3)!!$ and
 $C_p(1)=\E[(1+G)^{2(p-1)}]$ give \cref{thm:intro-sharp}. For $p=3$,
 $C(z)=C_3(z)=\E[3+6(zB)^2+(zB)^4]$ and the constants are $3$ and $10$;
-for $p=5$ they are $105$ and $764$. No boundary value is asserted at
-equality.
+for $p=5$ they are $105$ and $764$. \Cref{rem:boundary} explains why
+no boundary value is asserted at equality.
 
 \begin{remark}[Block sizes]\label{rem:block-sizes}
 \Cref{thm:sharp}, \cref{cor:above-window,prop:whole,cor:cue} and their
@@ -735,6 +735,76 @@ $d_IN^{-\beta}\to\infty$, one of these events occurs with high
 probability, and the uniform error event then gives $Z_i<-1$.
 Averaging over the finitely many types proves the last statement.
 \end{proof}
+
+\begin{remark}[At the threshold]\label{rem:boundary}
+Put $\alpha_N=P\log N/N^{p-1}$ and $x_N^2=\log N/(\alpha_NC_p(z))$, and
+let $\bar\Phi$ be the standard normal upper tail. In the Gaussian
+approximation behind the proof, the expected number of sites with
+$Z_i<-1$ is about $N\bar\Phi(x_N)$. When $2\alpha C_p(z)=1$, this quantity can tend to
+zero, stay bounded or diverge, depending on how $\alpha_N$ approaches
+$\alpha$. Each step of the proof above is accurate only up to factors
+that are negligible away from the threshold but decide the outcome at
+it.
+\begin{enumerate}
+\item \Cref{lem:sign} rests on Hoeffding's bound $e^{-x^2/2}$, which
+lacks the factor $(x\sqrt{2\pi})^{-1}$ of the Gaussian tail. At
+$x\approx\sqrt{2\log N}$ that factor is of order $(\log N)^{-1/2}$.
+\item The Berry--Esseen error in \cref{lem:independent-sites} is
+additive, $O(N^{-(p-1)/2}(\log N)^{p/2})$. Near the threshold the tail
+probability is of order $N^{-1}(\log N)^{-1/2}$. For $p=3$ the error
+dominates it, and for every $p\ge5$ the error is of strictly smaller
+order.
+\item The failure argument uses only the $d_I=\lfloor N/(\log
+N)^{p+5}\rfloor$ test sites. Whenever $N\bar\Phi(x_N)$ stays bounded,
+the expected number of failures among them tends to zero, so even
+exact tail estimates would not detect a failure through them.
+\item The variances are controlled only as
+$\sigma_i^2=(C_p(z)+o_{\Pr}(1))L^2$, and \cref{rem:block-sizes} allows
+block sizes $(b+o(1))N^{3/4}$. A relative error that is not
+$o(1/\log N)$ moves $x_N^2$ by an amount that does not vanish.
+\end{enumerate}
+We expect a window of relative width $1/\log N$ in $c$. If
+$x_N^2=2\log N-\log\log N-\log(4\pi)+2y$ for a fixed real $y$, then
+$N\bar\Phi(x_N)\to e^{-y}$. If, in addition, the failing sites are
+asymptotically Poisson, the target is a strict fixed point with
+probability tending to $\exp(-e^{-y})$. In terms of $c=1/\alpha$,
+this window sits at
+\[
+ c_N=2C_p(z)\Bigl[1-\frac{\log\log N+\log(4\pi)-2y}{2\log N}\Bigr].
+\]
+Equivalently, write $\alpha_N=\alpha(1+r_N/\log N)$ with
+$\alpha=1/(2C_p(z))$. Then $x_N^2=2\log N-2r_N+o(1)$ whenever
+$r_N=O(\log\log N)$, and the window is
+$r_N=\tfrac12\log\log N+\tfrac12\log(4\pi)-y+o(1)$. A fixed $r_N$
+therefore lies below the window. We expect the target to be a strict
+fixed point with probability tending to one whenever
+$r_N-\tfrac12\log\log N\to-\infty$, which includes $\alpha_N=\alpha$
+exactly. We expect it to have a strictly energy-lowering flip with
+probability tending to one whenever $r_N-\tfrac12\log\log N\to+\infty$.
+For the median, $y=-\log\log2$, the bracket is $0.709$ at $N=512$. That
+is close to the factor $\chi_N^2/(2\log N)=0.721$ of
+\cref{sec:simulation}, so the finite-size shift of the simulated
+transitions is this second-order correction, and it vanishes only like
+$\log\log N/\log N$.
+
+Closing the window needs three ingredients that the proof does not
+provide:
+\begin{enumerate}
+\item tail estimates for the weighted sign sums with relative error at
+$x\approx\sqrt{2\log N}$, on both sides; since
+$x_N^3\max_jb_j/\sqrt{V_i}\to0$, Cram\'er-type moderate-deviation
+theorems give these;
+\item a Poisson approximation for the number of failing sites over all
+$N$ sites, which must handle the dependence carried by the shared
+weights and replace the test-site device, for instance by the
+Chen--Stein method;
+\item the variances, uniformly over sites, and the block sizes to
+relative precision $o(1/\log N)$.
+\end{enumerate}
+For the product mixtures of \cref{sec:cw}, the same boundary behaviour
+is why \cref{thm:mixture} excludes atoms of the limit law at the
+threshold.
+\end{remark}
 
 \begin{corollary}[Above the critical window]\label{cor:above-window}
 Consider a block-amplitude law, and suppose $P\log N/N^{p-1}\to\infty$
