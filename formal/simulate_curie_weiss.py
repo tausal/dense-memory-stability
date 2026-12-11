@@ -88,7 +88,7 @@ def heuristic_stability(rng, sites, loads, law, trials):
 
 
 def limit_curve(cs):
-    """Limit of Theorem 1.2: lambda-mass of {z : 6 + 12 m2 z^2 + 6 z^4 < c}."""
+    """Limit for critical Curie--Weiss patterns: lambda-mass of {z : 6 + 12 m2 z^2 + 6 z^4 < c}."""
     z = np.linspace(-8, 8, 160001)
     density = np.exp(-z**4 / 12)
     density /= density.sum()
@@ -141,7 +141,7 @@ def plot(results, output):
     fig, (left, right) = plt.subplots(1, 2, figsize=(9.2, 3.7))
     grid = np.geomspace(3, 400, 300)
     limit, m2 = limit_curve(grid)
-    left.plot(grid, limit, color="#444", linewidth=1.4, label="limit (Theorem 1.2)")
+    left.plot(grid, limit, color="#444", linewidth=1.4, label="asymptotic limit")
     z = NormalDist().inv_cdf((1 + 0.95) / 2)
     for color, (sites, (actual_c, _, flags, heuristic)) in zip(COLORS, sorted(results.items())):
         trials = len(flags)
