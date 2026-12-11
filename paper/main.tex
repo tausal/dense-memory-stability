@@ -5,6 +5,7 @@
 \usepackage{mathtools}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage[section]{placeins}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
@@ -51,26 +52,28 @@ Krotov and Hopfield predicted from a signal-to-noise calculation that
 in the dense associative memory $E(s)=-\sum_\mu(s\cdot\xi^\mu)^p$ with
 $P\sim N^{p-1}/(c\log N)$ iid fair patterns, a typical stored pattern
 is a fixed point of the exact energy-flip rule when $c>2(2p-3)!!$. We
-prove this for every odd $p$, with a matching converse: for
+prove this for every odd $p\ge3$, with a matching converse: for
 $c<2(2p-3)!!$ a typical stored pattern has a strictly energy-lowering
 one-spin flip with probability tending to one. We then magnetize the
-patterns at the critical scale, total spin of order $N^{3/4}$ as for
-critical Curie--Weiss patterns, keeping the law sign-symmetric. The
+patterns at the critical scale, total spin of order $N^{3/4}$, keeping
+the law sign-symmetric. The
 magnetization changes the constant but not the scale: the limiting
 probability that a typical pattern is stable is the mass that the limit
 law of the rescaled magnetization gives to magnetizations small enough
-for the load. Because this limit depends on the whole magnetization
-law, the covariance matrix does not determine it, and laws with
-identical covariance matrices can reverse their stability ordering. For
-$p=3$ we give such a pair whose ordering reverses between $c=10$ and
+for the load, when that law has no atom at the threshold. Because this
+limit depends on the whole magnetization law, the covariance matrix does
+not determine it: laws with identical covariance matrices can reverse
+their stability ordering. For
+$p=3$ we give a pair reversing between $c=10$ and
 $c=30$, and critical Curie--Weiss patterns are stable more often
 than a covariance-matched block law for $6<c<c_\star\approx26.2$ and
 less often for $c>c_\star$. For whole-codebook stability we prove a
-sufficient condition whose constant is $p$ times larger and, for
-magnetization laws with unbounded support such as the critical
-Curie--Weiss law, that some stored pattern fails at every load of order
-$N^{p-1}/\log N$. Closing the factor-$p$ gap for bounded magnetizations
-is left open. A block on the same sites in every pattern lowers the
+sufficient condition whose constant is $p$ times larger, as for the
+induced-field update, and, for
+magnetization laws with unbounded support such as critical
+Curie--Weiss patterns, that some stored pattern fails at every load of order
+$N^{p-1}/\log N$. The factor-$p$ gap for bounded magnetizations
+is open. A block on the same sites in every pattern lowers the
 scale to $N^{(p-1)/2}/\log N$.
 \end{abstract}
 
@@ -138,9 +141,16 @@ Both results concern typical stability, where the thresholds match.
 For whole-codebook stability they do not. For laws with finitely many
 block amplitudes, \cref{prop:whole} proves whole-codebook stability
 when $c$ exceeds $p$ times the typical threshold of the largest
-amplitude that occurs, so $c>2p(2p-3)!!$ for iid patterns, $c>18$ for
-$p=3$. It also proves failure as soon as an amplitude that occurs in
-growing numbers is above its own typical threshold. For product
+amplitude $z_*$ whose expected number of patterns does not tend to
+zero, so
+$c>2p(2p-3)!!$ for iid patterns, $c>18$ for $p=3$, and failure as soon
+as an amplitude that occurs in growing numbers is above its own typical
+threshold. When $z_*$ itself occurs in growing numbers, as it does when
+$\nu_N$ does not depend on $N$, the two constants differ by exactly the
+factor $p$. This factor is the cost of a union bound over all $P$
+stored patterns, and it is not specific to the exact flip rule: the
+same factor separates the one-pattern and all-pattern sufficient
+conditions for the induced-field update (\cref{sec:prior}). For product
 mixtures whose magnetization law has unbounded support, such as the
 critical Curie--Weiss law, some stored pattern fails at every load of
 order $N^{p-1}/\log N$ (\cref{cor:cw-whole}), although for Curie--Weiss
@@ -203,7 +213,12 @@ A target of rescaled magnetization $z$ is stable when $c=1/\alpha$
 exceeds $2C_p(z)$, and the limit is the $\nu$-mass of the targets whose
 magnetization is small enough for the load. The competitors enter
 through the even moments of $\nu$ up to order $2(p-1)$, which fix
-$C_p$, and the target through the whole law $\nu$. Convergence in law
+$C_p$, and the target through the whole law $\nu$. The two roles differ
+because, given the target, the signal of every flip is fixed, while the
+noise at a site is a sum over the $P-1$ independent competitors; its
+variance is an average over them, which concentrates on a multiple of
+$C_p(z)$. The target's own magnetization is not averaged, so each
+target is stable or not according to its own $z$. Convergence in law
 of the rescaled magnetization alone does not suffice
 (\cref{rem:rare-mass}). The most natural law in class~(b) needs no
 chosen block size.
@@ -267,13 +282,15 @@ of $\mathcal L_1$, and its large-block targets fail earlier
 \Cref{tab:constants} puts these laws side by side for $p=3$, for
 typical stability and for the whole codebook. The whole-codebook
 entries come from \cref{prop:whole}: stability when $c$ exceeds $p$
-times the typical constant of the largest amplitude that occurs, and
-failure below the typical constant of any amplitude that occurs in
-growing numbers. A codebook of $\mathcal L_2^{(2)}$ contains about
-$\theta_{N,2}P$ large-block targets, so it fails for $c<182$. For
-$60<c<182$ the shuffled block codebook is therefore whole-codebook
-stable and the covariance-matched one is not: the reversal is specific
-to typical stability.
+times the typical constant of the largest amplitude whose expected
+number of patterns does not tend to zero, and failure below the typical
+constant of any amplitude that occurs in growing numbers. A codebook of
+$\mathcal L_2^{(2)}$ contains about $\theta_{N,2}P$ large-block targets,
+so it fails for $c<182$. On $60<c<182$ the whole-codebook ordering is
+therefore proved: the shuffled block codebook is stable and the
+covariance-matched one is not, the same ordering as for typical
+stability at these loads. For $c<20$ both codebooks fail, and on the
+intervals left open in \cref{tab:constants} we make no claim.
 
 \begin{table}[!htbp]
 \centering
@@ -330,9 +347,15 @@ scale (\cref{thm:scalar-limits}).
 Blocks of size $N^{3/4}$ are the case in which the magnetization
 changes the constant but not the scale. Blocks of size $N^a$ give a
 target--competitor overlap mean of order $N^{2a-1}$ against
-fluctuations of order $\sqrt N$. For $a<3/4$ the mean is negligible and
-one expects the iid constant; for $a>3/4$ it dominates and the scale
-itself drops. The critical Curie--Weiss law sits exactly at $a=3/4$.
+fluctuations of order $\sqrt N$. For $a<3/4$ the mean is negligible,
+and \cref{cor:subcritical-blocks} proves that the iid constants hold,
+converse included. At $a=3/4$, for blocks of size $\lfloor
+bN^{3/4}\rfloor$, the typical constant becomes $2\E[(b^2+G)^{2(p-1)}]$,
+which increases continuously from $2(2p-3)!!$ as $b$ grows from $0$. For
+$a>3/4$ the mean dominates, and we expect the scale itself to drop; a
+block on the same sites in every pattern already drops it at $a=3/4$
+(\cref{thm:fixed-block}). The critical Curie--Weiss law sits exactly at
+$a=3/4$.
 
 \subsection{Scope and limitations}
 
@@ -346,16 +369,72 @@ $2\alpha C_p(z)=1$, where the argument stops for the reasons given in
 at total spin of order $N^{3/4}$: block amplitudes from a fixed finite
 set, and product mixtures with a tail bound. Convergence in law of the
 rescaled magnetization alone is not enough (\cref{rem:rare-mass}), and
-other block sizes $N^a$ are not treated. For the whole codebook the
-sufficient and necessary constants differ by the factor $p$
-(\cref{tab:constants}). The simulations, at $N\le512$, illustrate the
+shuffled blocks of size $N^a$ with $a>3/4$ are not treated. For the
+whole codebook our sufficient and necessary constants differ by the
+factor $p$ when the largest amplitude occurs in growing numbers, and
+possibly by more otherwise (\cref{tab:constants}); the one-pattern and all-pattern
+sufficient conditions known for the induced-field update differ by the
+same factor (\cref{sec:prior}). The simulations, at $N\le512$, illustrate the
 theorems and are used in no proof. They do not test the limiting
 constants: at $N=512$ the observed fixed-point transitions of the
-block laws lie at $0.6$ to $0.75$ times them, and \cref{rem:boundary} suggests that
+block laws lie at $0.6$ to $0.7$ times them, and \cref{rem:boundary} suggests that
 the gap closes only like $\log\log N/\log N$. \Cref{sec:open} states
 each limitation as an open problem.
 
 \subsection{Relation to prior work}\label{sec:prior}
+
+\Cref{tab:literature} lists the results closest to ours; the text below
+gives the details.
+
+\begin{table}[!htbp]
+\centering
+\caption{Results closest to ours. \emph{Update}: the exact energy-flip
+rule \eqref{eq:update}, the induced-field update, or the
+energy-difference update; \emph{proof} marks rigorous results.
+\emph{All} refers to every stored pattern being a fixed point.
+Constants refer to $P\sim N^{p-1}/(c\log N)$; a prefactor is $1/c$.}
+\label{tab:literature}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}
+>{\raggedright\arraybackslash}p{0.15\textwidth}
+>{\raggedright\arraybackslash}p{0.17\textwidth}
+>{\raggedright\arraybackslash}p{0.39\textwidth}@{}}
+\toprule
+work & patterns & update; method & result\\
+\midrule
+Krotov--Hopfield \cite{KrotovHopfield2016} & iid fair & exact flip;
+signal-to-noise & typical pattern stable for $c>2(2p-3)!!$\\\addlinespace[2pt]
+Venkatesh--Baldi \cite{VenkateshBaldiOuter1991} & iid fair & induced
+field; proof & capacity lower bounds; at $d=2$, i.e.\ $p=3$, prefactor
+$1/30$ for all patterns, $1/18$ for the expected fraction\\\addlinespace[2pt]
+Demircigil et al.\ \cite{Demircigil2017} & iid fair & induced field;
+proof & specified pattern for $c>2(2p-3)!!$; a union bound gives all
+for $c>2p(2p-3)!!$\\\addlinespace[2pt]
+Upgang \cite{Upgang2020} & Curie--Weiss, $\beta<1$ & induced field;
+proof & specified pattern for $c>2(2p-3)!!(1-\beta)^{-(p-1)}$, all for
+$p$ times this; corrupted cues\\\addlinespace[2pt]
+Bao--Zhang--Mao \cite{BaoZhangMao2022} & random & energy difference;
+proof & lower and upper capacity bounds for one-step convergence within
+a Hamming radius; for $p=3$ the upper bound is $N^2/6$\\\addlinespace[2pt]
+De Marzo--Iannelli \cite{DeMarzoIannelli2023} & correlated Ising &
+induced field; signal-to-noise & criterion through one field variance\\\addlinespace[2pt]
+Sakurai et al.\ \cite{Sakurai2026} & iid biased & conditioned-Gaussian
+signal-to-noise & scale $N^{p-1}/\log N$ without bias; change of scale for $p\ge4$
+under fixed bias\\\addlinespace[2pt]
+Albanese et al.\ \cite{AlbaneseAlessandrelliCarella2026} & biased
+entries & signal-to-noise, replica symmetric & capacity lowered by a
+factor, same scaling\\\addlinespace[2pt]
+Bielmeier--Friedland \cite{BielmeierFriedland2025} & feature-correlated
+& empirical & at fixed separation, correlations lower the capacity
+slightly\\\addlinespace[2pt]
+McEliece et al.\ \cite{McEliece1987}, Bovier \cite{Bovier1999} & iid
+fair, $p=2$ & quadratic model & typical scale $N/(2\log N)$, all
+$N/(4\log N)$; sharp converse \cite{Bovier1999}\\\addlinespace[2pt]
+this paper & iid fair; magnetized & exact flip; proof & sharp typical
+thresholds with converse; all for $c>2pC_p(z_*)$\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 Baldi and Venkatesh count stable states of higher-order networks
 \cite{BaldiVenkatesh1987}, and Venkatesh and Baldi prove lower capacity
@@ -365,6 +444,9 @@ with an induced-field update
 Theorem~3.1 of \cite{VenkateshBaldiOuter1991} gives the prefactor
 $1/30$ for all memories to be stable and $1/18$ for the expected
 fraction of stable memories, and leaves tight upper capacities open.
+These are sufficient conditions for their update rule; for the exact
+flip rule at $p=d+1=3$ the corresponding prefactors here are $1/18$,
+sufficient (\cref{prop:whole}), and $1/6$, sharp (\cref{thm:sharp}).
 Demircigil, Heusel, L\"owe, Upgang and Vermet prove the sufficient
 condition $c_p>2(2p-3)!!$ for one specified stored pattern under the
 induced-field update built from $N^{-(p-1)}\sum_\mu(\xi^\mu)^{\otimes p}$
@@ -373,7 +455,9 @@ exact flip rule without proof (their Theorem~1.1)
 \cite{Demircigil2017}. Their explicit all-pattern results
 (Theorem~1.3, Remark~1.4) concern the exponential interaction; a union
 bound over targets in their polynomial proof gives $c_p>2p(2p-3)!!$,
-that is $c>18$ for $p=3$, for the induced-field rule. For the exact
+that is $c>18$ for $p=3$, for the induced-field rule, so the factor $p$
+between the one-pattern and all-pattern constants is already present
+there. For the exact
 flip rule, with $d=p-1$, \cref{thm:sharp} proves the typical constant
 with a matching converse and \cref{prop:whole} the sufficient
 all-pattern constant $2p(2p-3)!!$, without a converse. Bao, Zhang and
@@ -437,9 +521,70 @@ analyse spatially correlated Ising patterns in dense memories with the induced f
 criterion, Eq.~(6), is $\sqrt{C}\,\E[X]\ge\sqrt{\Var(X)}$ with $C$ set
 by the tolerated fault level, and for odd-order Ising patterns their
 Appendix~B gives $\E[X]=1$, so the criterion uses one ensemble field
-variance. \Cref{thm:intro-reversal,thm:scalar-limits} show that no
-criterion depending on the pattern law only through one $M_r$ can
-decide exact stability.
+variance; for interaction degree $p$ its leading term is a multiple of
+$M_{2(p-1)}$. No criterion that depends on the pattern law only through
+one $M_r$ can decide exact stability: \cref{thm:scalar-limits} gives,
+for every $r$, two laws with equal $M_r$ that are stable on different
+scales, and \cref{prop:odd-reversal} reverses the typical-stability
+ordering at the critical scale for $r\in\{2,4,6\}$ and for
+$r=2(p-1)$.
+
+\subsection{Notation}\label{sec:notation}
+
+\Cref{tab:notation} collects the symbols used in more than one section.
+
+\begin{table}[!htbp]
+\centering
+\caption{Notation.}
+\label{tab:notation}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}
+>{\raggedright\arraybackslash}p{0.74\textwidth}@{}}
+\toprule
+symbol & meaning\\
+\midrule
+$p$ & odd interaction degree, $p\ge3$\\
+$N$, $P$, $n$ & numbers of spins, of stored patterns and of
+competitors, $n=P-1$\\
+$c$, $\alpha$ & load constants, $P\sim N^{p-1}/(c\log N)$ and
+$\alpha=\lim_NP\log N/N^{p-1}=1/c$\\
+$\xi^j=g_ju^j$, $t$ & stored pattern, a snapshot $u^j\in\{\pm1\}^N$
+times a fair global sign $g_j$; the target is $\xi^0$ and $t=u^0$\\
+$q_j$, $x_{ji}$ & overlap $t\cdot u^j$ of competitor $j$ with the
+target, and $t_iu^j_i$\\
+$M_r$ & $\E[(\xi\cdot\xi'/N)^r]$ for independent patterns $\xi,\xi'$\\
+$R_n$, $\mu_{N,r}$ & sum of $n$ independent fair signs, and
+$\E[(R_N/N)^r]$\\
+$W_p$, $S_p$, $w_p$ & $W_p(y)=(y+1)^p-(y-1)^p$, $S_p=W_p(N-1)$ and
+$w_p=W_p/S_p$\\
+$\Delta_i$, $Z_i$, $\sigma_i^2$ & flip cost at site $i$, with
+$\Delta_i(\xi^0)/S_p=1+Z_i$ by \eqref{eq:normalized-cost}, and
+$\sigma_i^2=\sum_ja_{ji}^2$\\
+$L$ & $\sqrt n/N^{(p-1)/2}$, so that $L^2\log N\to\alpha$\\
+$\mathcal B$, $\nu_N$, $\nu$ & amplitude set, amplitude law and its
+limit (\cref{def:amplitude}); for product mixtures $\nu$ is the limit
+law of $N^{1/4}\eta$\\
+$k_b$, $K$ & block size $\lfloor bN^{3/4}\rfloor$ of amplitude $b$,
+and the largest block size\\
+$z$, $B$, $G$ & target amplitude, competitor amplitude $B\sim\nu$,
+standard normal $G$\\
+$C_p(z)$, $\varphi_p(x)$ & $\E[(zB+G)^{2(p-1)}]$ and
+$\E[(x+G)^{2(p-1)}]$\\
+$\mathcal L_1$, $\mathcal L_2^{(r)}$, $\theta_r$ & shuffled block law,
+and the law with amplitudes $0$ and $2$ matched to it in $M_r$, with
+limiting mass $\theta_r$ on amplitude $2$ (\cref{sec:reversal})\\
+$I$, $d_I$, $Y_i$, $V_i$ & test sites, their number
+$\lfloor N/(\log N)^{p+5}\rfloor$, the surrogate of $Z_i$ and its
+conditional variance (\cref{lem:master,lem:weights})\\
+$\eta$, $B_N$ & latent mean of a product-mixture snapshot, and
+$N^{1/4}\eta$ (\cref{sec:cw})\\
+$\lambda$, $m_2$ & law with density proportional to $e^{-z^4/12}$, and
+its second moment\\
+$\rho$, $a$ & fraction of cue spins flipped, and $a=1-2\rho$
+(\cref{cor:cue})\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 %======================================================================
 \section{Setting and preliminaries}\label{sec:prelim}
@@ -577,8 +722,9 @@ $\log|I|/\log N\to1$ and, given $\mathcal A$, each $Y_i$ is a sum of
 independent centred variables bounded in absolute value by an
 $\mathcal A$-measurable $\bar b_N$, with conditional variance $V_i$,
 where, with probability tending to one,
-$(s+3h_N)^2\le2\theta V_i\log N$ for every $i\in I$, for a constant
-$\theta<1$, and $\bar b_N\le N^{-1}(\log N)^K$ for a constant $K$.
+$(s+3h_N)^2\le2\vartheta V_i\log N$ for every $i\in I$, for a constant
+$\vartheta<1$, and $\bar b_N\le C_b(\log N/N)^{(p-1)/2}$ for a constant
+$C_b$, the order of the weights in \cref{lem:weights}.
 \end{enumerate}
 \end{lemma}
 
@@ -613,13 +759,15 @@ C_{\mathrm{BE}}\bar b_N/\sqrt{V_i}$ for all $x$, with an absolute
 constant $C_{\mathrm{BE}}$ and $\bar\Phi$ the standard normal upper
 tail. On the event of the hypothesis the
 standardized threshold $x_i=(s+3h_N)/\sqrt{V_i}$ satisfies
-$x_i^2\le2\theta\log N$, so, since $\bar\Phi$ decreases and
+$x_i^2\le2\vartheta\log N$, so, since $\bar\Phi$ decreases and
 $\bar\Phi(x)\ge x(1+x^2)^{-1}e^{-x^2/2}/\sqrt{2\pi}$ for $x>0$,
-$\bar\Phi(x_i)\ge\bar\Phi(\sqrt{2\theta\log N})\ge N^{-\theta-o(1)}$
-uniformly in $i\in I$. Also $V_i\ge s^2/(2\theta\log N)$, so the
+$\bar\Phi(x_i)\ge\bar\Phi(\sqrt{2\vartheta\log N})\ge N^{-\vartheta-o(1)}$
+uniformly in $i\in I$. Also $V_i\ge s^2/(2\vartheta\log N)$, so the
 Berry--Esseen error is at most
-$C_{\mathrm{BE}}N^{-1}(\log N)^{K+1/2}\sqrt{2\theta}/s$. Choose $\beta$
-with $\theta<\beta<1$. The error is $o(N^{-\beta})$, so
+$C_{\mathrm{BE}}C_b(\log N/N)^{(p-1)/2}\sqrt{2\vartheta\log N}/s
+=O(N^{-(p-1)/2}(\log N)^{p/2})$, which is $O(N^{-1}(\log N)^{p/2})$
+because $p\ge3$. Choose $\beta$
+with $\vartheta<\beta<1$. The error is $o(N^{-\beta})$, so
 $p_i\ge\tfrac12N^{-\beta}$ for every $i\in I$ and all large $N$, and
 $\sum_ip_i\ge\omega_N=\tfrac12|I|N^{-\beta}=N^{1-\beta-o(1)}\to\infty$.
 \end{proof}
@@ -750,12 +898,12 @@ no boundary value is asserted at equality.
 \begin{remark}[Block sizes]\label{rem:block-sizes}
 \Cref{thm:sharp}, \cref{cor:above-window,prop:whole,cor:cue} and their
 proofs remain valid when the block size of a type-$b$ snapshot is
-random, provided that (i) it takes one of finitely many values
-$k_b^{(1)},\dots,k_b^{(r)}$, functions of $N$ that are each
+random, provided that (i) it takes one of a fixed finite number of
+values $k_b^{(\ell)}$, functions of $N$ that are each
 $(b+o(1))N^{3/4}$; (ii) it is drawn independently of everything else,
 with probabilities that may depend on $N$ and need not converge; and
 (iii) given its size, the block is a uniformly random set of that
-size. Let $K$ be the largest of the $k_b^{(i)}$. The proofs use block
+size. Let $K$ be the largest of the $k_b^{(\ell)}$. The proofs use block
 sizes only in the places listed below, and each estimate there holds
 conditionally on the size and uniformly over the finitely many
 possible sizes:
@@ -774,6 +922,32 @@ The limits depend on the size only through $b$. Averaging over the
 sizes of a given amplitude therefore leaves them unchanged, and only
 the amplitude law, which converges to $\nu$, enters the constants.
 \end{remark}
+
+\begin{corollary}[Blocks below the critical size]\label{cor:subcritical-blocks}
+Let $k_N=o(N^{3/4})$, for instance $k_N=\lfloor N^a\rfloor$ with
+$a<3/4$. Let every snapshot set a uniformly random set of $k_N$ sites
+to $+1$ and the other spins independently and fairly, with independent
+fair global signs, and let $P\sim N^{p-1}/(c\log N)$. A uniformly chosen
+stored pattern is a strict fixed point with probability tending to one
+if $c>2(2p-3)!!$, and has a strictly energy-lowering flip with
+probability tending to one if $c<2(2p-3)!!$. Every stored pattern is a
+strict fixed point with probability tending to one if $c>2p(2p-3)!!$.
+\end{corollary}
+
+\begin{proof}
+This is the block-amplitude law with the single amplitude $0$ and the
+single block size $k_N=(0+o(1))N^{3/4}$, which \cref{rem:block-sizes}
+allows. Then $\nu=\delta_0$ and $C_p(0)=\E[G^{2(p-1)}]=(2p-3)!!$, so
+\cref{thm:sharp} gives the typical thresholds and part (1) of
+\cref{prop:whole}, with $z_*=0$, the whole-codebook statement.
+\end{proof}
+
+A shuffled block of size $o(N^{3/4})$ is therefore invisible to
+stability: the constants are those of iid fair spins. At size
+$\lfloor bN^{3/4}\rfloor$ the typical constant is
+$2C_p(b)=2\E[(b^2+G)^{2(p-1)}]$, which tends to the iid constant as
+$b\to0$, so $N^{3/4}$ is the smallest block size that the stability
+threshold detects.
 
 The proof reduces to \cref{lem:master} through a general estimate for
 the weights, \cref{lem:weights}, whose hypotheses
@@ -991,12 +1165,9 @@ with the test sites $I$, $h_N=L/\log N$, the $Y_i$ of
 approximation $\max_{i\in I}|Z_i-Y_i|\le L/\log N$, summands bounded by
 $2\max_jb_j\le2C_1(\log N/N)^{(p-1)/2}$, and
 $V_i\log N=\alpha C_p(z)+o_{\Pr}(1)$ uniformly. Since $h_N\to0$,
-$(1+3h_N)^2\le2\theta V_i\log N$ for every $i\in I$ with probability
-tending to one, for any $\theta\in(1/(2\alpha C_p(z)),1)$. The summand
-bound is at most $N^{-1}(\log N)^{(p+1)/2}$ for large $N$, because the
-ratio of the two is $2C_1N^{-(p-3)/2}/\log N\to0$ for every odd
-$p\ge3$; this absorbs the constant $2C_1$, and part (3) applies with
-$K=(p+1)/2$. Finally $\log d_I/\log N\to1$. Averaging over the finitely many types proves
+$(1+3h_N)^2\le2\vartheta V_i\log N$ for every $i\in I$ with probability
+tending to one, for any $\vartheta\in(1/(2\alpha C_p(z)),1)$. The summand
+bound is that of part (3) with $C_b=2C_1$. Finally $\log d_I/\log N\to1$. Averaging over the finitely many types proves
 the last statement.
 \end{proof}
 
@@ -1004,7 +1175,8 @@ the last statement.
 Put $\alpha_N=P\log N/N^{p-1}$ and $x_N^2=\log N/(\alpha_NC_p(z))$, and
 let $\bar\Phi$ be the standard normal upper tail. In the Gaussian
 approximation behind the proof, the expected number of sites with
-$Z_i<-1$ is about $N\bar\Phi(x_N)$. When $2\alpha C_p(z)=1$, this quantity can tend to
+$Z_i\le-1$, whose flip does not strictly raise the energy, is about
+$N\bar\Phi(x_N)$. When $2\alpha C_p(z)=1$, this quantity can tend to
 zero, stay bounded or diverge, depending on how $\alpha_N$ approaches
 $\alpha$. Each step of the proof above is accurate only up to factors
 that are negligible away from the threshold but decide the outcome at
@@ -1020,7 +1192,7 @@ probability is of order $N^{-1}(\log N)^{-1/2}$. For $p=3$ the error
 dominates it, and for every $p\ge5$ the error is of strictly smaller
 order.
 \item The failure argument uses only the $d_I=\lfloor N/(\log
-N)^{p+5}\rfloor$ test sites. Whenever $N\bar\Phi(x_N)$ stays bounded,
+N)^{p+5}\rfloor$ test sites of \cref{lem:block-test-sites}. Whenever $N\bar\Phi(x_N)$ stays bounded,
 the expected number of failures among them tends to zero, so even
 exact tail estimates would not detect a failure through them.
 \item The variances are controlled only as
@@ -1054,8 +1226,8 @@ For a fixed law, $\nu_N\equiv\nu$, with the block sizes of
 \cref{def:amplitude}, we expect a window of relative width $1/\log N$
 in $c$. If
 $x_N^2=2\log N-\log\log N-\log(4\pi)+2y$ for a fixed real $y$, then
-$N\bar\Phi(x_N)\to e^{-y}$. If, in addition, the failing sites are
-asymptotically Poisson, the target is a strict fixed point with
+$N\bar\Phi(x_N)\to e^{-y}$. If, in addition, the number of sites with
+$Z_i\le-1$ is asymptotically Poisson, the target is a strict fixed point with
 probability tending to $\exp(-e^{-y})$. In terms of $c=1/\alpha$,
 this window sits at
 \[
@@ -1078,8 +1250,10 @@ the finite-$N$ constant
  C_{p,N}(z)=\E\bigl[(z_NB_N+G)^{2(p-1)}\bigr],\qquad
  z_N=k_z/N^{3/4},\quad B_N=k/N^{3/4},
 \]
-where $k_z$ is the target's block size and $k$ that of an independent
-competitor, whose amplitude has law $\nu_N$. By
+where $k_z$ is the target's realized block size, on which the
+calculation conditions, and $k$ is the block size of an independent
+competitor, random through its amplitude, of law $\nu_N$, and, under
+\cref{rem:block-sizes}, through the choice among its possible sizes. By
 \eqref{eq:overlap-law} the block intersection has mean exactly
 $z_NB_N\sqrt N$, and the other deviations of $\sigma_i^2$ from
 $C_{p,N}(z)L^2$, from the fluctuations of the intersections, the
@@ -1089,7 +1263,7 @@ small. So no rate is needed for $\nu_N\to\nu$. For the fixed law with the block 
 \cref{def:amplitude}, $C_{p,N}(z)=C_p(z)+O(N^{-3/4})$; in general the
 limiting constant may be used when $C_{p,N}(z)-C_p(z)=o(1/\log N)$. In
 the counterexample above, $C_{p,N}(1)-C_p(1)$ is of order $1/m$, which
-exceeds $\log\log N/\log N$ when the $N_m$ grow fast enough.
+is not $o(1/\log N)$ when the $N_m$ grow fast enough.
 
 For the median, $y=-\log\log2$, the bracket is $0.709$ at $N=512$. That
 is close to the factor $\chi_N^2/(2\log N)=0.721$ of
@@ -1100,14 +1274,15 @@ vanishes only like $\log\log N/\log N$.
 Closing the window needs three ingredients that the proof does not
 provide:
 \begin{enumerate}
-\item tail estimates for the weighted sign sums with relative error at
-$x\approx\sqrt{2\log N}$, on both sides; since
+\item tail estimates for the weighted sign sums with relative error
+$o(1)$ at $x\approx\sqrt{2\log N}$, on both sides; since
 $x_N^3\max_jb_j/\sqrt{V_i}\to0$, Cram\'er-type moderate-deviation
 theorems give these;
-\item a Poisson approximation for the number of failing sites over all
-$N$ sites, which must handle the dependence carried by the shared
-weights and replace the test-site device, for instance by the
-Chen--Stein method;
+\item a Poisson approximation for the number of sites with $Z_i\le-1$
+over all $N$ sites, which must handle the dependence carried by the
+shared weights and replace the test-site device, for instance by the
+Chen--Stein method; a tie, $Z_i=-1$, also prevents strict stability, so
+ties must be counted or shown to be negligible;
 \item the variances, uniformly over sites, as $C_{p,N}(z)L^2$ to
 relative precision $o(1/\log N)$.
 \end{enumerate}
@@ -1137,7 +1312,7 @@ so with $h_N=L/\log N$,
  =o_{\Pr}(1)
 \]
 uniformly in $i\in I$. Parts (2) and (3) of \cref{lem:master} therefore
-apply as in the proof of \cref{thm:sharp}, with any $\theta\in(0,1)$.
+apply as in the proof of \cref{thm:sharp}, with any $\vartheta\in(0,1)$.
 \end{proof}
 
 \begin{proposition}[Whole-codebook stability]\label{prop:whole}
@@ -1155,9 +1330,17 @@ probability tending to one.
 
 \begin{proof}
 Since $C_p$ is a polynomial in $z^2$ with nonnegative coefficients, it
-is nondecreasing on $[0,\infty)$. For (1), the expected number of
-stored patterns of amplitude $b>z_*$ is $P\nu_N(b)\to0$, so with
-probability tending to one every amplitude is at most $z_*$. By
+is nondecreasing on $[0,\infty)$. Write
+$\kappa=(\kappa_0,\dots,\kappa_{P-1})$ for the latent amplitudes of the
+stored patterns and $\mathcal S$ for the $\sigma$-field generated by
+$\kappa$, the blocks and the snapshots. Part (1) conditions on
+$\mathcal S$ and part (2) on $\kappa$, since the snapshots alone
+determine neither amplitudes nor blocks; the global signs are
+independent of $\mathcal S$.
+
+For (1), the expected number of stored patterns of amplitude $b>z_*$
+is $P\nu_N(b)\to0$, so the $\kappa$-measurable event that every
+amplitude is at most $z_*$ has probability tending to one. By
 \eqref{eq:overlap-law}, the hypergeometric tail of $|A\cap A'|$ and a
 union bound, with probability $1-O(N^{-1})$, once the implied constants
 are large enough, every target sum is within $O(\sqrt{N\log N})$ of its
@@ -1168,9 +1351,11 @@ $|w_p(q-x)-w_p(q)|=O(N^{-p/2}(\log N)^{(p-2)/2})$ for $x=\pm1$, so with
 $L$ as in \cref{sec:sharp}, $\sigma_i\le(\sum_jw_p(q_j)^2)^{1/2}+o(L)$
 uniformly over sites and targets.
 
-Fix a target and condition on its snapshot $t$, of amplitude $z$ and
-sum $s=\sum_\ell t_\ell$. The competitor overlaps are iid, with a law
-that by exchangeability depends on $t$ only through $s$: given a
+Fix a target and condition on its amplitude $z$, its block and its
+snapshot $t$, of sum $s=\sum_\ell t_\ell$. The competitors' amplitudes,
+blocks and snapshots are iid and independent of these, so the
+competitor overlaps are iid, with a law that by exchangeability depends
+on the target only through $s$: given a
 competitor block of size $k_b$, the overlap is $2h-k_b$ plus an
 independent fair sum of $N-k_b$ signs, where $h$ is hypergeometric with
 factorial moments $(k_b)_\ell((N+s)/2)_\ell/(N)_\ell$. Each fixed moment
@@ -1186,11 +1371,11 @@ except with conditional probability
 $\exp[-\Omega(\eps^2n/(\log N)^{2(p-1)})]$, uniformly over the $P$
 targets, and a union bound over the targets makes this superpolynomially
 small. Let $\mathcal G_N$ be the intersection of these events with the
-event that every amplitude is at most $z_*$; it is measurable with
-respect to the snapshots. Since $L^2\sim\alpha/\log N$, on $\mathcal
-G_N$ \cref{lem:sign} for each target and a union bound over the
-$NP=O(N^p)$ costs bound the conditional probability, given the
-snapshots, that some stored pattern fails by
+event that every amplitude is at most $z_*$; it belongs to
+$\mathcal S$. Since $L^2\sim\alpha/\log N$, on $\mathcal G_N$
+\cref{lem:sign} for each target and a union bound over the
+$NP=O(N^p)$ costs bound the conditional probability, given
+$\mathcal S$, that some stored pattern fails by
 $O(N^{p-1/(2\alpha(C_p(z_*)+3\eps))})$, which tends to zero for small
 $\eps$. Unconditionally, some stored pattern fails with probability at
 most
@@ -1202,8 +1387,7 @@ The first term tends to zero but at no prescribed rate, so the proof
 gives a polynomial rate only when it decays polynomially, for instance
 when $\nu_N\equiv\nu$, where it vanishes.
 
-For (2), let $\kappa=(\kappa_0,\dots,\kappa_{P-1})$ be the amplitudes
-of the stored patterns. Since $P\nu_N(b)\to\infty$, some
+For (2), since $P\nu_N(b)\to\infty$, some
 $\kappa_\mu=b$ with probability tending to one; let $\mu$ be the least
 such index. Because $\mathcal B$ is finite and $\nu_N\to\nu$, the
 empirical law of $\kappa$ has variance at most $1/P$ in each
@@ -1228,9 +1412,16 @@ number of competitors forced at a site is dominated by a binomial
 variable with parameters $n,K/N$ for every $\kappa$, and the removal
 bound of \cref{lem:block-overlaps} is conditional on the blocks. So
 \cref{lem:weights,lem:master} apply as in the proof of
-\cref{thm:sharp}, conditionally on every $\kappa\in\mathcal E_N$ with
-error bounds uniform over $\mathcal E_N$, and give $\xi^\mu$ a strictly
-energy-lowering flip with probability tending to one.
+\cref{thm:sharp}, conditionally on $\kappa$, with error bounds that
+depend on $\kappa\in\mathcal E_N$ only through $\delta_N$ and the
+finitely many amplitudes. Hence
+\[
+ \inf_{\kappa\in\mathcal E_N}\Prob\bigl(\xi^\mu\text{ has a strictly
+ energy-lowering flip}\bigm|\kappa\bigr)\to1,
+\]
+equivalently, the conditional probability tends to one along every
+sequence of amplitude vectors in $\mathcal E_N$, and averaging over
+$\kappa$, with $\Prob(\mathcal E_N)\to1$, proves (2).
 \end{proof}
 
 For iid fair spins $z_*=0$, and part (1) is $c>2p(2p-3)!!$, that is
@@ -1240,9 +1431,16 @@ $\mathcal L_2^{(r)}$ the amplitude $2$ has limiting mass
 $\theta_r>0$, so $P\nu_N(2)\to\infty$: a codebook contains about
 $\theta_rP$ large-block targets, and part (2) gives failure for
 $c<2C(2)$, that is $c<182$ for $r=2$. The
-factor $p$ in (1) is the analogue of the factor $2$ between the
-classical typical and all-pattern scales $N/(2\log N)$ and
-$N/(4\log N)$ \cite{McEliece1987}. Between the constants of (1) and (2)
+factor $p$ in (1) comes from the union bound over targets. Part (1)
+must include in $z_*$ amplitudes that occur only in bounded numbers,
+which part (2) cannot use, so the two constants differ by exactly this
+factor when $z_*$ itself occurs in growing numbers, for instance when
+$\nu_N\equiv\nu$, and the gap can be larger otherwise. It is the
+analogue of the factor $2$ between the classical typical and
+all-pattern scales $N/(2\log N)$ and $N/(4\log N)$
+\cite{McEliece1987}, and the same factor separates the one-pattern
+and all-pattern sufficient conditions for the induced-field update
+(\cref{sec:prior}). Between the constants of (1) and (2)
 we prove nothing; a converse would need the dependence between targets
 that share competitors.
 
@@ -1336,9 +1534,9 @@ $\max_i|s_i-s|=O(1/N)$ because $L\asymp(\log N)^{-1/2}$, the $Y_i$ of
 \cref{lem:weights}, and $\mathcal A$ above together with the global
 signs. The summands of $Y_i$ are bounded by $2\max_jb_j$ as in the
 proof of \cref{thm:sharp}, and
-$(a^{p-1}+3h_N)^2\le2\theta V_i\log N$ for every $i\in I$ with
+$(a^{p-1}+3h_N)^2\le2\vartheta V_i\log N$ for every $i\in I$ with
 probability tending to one, for any
-$\theta\in(a^{2(p-1)}/(2\alpha C_p(az)),1)$. So some site has
+$\vartheta\in(a^{2(p-1)}/(2\alpha C_p(az)),1)$. So some site has
 $s_i+Z^D_i<0$ and is output wrongly.
 \end{proof}
 
@@ -1384,7 +1582,8 @@ N^{r/2}F_{N,r}(b)\to f_r(b^2),\\
 f_2(x)=1+x^2,\qquad f_4(x)=3+6x^2+x^4,\qquad
 f_6(x)=15+45x^2+15x^4+x^6,
 \end{gather*}
-also for $b=0$. Let $\mathcal L_1$ be the shuffled block law and
+also for $b=0$; in general $f_r(x)=\E[(x+G)^r]$ for even $r$, with $G$
+standard normal. Let $\mathcal L_1$ be the shuffled block law and
 $\mathcal L_2^{(r)}$ the block-amplitude law with amplitudes $0$ and $2$,
 using amplitude $2$ with probability
 \[
@@ -1393,9 +1592,11 @@ using amplitude $2$ with probability
 Whenever either draw has amplitude zero the overlap has the fair-spin
 law, so the mixture has
 $M_r=\mu_{N,r}+\theta_{N,r}^2(F_{N,r}(2)-\mu_{N,r})=F_{N,r}(1)$, the
-$M_r$ of $\mathcal L_1$. The limits give $\theta_{N,2}\to1/4$,
-$\theta_{N,4}\to\sqrt{7/352}$ and $\theta_{N,6}\to\sqrt{61/8656}$, all in
-$(0,1)$. For $r=2$, a shuffled block of size $k$ has off-diagonal
+$M_r$ of $\mathcal L_1$. For every even $r$ the limits give
+$\theta_{N,r}\to\theta_r=\bigl((f_r(1)-f_r(0))/(f_r(4)-f_r(0))\bigr)^{1/2}$,
+which lies in $(0,1)$ because $f_r$ is a polynomial in $x^2$ with
+positive coefficients; in particular $\theta_2=1/4$,
+$\theta_4=\sqrt{7/352}$ and $\theta_6=\sqrt{61/8656}$. For $r=2$, a shuffled block of size $k$ has off-diagonal
 covariance $k(k-1)/(N(N-1))$, since distinct sites contribute only when
 both are forced. The covariance match therefore uses exactly
 $\theta_{N,2}=k(k-1)/(K(K-1))$ with $k=\lfloor N^{3/4}\rfloor$ and
@@ -1417,11 +1618,12 @@ the mixture.
 \end{proof}
 
 The same laws reverse for every odd $p$. Let
-$\varphi_p(x)=\E[(x+G)^{2(p-1)}]$ with $G$ standard normal, and let
-$\theta_r=\lim_N\theta_{N,r}$.
+$\varphi_p(x)=\E[(x+G)^{2(p-1)}]=f_{2(p-1)}(x)$ with $G$ standard
+normal, and let $\theta_r=\lim_N\theta_{N,r}$ as above.
 
 \begin{proposition}[Every odd $p$]\label{prop:odd-reversal}
-Let $p\ge3$ be odd, $r\in\{2,4,6\}$ and $P\sim N^{p-1}/(c\log N)$. Put
+Let $p\ge3$ be odd, $r\in\{2,4,6,2(p-1)\}$ and
+$P\sim N^{p-1}/(c\log N)$. Put
 \[
  c_0=2\varphi_p(0),\qquad c_1=2\varphi_p(1),\qquad
  c_2=2\bigl[\varphi_p(0)+\theta_r(\varphi_p(4)-\varphi_p(0))\bigr].
@@ -1441,7 +1643,12 @@ targets $C_p(2)=(1-\theta_r)\varphi_p(0)+\theta_r\varphi_p(4)$. The
 odd moments of $G$ vanish, so $\varphi_p$ is a polynomial in $x^2$ with
 positive coefficients; hence $\varphi_p(1)>\varphi_p(0)$ and
 $\varphi_p(4)-\varphi_p(0)\ge16[\varphi_p(1)-\varphi_p(0)]$. Since
-$16\theta_r>1$ for $r\in\{2,4,6\}$, this gives $c_2>c_1$. With
+$16\theta_r>1$ for $r\in\{2,4,6\}$, this gives $c_2>c_1$. For
+$r=2(p-1)$ use $\varphi_p=f_r$ instead: then
+$\theta_r(\varphi_p(4)-\varphi_p(0))
+=[(\varphi_p(1)-\varphi_p(0))(\varphi_p(4)-\varphi_p(0))]^{1/2}$, which
+exceeds $\varphi_p(1)-\varphi_p(0)$ because $\varphi_p(4)>\varphi_p(1)$,
+and again $c_2>c_1$. With
 $\alpha=1/c$, \cref{thm:sharp} gives, for $c_0<c<c_1$, limit $0$ for
 $\mathcal L_1$ and, for $\mathcal L_2^{(r)}$, stable fair targets and
 unstable large-block targets, hence limit $1-\theta_r$; for $c_1<c<c_2$
@@ -1456,8 +1663,12 @@ and $2(3+96\theta_ra^2+256\theta_ra^4)/a^4$ for the large-block targets
 of $\mathcal L_2^{(r)}$. Since $96\theta_r>6$ and $256\theta_r>1$ for
 $r\in\{2,4,6\}$, the three are strictly ordered for every $\rho<1/2$,
 and both orderings of \cref{thm:intro-reversal} hold at loads between
-successive thresholds. For odd $p$ the same follows from
-$\varphi_p(4a)-\varphi_p(0)\ge16[\varphi_p(a)-\varphi_p(0)]$. The
+successive thresholds. For odd $p$ and $r\in\{2,4,6\}$ the same follows
+from $\varphi_p(4a)-\varphi_p(0)\ge16[\varphi_p(a)-\varphi_p(0)]$ and
+$16\theta_r>1$. For $r=2(p-1)$ with $p\ge5$ we claim only the
+fixed-point reversal:
+at $p=5$, $16\theta_8\approx0.84$, and the single-block and
+large-block thresholds change order for $\rho$ above about $0.42$. The
 window narrows in ratio: for $r=2$ the three thresholds are $14.6$,
 $35.4$ and $217.7$ at $\rho=0.1$, and $234$, $311$ and $662$ at
 $\rho=0.3$.
@@ -1500,7 +1711,8 @@ $\theta_{N,2}$; the other curves use $200$ trials per size. Dotted
 lines mark the constants $6$, $20$ and $182$, the dashed line the
 limiting plateau $3/4$. Shading shows pointwise $95\%$ Wilson intervals;
 for the mixture it is the same convex combination of the two stratum
-$97.5\%$ Wilson intervals, a conservative (Bonferroni) $95\%$ band.}
+$97.5\%$ Wilson intervals, a pointwise nominal $95\%$ band from
+Bonferroni-adjusted Wilson intervals.}
 \label{fig:reversal}
 \end{figure}
 
@@ -1510,7 +1722,11 @@ At $N=512$ the single-block estimates are $0.265$ at $c=10$ and $0.965$
 at $c=30$. At both loads all fair-target trials of the mixture are
 stable and all large-block-target trials are not, so the mixture value
 $0.753$ is exactly $1-\theta_{512,2}$. The reversal appears at all four
-sizes.
+sizes. The same experiment with $\mathcal L_2^{(4)}$, matched in $M_4$
+(data in the supplement, not plotted), shows both orderings at all four
+sizes; at $N=512$ the mixture estimates are $0.860$ at $c=10$ and
+$0.863$ at $c=30$, against the same single-block estimates $0.265$ and
+$0.965$.
 
 The empirical transitions lie below the asymptotic constants. We
 compare them with two Gaussian approximations that treat the $N$ sites
@@ -1545,15 +1761,11 @@ large-block target: limiting variance & $116$ & $122$ & $127$ & $131$\\
 \end{center}
 The iid crossings agree with both within the resolution of the grid
 and of $200$ trials. For the block strata the trial-variance
-approximation removes most of the gap at $N=512$. The rest is largest
-where the load $P$ is smallest: about $19$ competitors for the
-large-block stratum at $N=64$. That is where a sum of signs is least
-Gaussian. By Hoeffding's lemma,
-$\E e^{\lambda\sum_j\zeta_ja_j}=\prod_j\cosh(\lambda a_j)\le
-e^{\lambda^2\sum_ja_j^2/2}$, so the Chernoff bound for such a sum never
-exceeds the Gaussian one with the same variance. Lighter lower tails
-mean fewer failures and transitions at lower $c$, the direction of the
-remaining gap; we have not quantified this. Neither approximation
+approximation removes most of the gap at $N=512$. The remaining
+discrepancy is largest where the number of competitors is smallest,
+about $19$ for the large-block stratum at $N=64$. Its sign and
+magnitude are not explained by the variance comparison. Neither
+approximation
 includes dependence across sites.
 
 \begin{figure}[!htbp]
@@ -1736,7 +1948,8 @@ the spins $u^j_i$, $i\in I$, are independent with means $\eta_j$. So
 the $X_{ji}$ are independent and centred, $|X_{ji}|\le2$, and
 $\E[X_{ji}^2\mid\mathcal A]=1-\eta_j^2$. The sum in (iv) is
 $2\sum_jb_j^2\eta_j^2\le2\max_j\eta_j^2\,n\max_jb_j^2
-=O(L^2N^{-1/2}(\log N)^{p-1/3})$ by (ii), which is below
+=O(L^2N^{-1/2}(\log N)^{p-1/3})$ by the bound on $\max_jb_j$ in
+\cref{lem:weights}, which is below
 $L^2(\log N)^{-6}$ for large $N$.
 
 \emph{Stability and converse.} Here $\mathcal H$ is generated by
@@ -1747,17 +1960,16 @@ $e_{ji}=x_{ji}$, and $a_{ji}$ and $Z_i$ those of
 \eqref{eq:normalized-cost}: $\sigma_i^2=(C_p(B_{N,0})+o_{\Pr}(1))L^2$
 uniformly in $i$; the $Y_i=\sum_j(g_0g_j)b_j(x_{ji}-t_i\eta_j)$,
 $i\in I$, are independent given $\mathcal A$ and the global signs, with
-summands bounded by $2\max_jb_j\le2C_1(\log N/N)^{(p-1)/2}$, hence by
-$N^{-1}(\log N)^{(p+1)/2}$ for large $N$ as in the proof of
-\cref{thm:sharp}, and $V_i=(C_p(B_{N,0})+o_{\Pr}(1))L^2$ uniformly;
+summands bounded by $2\max_jb_j\le2C_1(\log N/N)^{(p-1)/2}$, the bound
+of part (3) of \cref{lem:master}, and $V_i=(C_p(B_{N,0})+o_{\Pr}(1))L^2$ uniformly;
 and
 $\max_{i\in I}|Z_i-Y_i|\le L/\log N$ with probability tending to one.
 Recall $L^2\log N\to\alpha$. If $2\alpha C_p(B_{N,0})\le1-\delta$, then
 $\max_i\sigma_i^2\le\tau/\log N$ with $\tau=(1-\delta/2)/2$ with
 probability tending to one, and part (1) of \cref{lem:master}, with
 $s_i=s=1$, gives stability. If $2\alpha C_p(B_{N,0})\ge1+\delta$, then
-with $h_N=L/\log N$ and $\theta=1/(1+\delta/2)$,
-$(1+3h_N)^2\le2\theta V_i\log N$ for every $i\in I$ with probability
+with $h_N=L/\log N$ and $\vartheta=1/(1+\delta/2)$,
+$(1+3h_N)^2\le2\vartheta V_i\log N$ for every $i\in I$ with probability
 tending to one, and parts (2) and (3) of \cref{lem:master} give a site
 with $Z_i<-1$.
 \end{proof}
@@ -1829,8 +2041,8 @@ entry $B_{N,\mu}$ changes each of these empirical moments by $O(1/n)$:
 the average of $B_{N,j}^m$ over the $n$ indices $j\ne\mu$ equals
 $A_m+(A_m-B_{N,\mu}^m)/n$, and on $E_N$ and the moment event, for large
 $N$, $|A_m|\le\E B^m+1$ and $B_{N,\mu}^m\le M^m$. So this average is
-within the deterministic $\delta_N'=\delta_N+K/n$ of $\E B^m$, where
-$K=\max_m(\E B^m+1+M^m)$ is a constant. Let $\mathcal G_N$ be the
+within the deterministic $\delta_N'=\delta_N+C_M/n$ of $\E B^m$, where
+$C_M=\max_m(\E B^m+1+M^m)$ is a constant. Let $\mathcal G_N$ be the
 intersection of $E_N$, the maximum event and the moment event. It is
 determined by the latent means, and $\Prob(\mathcal G_N)\to1$.
 Consequently, on this single high-probability event the remaining $n$
@@ -1937,7 +2149,8 @@ matching the covariance matrix exactly, and locates it.
 For each $N$ let $\mathcal L^{\mathrm{blk}}_N$ force a uniformly random
 set of $k_N$ or $k_N+1$ sites to $+1$, with probabilities $1-w_N$ and
 $w_N$, set the other spins independently and fairly, and apply a fair
-global sign, where $k_N$ and $w_N\in[0,1)$ are chosen so that its
+global sign, where an integer $k_N$ and a weight $w_N\in[0,1)$ are
+chosen so that its
 off-diagonal covariance equals that of the critical Curie--Weiss law.
 Then the two laws have identical means and covariance matrices,
 $k_NN^{-3/4}\to\sqrt{m_2}$ with $m_2=\E B^2$, $B\sim\lambda$, and every
@@ -1967,7 +2180,7 @@ matches the entry. Since $\E B_N^2\to m_2$, $k_N^2\sim m_2N^{3/2}$.
 Both block sizes are $(\sqrt{m_2}+o(1))N^{3/4}$, the size is drawn
 independently of everything else, and given its size the block is
 uniform. So \cref{rem:block-sizes}, with the single amplitude
-$\sqrt{m_2}$ and $r=2$, puts $\mathcal L^{\mathrm{blk}}_N$ under
+$\sqrt{m_2}$ and two sizes, puts $\mathcal L^{\mathrm{blk}}_N$ under
 \cref{thm:sharp} although $w_N$ need not converge, and its constant is
 $C_p(\sqrt{m_2})=\varphi_p(m_2)$. For $c<2\varphi_p(m_2)$ its typical
 target therefore fails, and for $c>2\varphi_p(m_2)$ it is stable. By
@@ -2057,8 +2270,10 @@ two decades of $c$, with no plateau. At $N=512$ it lies between $0.05$
 and $0.19$ above the limit of \cref{thm:intro-cw} for $6.5\le c\le130$,
 the direction of the finite-size shift seen for the block laws, and
 within $0.04$ of the trial-variance approximation at every grid load.
-Per target, the smallest stable load follows $2C_3^{\mathrm{CW}}(z)$
-up to roughly the factor $\chi_N^2/(2\log N)=0.72$ (right panel). This
+The right panel shows, per target, the smallest grid value of $c$
+from which the target stays stable; larger $c$ means smaller load. It
+follows $2C_3^{\mathrm{CW}}(z)$ up to roughly the factor
+$\chi_N^2/(2\log N)=0.72$. This
 is consistent with the mechanism of \cref{thm:cw}, in which the
 probability is the mass of the targets whose magnetization is below a
 load-dependent threshold. The sizes simulated do not test the limiting
@@ -2088,7 +2303,7 @@ $N^2/(20\log N)$ and lowers $M_4$ from order $N^{-1}$ to order $N^{-2}$,
 as \cref{lem:projection} requires.
 
 \begin{proof}
-Put $n=P-1$ and $\delta_N=w_p(k)\sim(k/N)^{p-1}\sim N^{-(p-1)/4}$. Each
+Put $n=P-1$ and $\bar w_N=w_p(k)\sim(k/N)^{p-1}\sim N^{-(p-1)/4}$. Each
 $q_j$ has the law $k+R_{N-k}$, and at polynomial loads Hoeffding and a
 union bound give $\max_j|q_j-k|=O(\sqrt{N\log N})$ with high
 probability. Since $W_p$ is even of degree $p-1$ with nonnegative
@@ -2096,18 +2311,22 @@ coefficients, $yW_p'(y)\le(p-1)W_p(y)$ for $y>0$, so
 $|\log W_p(y)-\log W_p(k)|\le(p-1)|\log(y/k)|$. With
 $y=q_j-x_{ji}=k(1+O(N^{-1/4}\sqrt{\log N}))$,
 \[
-\max_{j,i}|w_p(q_j-x_{ji})-\delta_N|
-=O(\delta_N N^{-1/4}\sqrt{\log N}).
+\max_{j,i}|w_p(q_j-x_{ji})-\bar w_N|
+=O(\bar w_N N^{-1/4}\sqrt{\log N}).
 \]
-Hence $\sigma_i^2=(1+o(1))n\delta_N^2$ uniformly, and since
-$n\delta_N^2\log N\to\gamma$, \cref{lem:sign} proves stability for
+Hence $\sigma_i^2=(1+o(1))n\bar w_N^2$ uniformly, and since
+$n\bar w_N^2\log N\to\gamma$, \cref{lem:sign} proves stability for
 $\gamma<1/2$.
 
-Outside the block set $Y_i=\delta_N\sum_j(g_0g_j)x_{ji}$. Given the
-target and the signs, the $N-k$ sums are independent copies of
-$\delta_NR_n$. Given the snapshots instead, the error
-$Z_i-Y_i=\sum_j(g_0g_j)x_{ji}(w_p(q_j-x_{ji})-\delta_N)$ has sign
-variance $O(L^2N^{-1/2}\log N)$ with $L=\delta_N\sqrt n$, and
+For $i>k$, outside the block set, put
+$Y_i=\bar w_N\sum_j(g_0g_j)x_{ji}$. Given the target and the global
+signs, the spins $u^j_i$ with $j\ge1$ and $i>k$ are independent fair
+signs and $x_{ji}=t_iu^j_i$, so the $Y_i$ with $i>k$ are independent,
+each distributed as $\bar w_NR_n$. Given the snapshots instead, the
+error $Z_i-Y_i=\sum_j(g_0g_j)x_{ji}(w_p(q_j-x_{ji})-\bar w_N)$ is a sum
+of the independent fair signs $g_0g_j$, with conditional variance
+$O(L^2N^{-1/2}\log N)$ on the event above, where $L=\bar w_N\sqrt n$,
+and
 \eqref{eq:two-sided} with $\lambda=L/\log N$ and a union bound give
 $\max_{i>k}|Z_i-Y_i|\le L/\log N$ with high probability.
 
@@ -2128,7 +2347,7 @@ a site with $Z_i<-1$.
 \end{proof}
 
 \begin{proposition}[Equal scalar moment, different scale]\label{thm:scalar-limits}
-Fix $r\in\{2,4,6\}$. There are two globally sign-symmetric laws with the
+Fix an even $r\ge2$. There are two globally sign-symmetric laws with the
 same $M_r$ for every sufficiently large $N$, each giving every pattern
 probability at most $2^{-N/2}$, such that whenever
 $P\log N/N^{(p-1)/2}\to\infty$ and $P\log N/N^{p-1}\to0$, a uniformly
@@ -2138,9 +2357,11 @@ with probability tending to one under the second. The first law is
 coordinate-exchangeable; the second is the fixed-block law.
 \end{proposition}
 
-By \eqref{eq:tensor-moment} no criterion based on the Frobenius norm of
-a single moment tensor, for $r=2$ the covariance matrix, can separate
-these laws.
+Every globally sign-symmetric law has $M_r=0$ for odd $r$, so for every
+$r$ there are two such laws with equal $M_r$ that are stable on
+different scales. By \eqref{eq:tensor-moment} no criterion based on
+the Frobenius norm of a single moment tensor, for $r=2$ the covariance
+matrix, can separate them.
 
 \begin{proof}
 A \emph{rare snapshot} sets a uniformly random set of
@@ -2156,7 +2377,7 @@ probability,
 M_r=\mu_{N,r}+\eps_N^2(\rho_{N,r}-\mu_{N,r}).
 \]
 The fixed-block law has $M_r=F^{\mathrm{fix}}_{N,r}=\E[((k+R_{N-k})/N)^r]$,
-of order $N^{-r/4}$ for $r\le6$, so
+of order $N^{-r/4}$, so
 \[
 \eps_N=\sqrt{\frac{F^{\mathrm{fix}}_{N,r}-\mu_{N,r}}{\rho_{N,r}-\mu_{N,r}}}
 \sim 4^{r/2}N^{-r/8}
@@ -2197,8 +2418,9 @@ convergence in law of the rescaled magnetization alone does not
 suffice. Every coordinate-exchangeable law is a mixture, over its total
 spin, of uniform laws with a fixed total spin. Whether a tail bound on
 the rescaled magnetization gives the same limit for all such laws is
-open, as is the claim that blocks of size $N^a$ give the iid constant
-for $a<3/4$ and a smaller scale for $a>3/4$.
+open, as is the scale for shuffled blocks of size $N^a$ with
+$a>3/4$; for $a<3/4$, \cref{cor:subcritical-blocks} gives the iid
+constants.
 \item \emph{Retrieval dynamics.} \Cref{cor:cue} covers one synchronous
 pass. Further passes, asynchronous dynamics and basins of attraction
 are not treated, nor a lower bound for the fraction of wrong bits.
@@ -2206,8 +2428,8 @@ are not treated, nor a lower bound for the fraction of wrong bits.
 cancel (\cref{rem:evenp}).
 \item \emph{Finite size.} For the block laws the observed transitions
 lie below both Gaussian approximations of \cref{sec:simulation}, most
-where the load is smallest. Lighter-than-Gaussian tails of sign sums
-point in this direction, but the size of the effect is not quantified.
+where the number of competitors is smallest. The sign and magnitude of
+this discrepancy are not explained by the variance comparison.
 \end{itemize}
 
 \section*{Code and data}
