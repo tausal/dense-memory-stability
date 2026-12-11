@@ -929,7 +929,8 @@ bound in (ii).
 
 For the second bound in (ii), condition on the blocks. The removed
 overlap $q_j-\widehat q_j$ then has law $H_j+R_{d_I-H_j}$ with
-$H_j=|I\cap A_0\cap A_j|$. By \cref{lem:intersection},
+$H_j=|I\cap A_0\cap A_j|$. Averaging over the blocks, whose sizes are
+at most $K$, \cref{lem:intersection} gives
 $\E[(H_j)_\ell]\le(d_I(K/N)^2)^\ell$, so
 $\E[e^{H_j}]\le\exp((e-1)d_I(K/N)^2)$. Markov's inequality, the
 fair-sign tail and a union bound give
@@ -1042,8 +1043,9 @@ $\nu^{(m)}_+$ it is a strict fixed point with probability tending to
 one, and alternating the two along $m$ gives a probability with no
 limit.
 
-For a fixed law, $\nu_N\equiv\nu$, we expect a window of relative
-width $1/\log N$ in $c$. If
+For a fixed law, $\nu_N\equiv\nu$, with the block sizes of
+\cref{def:amplitude}, we expect a window of relative width $1/\log N$
+in $c$. If
 $x_N^2=2\log N-\log\log N-\log(4\pi)+2y$ for a fixed real $y$, then
 $N\bar\Phi(x_N)\to e^{-y}$. If, in addition, the failing sites are
 asymptotically Poisson, the target is a strict fixed point with
@@ -1061,6 +1063,27 @@ fixed point with probability tending to one whenever
 $r_N-\tfrac12\log\log N\to-\infty$, which includes $\alpha_N=\alpha$
 exactly. We expect it to have a strictly energy-lowering flip with
 probability tending to one whenever $r_N-\tfrac12\log\log N\to+\infty$.
+
+For a general sequence $\nu_N$, or the block sizes of
+\cref{rem:block-sizes}, we expect the same with $C_p(z)$ replaced by
+the finite-$N$ constant
+\[
+ C_{p,N}(z)=\E\bigl[(z_NB_N+G)^{2(p-1)}\bigr],\qquad
+ z_N=k_z/N^{3/4},\quad B_N=k/N^{3/4},
+\]
+where $k_z$ is the target's block size and $k$ that of an independent
+competitor, whose amplitude has law $\nu_N$. By
+\eqref{eq:overlap-law} the block intersection has mean exactly
+$z_NB_N\sqrt N$, and the other deviations of $\sigma_i^2$ from
+$C_{p,N}(z)L^2$, from the fluctuations of the intersections, the
+lengths and non-Gaussian moments of the fair sums, the sum over
+competitors and the lower-order terms of $W_p$, are polynomially
+small. So no rate is needed for $\nu_N\to\nu$. For the fixed law with the block sizes of
+\cref{def:amplitude}, $C_{p,N}(z)=C_p(z)+O(N^{-3/4})$; in general the
+limiting constant may be used when $C_{p,N}(z)-C_p(z)=o(1/\log N)$. In
+the counterexample above, $C_{p,N}(1)-C_p(1)$ is of order $1/m$, which
+exceeds $\log\log N/\log N$ when the $N_m$ grow fast enough.
+
 For the median, $y=-\log\log2$, the bracket is $0.709$ at $N=512$. That
 is close to the factor $\chi_N^2/(2\log N)=0.721$ of
 \cref{sec:simulation}, so the finite-size shift of the simulated
@@ -1078,7 +1101,7 @@ theorems give these;
 $N$ sites, which must handle the dependence carried by the shared
 weights and replace the test-site device, for instance by the
 Chen--Stein method;
-\item the variances, uniformly over sites, and the block sizes to
+\item the variances, uniformly over sites, as $C_{p,N}(z)L^2$ to
 relative precision $o(1/\log N)$.
 \end{enumerate}
 For the product mixtures of \cref{sec:cw}, the same boundary behaviour
@@ -1803,8 +1826,9 @@ $\mu$, the same $M$, and $\delta_N'$.
 
 \emph{Conditioning.} The index $\mu$ is a function of the latent means,
 so conditioning on them fixes $\mu$. Given the latent means, the
-patterns are independent, with independent coordinates of means
-$\eta_j$ and independent global signs. After the labels $0$ and $\mu$
+snapshots are independent, each with independent coordinates of mean
+$\eta_j$, and the global signs are independent fair signs, independent
+of the snapshots. After the labels $0$ and $\mu$
 are exchanged, this is the setting of \cref{lem:cw-fields}, with
 target $\xi^\mu$, competitors $\xi^j$ for $j\ne\mu$ and $\delta$ as
 above, and on $\mathcal G_N$ also $2\alpha C_p(B_{N,\mu})\ge1+\delta$.
