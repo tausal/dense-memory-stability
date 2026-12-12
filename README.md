@@ -16,9 +16,10 @@ whenever the manuscript changes.
 | `paper/Salihu-strict-fixed.pdf` | The manuscript, built from the source below. |
 | `paper/main.tex`, `paper/references.bib` | The manuscript source (amsart). |
 | `paper/simulation-supplement.zip` | The archive cited in the paper: scripts, CSV data and reproduction commands. |
-| `formal/simulate_threshold_reversal.py` | Exact integer one-spin costs for the iid, shuffled-block and moment-matched mixture laws (Figure 1). |
-| `formal/simulate_noisy_cue.py` | One synchronous pass from a corrupted cue (Figure 2). |
-| `formal/simulate_curie_weiss.py` | Exact sampling and stability of critical Curie–Weiss codebooks (Figure 3). |
+| `formal/simulate_threshold_reversal.py` | Exact integer one-spin costs for the iid, shuffled-block and moment-matched mixture laws (data for Figure 1). |
+| `formal/simulate_noisy_cue.py` | One synchronous pass from a corrupted cue (data for Figure 2). |
+| `formal/simulate_curie_weiss.py` | Exact sampling and stability of critical Curie–Weiss codebooks (data for Figure 3). |
+| `formal/replot_figures.py` | Draws Figures 1–3 of the paper from the recorded CSV files at N ≤ 512 and N = 1024; runs no simulation. |
 | `formal/gaussian_heuristic.py` | Gaussian approximation of the 50% crossings with the per-trial variance. |
 | `formal/simulate_stability.py` | Snapshot sampler and an earlier iid/shuffled-block comparison. |
 | `formal/N1024_preregistration.md`, `formal/predict_n1024.py` | The N = 1024 runs: predictions and pass/fail rules frozen in commit `caa4833` before the runs, and their scoring. |
@@ -61,6 +62,10 @@ The N = 1024 runs, preregistered in commit `caa4833`
     python predict_n1024.py score
 
 On one core they took about 7, 15 and 5 minutes.
+
+The figures in the paper, drawn from the recorded CSV files of both sets of runs:
+
+    python replot_figures.py
 
 ## Lean check
 

@@ -1731,10 +1731,10 @@ Curie--Weiss laws failed (\cref{sec:cw}).
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{covariance_reversal.pdf}
+\includegraphics[width=\textwidth]{paper_reversal.pdf}
 \caption{Empirical strict fixed-point probabilities for iid fair spins,
 the shuffled block, and the covariance-matched mixture
-$\mathcal L_2^{(2)}$ at $N=64,128,256,512$, against
+$\mathcal L_2^{(2)}$ at $N=64,\dots,1024$, against
 $c=N^2/(P\log N)$. The mixture combines $200$ fair-target and $200$
 large-block-target trials with the exact weights $1-\theta_{N,2}$ and
 $\theta_{N,2}$; the other curves use $200$ trials per size. Dotted
@@ -1751,8 +1751,8 @@ target, with nested competitor prefixes across loads within a trial.
 At $N=512$ the single-block estimates are $0.265$ at $c=10$ and $0.965$
 at $c=30$. At both loads all fair-target trials of the mixture are
 stable and all large-block-target trials are not, so the mixture value
-$0.753$ is exactly $1-\theta_{512,2}$. The reversal appears at all four
-sizes. At $N=1024$ (not plotted) the single-block estimates are $0.180$
+$0.753$ is exactly $1-\theta_{512,2}$. The reversal appears at all five
+sizes. At $N=1024$ the single-block estimates are $0.180$
 at $c=10$ and $0.985$ at $c=30$, and the mixture value is again exactly
 $1-\theta_{1024,2}=0.751$. The same experiment with $\mathcal L_2^{(4)}$,
 matched in $M_4$ (data in the supplement, not plotted), shows both
@@ -1817,9 +1817,9 @@ includes dependence across sites.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{noisy_cue.pdf}
+\includegraphics[width=\textwidth]{paper_noisy_cue.pdf}
 \caption{One synchronous pass from a cue with $\lfloor\rho N\rfloor$
-uniformly chosen spins flipped, $N=512$, for the laws of
+uniformly chosen spins flipped, $N=1024$, for the laws of
 \cref{fig:reversal}. Top: frequency of exact recovery (ties count as
 errors), with bands as in \cref{fig:reversal}. Bottom: mean fraction
 of wrong output bits on a symmetric log scale, linear below $10^{-4}$,
@@ -2379,12 +2379,12 @@ magnetization law, has typical-stability limit one by \cref{thm:sharp}.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{curie_weiss.pdf}
+\includegraphics[width=\textwidth]{paper_curie_weiss.pdf}
 \caption{Critical Curie--Weiss codebooks, $p=3$, $400$ trials per
 size. Left: empirical strict fixed-point probability of a typical
 target against $c=N^2/(P\log N)$, with pointwise $95\%$ Wilson bands,
 the limit of \cref{thm:intro-cw}, and the trial-variance approximation
-at $N=512$. Right: for each trial at $N=512$, the target's rescaled
+at $N=1024$. Right: for each trial at $N=1024$, the target's rescaled
 magnetization and the smallest grid value of $c$ from which the target
 is stable at every larger grid value, with $2C_3^{\mathrm{CW}}(z)$ and
 the same curve times $\chi_N^2/(2\log N)$.}
@@ -2392,8 +2392,8 @@ the same curve times $\chi_N^2/(2\log N)$.}
 \end{figure}
 
 \Cref{fig:cw} repeats the exact experiment of \cref{sec:simulation}
-for critical Curie--Weiss codebooks at $N=128,256,512$, and at
-$N=1024$ (not plotted). Snapshots are
+for critical Curie--Weiss codebooks at $N=128,256,512$ and
+$1024$. Snapshots are
 drawn exactly: the number $k$ of plus spins from its law, proportional
 to $\binom Nk e^{(2k-N)^2/(2N)}$, then a uniform set of $k$ sites.
 Unlike the block laws, the stability probability rises gradually over
@@ -2412,7 +2412,7 @@ fixed before the run.
 The right panel shows, per target, the smallest grid value of $c$
 from which the target stays stable; larger $c$ means smaller load. It
 follows $2C_3^{\mathrm{CW}}(z)$ up to roughly the factor
-$\chi_N^2/(2\log N)=0.72$. This
+$\chi_N^2/(2\log N)=0.74$. This
 is consistent with the mechanism of \cref{thm:cw}, in which the
 probability is the mass of the targets whose magnetization is below a
 load-dependent threshold. The sizes simulated do not test the limiting
@@ -2599,7 +2599,9 @@ computed in advance from the Gaussian approximations, and their
 pass/fail rules were published before the runs, in commit
 \texttt{caa4833} of the public repository
 (\texttt{formal/N1024\_preregistration.md}); the outputs and the scored
-outcome of every rule are in the same repository. The archive, the same
+outcome of every rule are in the same repository. The figures are drawn
+from the recorded files at $N\le512$ and $N=1024$ by
+\texttt{formal/replot\_figures.py}, which runs no simulation. The archive, the same
 files unpacked, the \LaTeX{} source and the Lean check are in the
 public repository \url{https://github.com/tausal/dense-memory-stability}.
 

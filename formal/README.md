@@ -12,6 +12,7 @@ The [simulation supplement](../paper/simulation-supplement.zip) includes the scr
 | One-pass recovery from a corrupted cue | [simulate_noisy_cue.py](simulate_noisy_cue.py) |
 | Critical Curie–Weiss codebooks | [simulate_curie_weiss.py](simulate_curie_weiss.py) |
 | Gaussian approximation and observed median crossings for the block laws | [gaussian_heuristic.py](gaussian_heuristic.py) |
+| Figures 1-3 of the manuscript, drawn from the recorded CSV files at N <= 512 and N = 1024 | [replot_figures.py](replot_figures.py) |
 | Preregistered N = 1024 runs: frozen predictions, pass/fail rules and scoring | [N1024_preregistration.md](N1024_preregistration.md), [predict_n1024.py](predict_n1024.py) |
 
 ## Lean algebra checks
