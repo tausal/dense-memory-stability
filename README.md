@@ -15,6 +15,7 @@ whenever the manuscript changes.
 |---|---|
 | `paper/Salihu-strict-fixed.pdf` | The manuscript, built from the source below. |
 | `paper/main.tex`, `paper/references.bib` | The manuscript source (amsart). |
+| `paper/sn-mathphys-num.bst` | The Springer Nature reference style used for the bibliography, unmodified from Springer's journal template (LaTeX Project Public License). |
 | `paper/simulation-supplement.zip` | The archive cited in the paper: scripts, CSV data and reproduction commands. |
 | `formal/simulate_threshold_reversal.py` | Exact integer one-spin costs for the iid, shuffled-block and moment-matched mixture laws (data for Figure 1). |
 | `formal/simulate_noisy_cue.py` | One synchronous pass from a corrupted cue (data for Figure 2). |

@@ -8,6 +8,9 @@
 \usepackage{array}
 \usepackage[section]{placeins}
 \usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+% sn-mathphys-num.bst expects this hook, which sn-jnl.cls defines as empty.
+\providecommand{\bibcommenthead}{}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage[capitalize,nameinlink]{cleveref}
 \graphicspath{{../formal/figures/}}
@@ -38,7 +41,10 @@
 \title[Strict fixed points in dense associative memory]{Strict fixed points in odd-degree dense associative memory:\\sharp thresholds and magnetized patterns}
 
 \author{Taulant Salihu}
+\thanks{Corresponding author: Taulant Salihu, \texttt{tsalihu0@gmail.com}.
+Independent researcher, Prishtina, Kosova.}
 \address{Independent researcher, Prishtina, Kosova}
+\email{tsalihu0@gmail.com}
 \renewcommand{\urladdrname}{{\itshape ORCID}}
 \urladdr{https://orcid.org/0009-0003-0949-8765}
 
@@ -236,12 +242,8 @@ A target of rescaled magnetization $z$ is stable when $c=1/\alpha$
 exceeds $2C_p(z)$, and the limit is the $\nu$-mass of the targets whose
 magnetization is small enough for the load. The competitors enter
 through the even moments of $\nu$ up to order $2(p-1)$, which fix
-$C_p$, and the target through the whole law $\nu$. The two roles differ
-because, given the target, the signal of every flip is fixed, while the
-noise at a site is a sum over the $P-1$ independent competitors; its
-variance is an average over them, which concentrates on a multiple of
-$C_p(z)$. The target's own magnetization is not averaged, so each
-target is stable or not according to its own $z$. Convergence in law
+$C_p$, and the target through the whole law $\nu$; \cref{sec:physics}
+explains the two roles. Convergence in law
 of the rescaled magnetization alone does not suffice
 (\cref{rem:rare-mass}). The most natural law in class~(b) needs no
 chosen block size.
@@ -363,6 +365,79 @@ the iid constants, converse included (\cref{cor:subcritical-blocks}),
 so $N^{3/4}$ is the smallest block size that the first-order threshold
 detects.
 \end{itemize}
+
+\subsection{Physical picture}\label{sec:physics}
+
+This subsection is heuristic; the statements it explains are proved in
+the sections cited. The proofs make rigorous a signal-to-noise
+argument. Flipping spin $i$ of the target $\xi^0$ costs a signal
+$S_p\sim2pN^{p-1}$ from $\xi^0$ itself, the same for every target and
+every site, against a crosstalk term $S_pZ_i$ from the other $P-1$
+patterns \eqref{eq:normalized-cost}. Because $p$ is odd, each
+competitor enters with its own fair global sign, so the crosstalk at a
+site is a sum of $P-1$ random signs whose amplitudes are close to
+$(\xi^0\cdot\xi^j/N)^{p-1}$. Strict stability asks that the crosstalk
+stay below the signal at all $N$ sites at once. The largest of $N$
+roughly Gaussian fields of variance $\sigma^2$ is about
+$\sigma\sqrt{2\log N}$, so the condition is $\sigma^2<1/(2\log N)$.
+This extreme-value condition is the source of the factor $\log N$ in
+every storage scale here, as in the scale $N/(2\log N)$ of the
+quadratic model \cite{McEliece1987}.
+
+The variance $\sigma^2$ involves two averages, and only one of them
+takes place. Write the rescaled overlap as
+$N^{-1/2}\,\xi^0\cdot\xi^j\approx\pm(zB_j+G_j)$, with $z$ the target's
+rescaled magnetization, $B_j$ the competitor's and $G_j$ a standard
+Gaussian fluctuation. Given the target, $\sigma^2$ is a sum over the
+$P-1$ independent competitors and concentrates on its conditional mean,
+about $C_p(z)/(c\log N)$, in which the competitors' magnetizations
+appear only through moments of $\nu$: with respect to them the noise
+is self-averaging. The target's own magnetization is not averaged. It
+stays fixed, and the target is stable exactly when its conditional
+noise is below the extreme-value level, $2C_p(z)<c$. The limit
+$\nu(\{z:2\alpha C_p(z)<1\})$ of \cref{thm:intro-general} is the
+fraction of targets for which this holds, a nonlinear functional of
+the whole law $\nu$. The ensemble-averaged noise, averaged over the
+target as well, is about $(P-1)M_{2(p-1)}$ for the exact flip rule. It
+enters only through Markov's inequality, as in the deterministic
+condition of \cref{prop:sufficient}, which requires loads below the
+scale $N^{p-1}/\log N$; on that scale it does not decide stability.
+Two laws with the same $M_{2(p-1)}$ have the same averaged noise but
+can distribute it differently over targets. In
+$\mathcal L_2^{(r)}$ the fair targets, for which $z=0$, see the iid
+noise level $C_p(0)=(2p-3)!!$ whatever the competitors are, and the
+large-block targets a much larger one; this is the mechanism of the
+reversal, and \cref{prop:odd-reversal} shows that it survives matching
+$M_{2(p-1)}$ exactly. The distinction parallels that between quenched
+and annealed averages, with the target's magnetization in the role of
+the quenched disorder.
+
+Spatial alignment decides how strongly a magnetization couples two
+patterns. The total spin of a pattern is its overlap with the uniform
+direction, which all patterns share, so two exchangeable patterns with
+total spins $zN^{3/4}$ and $BN^{3/4}$ overlap in mean by about
+$zB\,N^{1/2}$, the size of the fluctuations. At total spin of order
+$N^{3/4}$ the magnetization therefore changes the constant, $2C_p(z)$
+in place of $2(2p-3)!!$, but not the scale. The fixed-block law of
+\cref{sec:alignment} has the same magnetization law as the shuffled
+block law, which is obtained from it by permuting the sites of each
+pattern independently and uniformly, but its forced spins sit on the
+same $N^{3/4}$ sites in every pattern. The shared direction is then the
+indicator of the block, every pair of patterns overlaps by about
+$N^{3/4}$, far above the fluctuations, and each competitor's crosstalk
+amplitude grows from order $N^{-(p-1)/2}$ to order $N^{-(p-1)/4}$. The
+variance grows by the factor $N^{(p-1)/2}$, and the scale drops to
+$N^{(p-1)/2}/\log N$ (\cref{thm:fixed-block}). For odd $p$ this
+coherent overlap does not bias the field, because every competitor
+still enters with its own fair sign; it only amplifies the noise, and
+a crosstalk mean of the kind found for biased patterns
+\cite{Sakurai2026} does not arise. Single-pattern statistics, the law
+of the magnetization included, therefore do not fix the storage scale:
+what matters is whether the magnetized sites of different patterns
+coincide. Shuffling lowers $M_4$ from order $N^{-1}$ to order $N^{-2}$,
+and \cref{thm:scalar-limits} gives, for every even $r$, an
+exchangeable law with the same $M_r$ as the fixed-block law that is
+stable on the larger scale.
 
 \subsection{Scope and limitations}
 
@@ -586,6 +661,23 @@ $\rho$, $a$ & fraction of cue spins flipped, and $a=1-2\rho$
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{Organization}
+
+\Cref{sec:prelim} writes each one-spin cost as a signal plus a sum of
+independent fair signs, proves the conditional sign bound and the
+master lemma, gives the tensor identity behind shuffling
+(\cref{lem:projection}), and defines the block-amplitude laws.
+\Cref{sec:sharp} proves the weights lemma and with it the thresholds
+for iid and block-amplitude laws (\cref{thm:sharp}); it then treats
+smaller blocks, the behaviour at the threshold (\cref{conj:window}),
+loads above the critical window, whole-codebook stability and one pass
+from a corrupted cue. \Cref{sec:reversal} derives the reversal for
+every odd $p$ and compares the thresholds with simulations at
+$N\le1024$. \Cref{sec:cw} treats product mixtures, the fraction of
+stable patterns, whole-codebook failure and critical Curie--Weiss
+patterns, and \cref{sec:alignment} the fixed-block law and its lower
+storage scale. \Cref{sec:open} collects the open problems.
 
 %======================================================================
 \section{Setting and preliminaries}\label{sec:prelim}
@@ -1723,7 +1815,7 @@ theorems at $N\le1024$; no proof uses them. They show the orderings of
 \cref{thm:intro-reversal} at finite size. They do not estimate the
 limiting constants: at $N=1024$ the single-block and large-block-target
 transitions lie at $0.70$ and $0.67$ times $20$ and $182$, and the gap
-closes only slowly (see below and \cref{conj:window}). The
+closes only slowly (\cref{tab:crossings} and \cref{conj:window}). The
 runs at $N=1024$ were made last, after their predictions and pass/fail
 rules had been fixed and published (see Code and data). All rules for
 the block laws and the corrupted cue passed; one of the three for the
@@ -1772,9 +1864,20 @@ magnetization and the competitors' overlaps, and uses the exact site
 average of the squared integer weights of that trial as the common
 variance; it therefore includes finite-$N$ moments, the spread of the
 target magnetization and the fluctuation of the variance between
-trials. Interpolating linearly in $c$ between grid loads gives these
-$50\%$ crossings:
-\begin{center}
+trials. Interpolating linearly in $c$ between grid loads gives the
+$50\%$ crossings in \cref{tab:crossings}.
+\begin{table}[!htbp]
+\centering
+\caption{Median crossings for $p=3$: the value of $c=N^2/(P\log N)$ at
+which the probability that the target is a strict fixed point reaches
+$1/2$, by law and size $N$. \emph{Limiting variance} and \emph{trial
+variance} are the two Gaussian approximations described in the text;
+\emph{observed} is the crossing of the empirical frequency over $200$
+trials. All three are interpolated linearly in $c$ between grid loads.
+The large-block rows use the large-block-target trials of
+$\mathcal L_2^{(2)}$. The asymptotic thresholds are $6$, $20$ and
+$182$.}
+\label{tab:crossings}
 \begin{tabular}{lccccc}
 \toprule
 $N$ & $64$ & $128$ & $256$ & $512$ & $1024$\\
@@ -1790,7 +1893,7 @@ large-block target: limiting variance & $116$ & $122$ & $127$ & $131$ & $135$\\
 \quad observed & $51$ & $76$ & $99$ & $109$ & $122$\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 The observed $95\%$ intervals, here and in \cref{sec:cw}, are obtained
 by interpolating the pointwise $95\%$ Wilson bounds separately in the
 same way: the crossing of the upper bound gives the left end and that
@@ -2627,7 +2730,7 @@ calculations and references, and update the repository documentation.
 The author checked the
 results and takes full responsibility for the content.
 
-\bibliographystyle{amsplain}
+\bibliographystyle{sn-mathphys-num}
 \bibliography{references}
 
 \end{document}
