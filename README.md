@@ -21,6 +21,7 @@ whenever the manuscript changes.
 | `formal/simulate_curie_weiss.py` | Exact sampling and stability of critical Curie–Weiss codebooks (Figure 3). |
 | `formal/gaussian_heuristic.py` | Gaussian approximation of the 50% crossings with the per-trial variance. |
 | `formal/simulate_stability.py` | Snapshot sampler and an earlier iid/shuffled-block comparison. |
+| `formal/N1024_preregistration.md`, `formal/predict_n1024.py` | The N = 1024 runs: predictions and pass/fail rules frozen in commit `caa4833` before the runs, and their scoring. |
 | `formal/figures/` | Figures and the raw counts behind them. |
 | `formal/ShuffleVariance.lean`, `formal/lean-toolchain` | Lean 4 check of the orbit-variance identity behind the tensor projection lemma. |
 | `formal/README.md` | Overview of the simulation scripts and the Lean check. |
@@ -50,6 +51,16 @@ Python 3 with NumPy and Matplotlib. Run from `formal/`:
 
 Each run uses one core and finishes in minutes at the default sizes
 (N ≤ 512).
+
+The N = 1024 runs, preregistered in commit `caa4833`
+(`formal/N1024_preregistration.md`), and their scoring:
+
+    python simulate_threshold_reversal.py --moment 2 --sizes 1024 --trials 200 --seed 20261207 --output figures/covariance_reversal_1024
+    python simulate_noisy_cue.py --sizes 1024 --seed 20261208 --trials 200 --output figures/noisy_cue_1024
+    python simulate_curie_weiss.py --sizes 1024 --seed 20261210 --trials 400 --output figures/curie_weiss_1024
+    python predict_n1024.py score
+
+On one core they took about 7, 15 and 5 minutes.
 
 ## Lean check
 
