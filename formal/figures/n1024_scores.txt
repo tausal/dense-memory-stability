@@ -1,0 +1,42 @@
+# Output of: python formal/predict_n1024.py score
+# Runs: NumPy 2.4.6, Matplotlib 3.11.0, Python 3.11.0; frozen predictions in public commit caa4833 (2026-12-11 21:41 +01:00).
+
+block iid: observed 4.6, 95% interval [4.4, 4.7], trial-variance 4.5, limiting-variance 4.4
+block single_block: observed 14.0, 95% interval [13.2, 14.8], trial-variance 14.2, limiting-variance 14.8
+block mixture_fair_target: observed 4.4, 95% interval [4.2, 4.5], trial-variance 4.5, limiting-variance 4.4
+block mixture_large_target: observed 121.9, 95% interval [115.2, 128.4], trial-variance 129.8, limiting-variance 134.8
+block c=10: single block 0.180, mixture 0.7507, fair-target 200/200, large-block-target 0/200
+block c=30: single block 0.985, mixture 0.7507, fair-target 200/200, large-block-target 0/200
+PASS P1 iid: trial-variance crossing in the observed interval
+PASS P2 single block: trial-variance crossing in the observed interval
+PASS P3 large-block target: trial-variance crossing above the observed interval
+PASS P4a single block below the mixture at c=10, above at c=30
+PASS P4b fair targets >= 196/200 and large-block targets <= 4/200 at c=10 and c=30
+PASS S1 large-block observed / trial-variance >= 0.895
+PASS S2 observed below limiting-variance for single block and large-block target
+cue rho=0.1 iid: observed 11.2, 95% interval [10.6, 11.7], trial-variance 11.2
+cue rho=0.1 single_block: observed 24.7, 95% interval [23.5, 25.9], trial-variance 25.4
+cue rho=0.1 mixture_fair_target: observed 11.2, 95% interval [10.7, 11.6], trial-variance 11.1
+cue rho=0.1 mixture_large_target: observed 148.7, 95% interval [139.3, 158.5], trial-variance 152.9
+cue rho=0.2 iid: observed 35.3, 95% interval [34.2, 36.5], trial-variance 34.8
+cue rho=0.2 single_block: observed 55.4, 95% interval [52.5, 59.7], trial-variance 58.0
+cue rho=0.2 mixture_fair_target: observed 34.3, 95% interval [33.0, 35.7], trial-variance 34.7
+cue rho=0.2 mixture_large_target: observed 206.1, 95% interval [193.0, 219.7], trial-variance 213.4
+cue rho=0.3 iid: observed 173.4, 95% interval [164.0, 182.1], trial-variance 179.3
+cue rho=0.3 single_block: observed 208.9, 95% interval [199.5, 218.8], trial-variance 220.9
+cue rho=0.3 mixture_fair_target: observed 171.7, 95% interval [162.4, 180.0], trial-variance 176.5
+cue rho=0.3 mixture_large_target: observed 413.0, 95% interval [383.7, 443.4], trial-variance 448.4
+cue rho=0.1: lower ordering resolved at c = [10.0, 14.0, 20.0], upper ordering at c = [40.0, 57.0, 80.0, 113.0, 160.0, 226.0]
+cue rho=0.2: lower ordering resolved at c = [28.0, 40.0, 57.0], upper ordering at c = [113.0, 160.0, 226.0]
+cue rho=0.3: lower ordering resolved at c = [160.0], upper ordering at c = [320.0, 453.0, 640.0]
+PASS Q1 crossings ordered iid < single block < large-block target at rho = 0.1, 0.2, 0.3
+PASS Q2 both orderings resolved at rho = 0.1 and 0.2
+PASS Q3 upper ordering resolved at rho = 0.3
+PASS Q4 mixture has more wrong bits wherever some trial fails and either law recovers in >= 5% (rho > 0)
+PASS Q5 iid and single-block trial-variance crossings in the observed intervals at rho = 0.1
+PASS R1 lower ordering at rho = 0.3 resolved, as forecast
+cw: observed crossing 11.7, 95% interval [10.0, 13.4], trial-variance 13.5; max |observed - heuristic| 0.066; heuristic outside the pointwise band at 3 of 21 loads (reported, not a rule); observed minus limit on requested 6.5 <= c <= 130 from 0.052 to 0.169
+cw: run's own heuristic identical to the frozen one: True (max difference 0.00e+00)
+FAIL W1 trial-variance crossing in the observed interval
+PASS W2 max |observed - heuristic| over the grid <= 0.07
+PASS W3 observed stability above the limit at every requested 6.5 <= c <= 130

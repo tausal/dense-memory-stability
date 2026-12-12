@@ -1,0 +1,19 @@
+# Run log of the N = 1024 runs (local time, +01:00).
+# A first launch at 21:45:05 was stopped by hand after 27 s, before writing any output, because the venv launcher's child
+# interpreter was not at below-normal priority; it was relaunched unchanged at 21:45:44. Seeds are fixed, so the restart affects no result.
+
+## First launch (stopped)
+2026-12-11T21:45:05.4641842+01:00 environment: NumPy 2.4.6 Matplotlib 3.11.0 Python 3.11.0
+2026-12-11T21:45:05.4780244+01:00 start block : python formal/simulate_threshold_reversal.py --moment 2 --sizes 1024 --trials 200 --seed 20261207 --output formal/figures/covariance_reversal_1024
+2026-12-11T21:45:32.9875540+01:00 end block exit -1
+STOPPED after block failed
+
+## Relaunch
+2026-12-11T21:45:44.1061682+01:00 environment: NumPy 2.4.6 Matplotlib 3.11.0 Python 3.11.0
+2026-12-11T21:45:44.1124698+01:00 start block : python formal/simulate_threshold_reversal.py --moment 2 --sizes 1024 --trials 200 --seed 20261207 --output formal/figures/covariance_reversal_1024
+2026-12-11T21:52:24.8928155+01:00 end block exit 0
+2026-12-11T21:52:24.8928155+01:00 start cue : python formal/simulate_noisy_cue.py --sizes 1024 --seed 20261208 --trials 200 --output formal/figures/noisy_cue_1024
+2026-12-11T22:07:24.4751145+01:00 end cue exit 0
+2026-12-11T22:07:24.4751145+01:00 start cw : python formal/simulate_curie_weiss.py --sizes 1024 --seed 20261210 --trials 400 --output formal/figures/curie_weiss_1024
+2026-12-11T22:12:32.0614422+01:00 end cw exit 0
+2026-12-11T22:12:32.0647430+01:00 all three runs finished

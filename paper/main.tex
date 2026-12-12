@@ -374,10 +374,10 @@ whole codebook our sufficient and necessary constants differ by the
 factor $p$ when the largest amplitude occurs in growing numbers, and
 possibly by more otherwise (\cref{tab:constants}); the one-pattern and all-pattern
 sufficient conditions known for the induced-field update differ by the
-same factor (\cref{sec:prior}). The simulations, at $N\le512$, illustrate the
+same factor (\cref{sec:prior}). The simulations, at $N\le1024$, illustrate the
 theorems and are used in no proof. They do not test the limiting
-constants: at $N=512$ the observed fixed-point transitions of the
-block laws lie at $0.6$ to $0.7$ times them, and \cref{rem:boundary} suggests that
+constants: at $N=1024$ the observed fixed-point transitions of the
+block laws lie at $0.67$ and $0.70$ times them, and \cref{rem:boundary} suggests that
 the gap closes only like $\log\log N/\log N$. \Cref{sec:open} states
 each limitation as an open problem.
 
@@ -1700,10 +1700,14 @@ $\E B^4=(\E B^2)^2=1$, so $B^2=1$ and $\nu=\delta_1$.
 \subsection{Simulations at finite size}\label{sec:simulation}
 
 The simulations in this section and in \cref{sec:cw} illustrate the
-theorems at $N\le512$; no proof uses them. They show the orderings of
+theorems at $N\le1024$; no proof uses them. They show the orderings of
 \cref{thm:intro-reversal} at finite size. They do not estimate the
 limiting constants: the observed transitions lie well below them, and
-the gap closes only slowly (see below and \cref{rem:boundary}).
+the gap closes only slowly (see below and \cref{rem:boundary}). The
+runs at $N=1024$ were made last, after their predictions and pass/fail
+rules had been fixed and published (see Code and data). All rules for
+the block laws and the corrupted cue passed; one of the three for the
+Curie--Weiss laws failed (\cref{sec:cw}).
 
 \begin{figure}[!htbp]
 \centering
@@ -1728,9 +1732,11 @@ At $N=512$ the single-block estimates are $0.265$ at $c=10$ and $0.965$
 at $c=30$. At both loads all fair-target trials of the mixture are
 stable and all large-block-target trials are not, so the mixture value
 $0.753$ is exactly $1-\theta_{512,2}$. The reversal appears at all four
-sizes. The same experiment with $\mathcal L_2^{(4)}$, matched in $M_4$
-(data in the supplement, not plotted), shows both orderings at all four
-sizes; at $N=512$ the mixture estimates are $0.860$ at $c=10$ and
+sizes. At $N=1024$ (not plotted) the single-block estimates are $0.180$
+at $c=10$ and $0.985$ at $c=30$, and the mixture value is again exactly
+$1-\theta_{1024,2}=0.751$. The same experiment with $\mathcal L_2^{(4)}$,
+matched in $M_4$ (data in the supplement, not plotted), shows both
+orderings at $N=64,\dots,512$; at $N=512$ the mixture estimates are $0.860$ at $c=10$ and
 $0.863$ at $c=30$, against the same single-block estimates $0.265$ and
 $0.965$.
 
@@ -1740,8 +1746,8 @@ as independent. The first gives every $Z_i$ the limiting variance
 $C_3(z)/(c\log N)$, so the median crossing sits at
 $c=2C_3(z)\chi_N^2/(2\log N)$, with $\chi_N$ the median of the maximum
 of $N$ standard normals. The factor $\chi_N^2/(2\log N)$ is $0.635$,
-$0.670$, $0.698$ and $0.721$ at $N=64,\dots,512$, and only $0.844$ at
-$N=2^{20}$. The second keeps, in each sampled trial, the target's
+$0.670$, $0.698$, $0.721$ and $0.741$ at $N=64,\dots,1024$, and only
+$0.844$ at $N=2^{20}$. The second keeps, in each sampled trial, the target's
 magnetization and the competitors' overlaps, and uses the exact site
 average of the squared integer weights of that trial as the common
 variance; it therefore includes finite-$N$ moments, the spread of the
@@ -1749,25 +1755,31 @@ target magnetization and the fluctuation of the variance between
 trials. Interpolating linearly in $c$ between grid loads gives these
 $50\%$ crossings:
 \begin{center}
-\begin{tabular}{lcccc}
+\begin{tabular}{lccccc}
 \toprule
-$N$ & $64$ & $128$ & $256$ & $512$\\
+$N$ & $64$ & $128$ & $256$ & $512$ & $1024$\\
 \midrule
-iid: limiting variance & $3.8$ & $4.0$ & $4.2$ & $4.3$\\
-\quad trial variance & $3.9$ & $4.1$ & $4.3$ & $4.4$\\
-\quad observed & $3.6$ & $4.1$ & $4.5$ & $4.4$\\
-single block: limiting variance & $12.7$ & $13.4$ & $14.0$ & $14.4$\\
-\quad trial variance & $9.7$ & $11.8$ & $13.0$ & $13.6$\\
-\quad observed & $8.1$ & $11.2$ & $11.8$ & $13.4$\\
-large-block target: limiting variance & $116$ & $122$ & $127$ & $131$\\
-\quad trial variance & $73$ & $97$ & $112$ & $121$\\
-\quad observed & $51$ & $76$ & $99$ & $109$\\
+iid: limiting variance & $3.8$ & $4.0$ & $4.2$ & $4.3$ & $4.4$\\
+\quad trial variance & $3.9$ & $4.1$ & $4.3$ & $4.4$ & $4.5$\\
+\quad observed & $3.6$ & $4.1$ & $4.5$ & $4.4$ & $4.6$\\
+single block: limiting variance & $12.7$ & $13.4$ & $14.0$ & $14.4$ & $14.8$\\
+\quad trial variance & $9.7$ & $11.8$ & $13.0$ & $13.6$ & $14.2$\\
+\quad observed & $8.1$ & $11.2$ & $11.8$ & $13.4$ & $14.0$\\
+large-block target: limiting variance & $116$ & $122$ & $127$ & $131$ & $135$\\
+\quad trial variance & $73$ & $97$ & $112$ & $121$ & $130$\\
+\quad observed & $51$ & $76$ & $99$ & $109$ & $122$\\
 \bottomrule
 \end{tabular}
 \end{center}
 The iid crossings agree with both within the resolution of the grid
-and of $200$ trials. For the block strata the trial-variance
-approximation removes most of the gap at $N=512$. The remaining
+and of $200$ trials. At $N=512$ and $1024$ the trial-variance
+approximation removes four fifths and three quarters of the
+single-block gap, but only about two fifths of the large-block gap;
+the ratio of the observed to the trial-variance large-block crossing
+rises from $0.70$ at $N=64$ to $0.94$ at $N=1024$. At $N=1024$ the iid
+and single-block trial-variance crossings lie inside the observed
+$95\%$ intervals and the large-block one above it, as predicted before
+the run. The remaining
 discrepancy is largest where the number of competitors is smallest,
 about $19$ for the large-block stratum at $N=64$. Its sign and
 magnitude are not explained by the variance comparison. Neither
@@ -1788,16 +1800,19 @@ with the dashed line at the cue's fraction $\rho$. Dotted lines mark the asympto
 \end{figure}
 
 \Cref{fig:cue} repeats the comparison for one pass from a corrupted
-cue, with $200$ trials per stratum at $N=128,256,512$. At every
+cue, with $200$ trials per stratum at $N=128,256,512$ and $1024$. At every
 $\rho\in\{0.1,0.2,0.3\}$ and every size the $50\%$ crossings are
 ordered fair, single block, large block. At $N=512$ and $\rho=0.1$
 they are $10.7$, $23.2$ and $133$, against the asymptotic constants
 $14.6$, $35.4$ and $218$ and the trial-variance values $10.8$, $24.2$
-and $142$; the gaps grow with $\rho$, as the loads at the transitions
+and $142$; at $N=1024$ they are $11.2$, $24.7$ and $149$, against
+trial-variance values $11.2$, $25.4$ and $153$. The gaps grow with $\rho$, as the loads at the transitions
 fall. Both orderings are clear at $\rho=0.1$ and $0.2$. At $\rho=0.3$
-the fair and single-block transitions overlap at these sizes, and only
-the upper ordering is resolved. The mean fraction of wrong bits does
-not reverse: at $N=256$ and $512$, at every load where some trial
+the fair and single-block transitions overlap for $N\le512$, and at
+$N=512$ only the upper ordering is resolved; at $N=1024$ both are, the
+lower one at a single grid load ($c=160$), as the trial-variance
+approximation predicted before the run. The mean fraction of wrong bits does
+not reverse: at $N=256$, $512$ and $1024$, at every load where some trial
 fails and either law recovers exactly in at least $5\%$ of trials, the
 mixture has more wrong bits, because its large-block targets fail at
 many sites. The reversal concerns exact recovery, not the bit error
@@ -2268,14 +2283,23 @@ the same curve times $\chi_N^2/(2\log N)$.}
 \end{figure}
 
 \Cref{fig:cw} repeats the exact experiment of \cref{sec:simulation}
-for critical Curie--Weiss codebooks at $N=128,256,512$. Snapshots are
+for critical Curie--Weiss codebooks at $N=128,256,512$, and at
+$N=1024$ (not plotted). Snapshots are
 drawn exactly: the number $k$ of plus spins from its law, proportional
 to $\binom Nk e^{(2k-N)^2/(2N)}$, then a uniform set of $k$ sites.
 Unlike the block laws, the stability probability rises gradually over
-two decades of $c$, with no plateau. At $N=512$ it lies between $0.05$
-and $0.19$ above the limit of \cref{thm:intro-cw} for $6.5\le c\le130$,
-the direction of the finite-size shift seen for the block laws, and
-within $0.04$ of the trial-variance approximation at every grid load.
+two decades of $c$, with no plateau. For $6.5\le c\le130$ it lies
+between $0.05$ and $0.19$ above the limit of \cref{thm:intro-cw} at
+$N=512$, and between $0.05$ and $0.17$ at $N=1024$, the direction of
+the finite-size shift seen for the block laws. The trial-variance
+approximation is close but too low. Over the four sizes, the observed
+fraction exceeds it at $62$ of the $70$ grid loads where it lies
+between $0.01$ and $0.99$; the largest differences, all excesses, are
+$0.059$, $0.027$, $0.036$ and $0.066$ at $N=128,256,512,1024$. Its
+$50\%$ crossing lies inside the observed $95\%$ interval at $N=256$ and
+$512$ but just above it at $N=128$ ($10.9$ against $[8.1,10.7]$) and
+$N=1024$ ($13.5$ against $[10.0,13.4]$); at $N=1024$ this failed a rule
+fixed before the run.
 The right panel shows, per target, the smallest grid value of $c$
 from which the target stays stable; larger $c$ means smaller load. It
 follows $2C_3^{\mathrm{CW}}(z)$ up to roughly the factor
@@ -2441,7 +2465,10 @@ cancel (\cref{rem:evenp}).
 \item \emph{Finite size.} For the block laws the observed transitions
 lie below both Gaussian approximations of \cref{sec:simulation}, most
 where the number of competitors is smallest. The sign and magnitude of
-this discrepancy are not explained by the variance comparison.
+this discrepancy are not explained by the variance comparison. For
+the critical Curie--Weiss laws the trial-variance approximation
+underestimates the stability probability at most grid loads, at every
+size simulated (\cref{sec:cw}).
 \end{itemize}
 
 \section*{Code and data}
@@ -2456,7 +2483,13 @@ per stratum. A separate script computes the trial-variance
 approximation and the interpolated crossings from these files. The
 Curie--Weiss script, run with seed $20261210$ and $400$ trials per
 size, records each trial's target magnetization and stability at every
-load, and its own trial-variance approximation. The archive, the same
+load, and its own trial-variance approximation. The runs at $N=1024$
+use the same scripts, seeds and trial counts. Their predictions,
+computed in advance from the Gaussian approximations, and their
+pass/fail rules were published before the runs, in commit
+\texttt{caa4833} of the public repository
+(\texttt{formal/N1024\_preregistration.md}); the outputs and the scored
+outcome of every rule are in the same repository. The archive, the same
 files unpacked, the \LaTeX{} source and the Lean check are in the
 public repository \url{https://github.com/tausal/dense-memory-stability}.
 
