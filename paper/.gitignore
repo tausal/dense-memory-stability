@@ -1,5 +1,5 @@
 *.pdf
-!Salihu-equal-covariance.pdf
+!Salihu-strict-fixed.pdf
 *.aux
 *.log
 *.bbl

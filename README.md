@@ -4,7 +4,7 @@ Manuscript, simulation code, data and a Lean check for a study of strict
 one-spin stability of stored patterns in the dense associative memory
 E(s) = −Σ_μ (s·ξ^μ)^p, p odd, under the exact energy-flip rule.
 
-**Read the paper:** [paper/Salihu-equal-covariance.pdf](paper/Salihu-equal-covariance.pdf).
+**Read the paper:** [paper/Salihu-strict-fixed.pdf](paper/Salihu-strict-fixed.pdf).
 It is a preprint and has not been peer reviewed. The date on its first
 page is the date of the build; the PDF is rebuilt from `paper/main.tex`
 whenever the manuscript changes.
@@ -13,7 +13,7 @@ whenever the manuscript changes.
 
 | Path | What it is |
 |---|---|
-| `paper/Salihu-equal-covariance.pdf` | The manuscript, built from the source below. |
+| `paper/Salihu-strict-fixed.pdf` | The manuscript, built from the source below. |
 | `paper/main.tex`, `paper/references.bib` | The manuscript source (amsart). |
 | `paper/simulation-supplement.zip` | The archive cited in the paper: scripts, CSV data and reproduction commands. |
 | `formal/simulate_threshold_reversal.py` | Exact integer one-spin costs for the iid, shuffled-block and moment-matched mixture laws (Figure 1). |
