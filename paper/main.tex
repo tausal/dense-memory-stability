@@ -56,32 +56,35 @@ Independent researcher, Prishtina, Kosova.}
 \begin{document}
 
 \begin{abstract}
-We study strict one-spin stability of stored patterns in the dense
-associative memory with energy $E(s)=-\sum_\mu(s\cdot\xi^\mu)^p$ and
-odd degree $p\ge3$. For independent fair patterns at load
-$P\sim N^{p-1}/(c\log N)$, we prove the Krotov--Hopfield prediction for
-the exact energy-flip rule and establish a matching converse: a typical
-stored pattern is a strict fixed point with probability tending to one
-for $c>2(2p-3)!!$, and has a strictly energy-lowering one-spin flip
-with probability tending to one for $c<2(2p-3)!!$.
+We study strict one-spin stability of $P$ iid stored patterns in the
+dense associative memory with energy $E(s)=-\sum_\mu(s\cdot\xi^\mu)^p$
+and odd $p\ge3$. For iid fair spins at load $P\sim N^{p-1}/(c\log N)$
+we prove, for the exact energy-flip rule, the Krotov--Hopfield
+prediction and its converse: with probability tending to one, a typical
+pattern is a strict fixed point if $c>2(2p-3)!!$ and fails, having a
+strictly energy-lowering flip, if $c<2(2p-3)!!$.
 
-We then consider sign-symmetric patterns with total spin of order
-$N^{3/4}$. For two classes of coordinate-exchangeable laws,
-block-amplitude laws and product mixtures with a tail bound, we show
-that the fraction of stored patterns that are strict fixed points
-converges in probability to a limit determined by the limit law of the
-rescaled magnetization, provided that law has no atom at the threshold. Critical Curie--Weiss patterns have a continuous
-stability curve in place of a sharp threshold. We construct laws with
-identical covariance matrices whose stability ordering
-reverses as the load varies.
+We then take laws symmetrized by a fair global sign, with
+$|\sum_i\xi_i|$ of order $N^{3/4}$: block laws, setting a uniformly
+placed block of $\lfloor bN^{3/4}\rfloor$ spins to $+1$ with $b$
+random in a finite set, the rest fair; and product mixtures, with
+independent spins given a shared random mean $\eta$ satisfying
+$\Prob(N^{1/4}|\eta|>x)\le Ce^{-c'x^q}$, $q>3$. For both, the fraction
+of patterns that are strict fixed points converges in probability to
+$\nu(|z|<z_c)$, with $\nu$ the limit law of the rescaled magnetization
+and $z_c$ a load-dependent threshold, if $\nu(\{\pm z_c\})=0$. For
+critical Curie--Weiss patterns the limit is continuous in the load.
+Laws with identical covariance matrices can reverse their stability
+ordering as the load varies.
 
-For block-amplitude laws we also give a sufficient condition for all
-stored patterns to be strict fixed points simultaneously. For product
-mixtures whose limiting magnetization law has unbounded support,
-including critical Curie--Weiss patterns, some stored pattern fails at
-every load of order $N^{p-1}/\log N$. Finally, a block of
-$\lfloor N^{3/4}\rfloor$ sites set to $+1$ in every pattern lowers the
-typical-stability scale to $N^{(p-1)/2}/\log N$.
+For product
+mixtures with $\nu$ of unbounded support, critical Curie--Weiss
+patterns included, some pattern fails with probability tending to one
+whenever $P\log N/N^{p-1}$ stays between two positive constants.
+Finally, if all patterns set the same $\lfloor N^{3/4}\rfloor$ sites to
+$+1$, the typical-stability threshold at load
+$P\sim N^{(p-1)/2}/(c\log N)$ is $c=2$, with the same two-sided
+statement as for iid spins.
 \end{abstract}
 
 \maketitle
@@ -100,14 +103,17 @@ and retrieve by the exact energy-flip rule of Krotov and Hopfield
 \begin{equation}\label{eq:update}
 s_i\leftarrow\operatorname{sgn}\bigl(E(s^{i,-})-E(s^{i,+})\bigr),
 \end{equation}
-where $s^{i,\pm}$ is $s$ with $s_i$ set to $\pm1$. A stored pattern is a
+where $s^{i,\pm}$ is $s$ with $s_i$ set to $\pm1$, and
+$\operatorname{sgn}0=0$ throughout, so a tie $E(s^{i,-})=E(s^{i,+})$
+sets $s_i$ to $0$, which is not a spin value. A stored pattern is a
 \emph{strict fixed point} if every one-spin flip strictly increases the
-energy, equivalently if \eqref{eq:update} leaves it unchanged with no
-ties. This is a zero-noise notion. Apart from one synchronous pass
+energy, equivalently if applying \eqref{eq:update} at every site $i$
+returns $s_i$, so that no site ties at $0$. This is a zero-noise notion. Apart from one synchronous pass
 from a randomly corrupted cue (\cref{cor:cue}), we do not bound basins
 of attraction.
-The codebook is \emph{typically stable} if a uniformly chosen stored
-pattern is a strict fixed point with probability tending to one, and
+The codebook is \emph{typically stable} if, as $N\to\infty$, a
+uniformly chosen stored pattern is a strict fixed point with
+probability tending to one, and
 \emph{whole-codebook stable} if every stored pattern is. For iid fair
 patterns, Krotov and Hopfield assert from a signal-to-noise calculation
 that a stored pattern is stable at $P=N^{p-1}/(c_p\log N)$ for
@@ -119,11 +125,15 @@ $P\sim N^{p-1}/(c\log N)$ with $c<2(2p-3)!!$, a typical stored pattern
 has a strictly energy-lowering one-spin flip with probability tending
 to one. Demircigil, Heusel, L\"owe, Upgang and Vermet proved the
 sufficient direction for one specified pattern under an induced-field
-update \cite{Demircigil2017}; \cref{sec:prior} discusses this and other
-work.
+update \cite{Demircigil2017}. For the same rule as ours, Bao, Zhang and
+Mao estimate a one-step capacity at fixed failure probability between two
+multiples of $N^{p-1}$ \cite{BaoZhangMao2022}; by
+\cref{cor:above-window} a stored pattern fails with probability tending
+to one at every load of that order. \Cref{sec:prior} discusses this and
+other work.
 
 Our second result concerns magnetized patterns. We keep the pattern
-law sign-symmetric and give each pattern a total spin of order
+law globally sign-symmetric and give each pattern a total spin of order
 $N^{3/4}$. This scale is critical in two senses: it is the
 magnetization of the critical Curie--Weiss law, and it is the scale at
 which the mean target--competitor overlap is of the same order as its
@@ -160,8 +170,8 @@ conditions for the induced-field update (\cref{sec:prior}). For product
 mixtures whose magnetization law has unbounded support, such as the
 critical Curie--Weiss law, some stored pattern fails at every load of
 order $N^{p-1}/\log N$ (\cref{cor:cw-whole}), although for Curie--Weiss
-patterns and $p=3$ typical stability has a positive limit for every
-$c>6$. Closing the factor-$p$ gap for bounded amplitudes is left open
+patterns typical stability has a positive limit for every
+$c>2(2p-3)!!$. Closing the factor-$p$ gap for bounded amplitudes is left open
 (\cref{sec:open}).
 
 The threshold proofs share one reduction, isolated in two lemmas.
@@ -238,35 +248,64 @@ and the fraction of the $P$ stored patterns that are strict fixed
 points converges to the same limit in probability.
 \end{theorem}
 
-A target of rescaled magnetization $z$ is stable when $c=1/\alpha$
-exceeds $2C_p(z)$, and the limit is the $\nu$-mass of the targets whose
-magnetization is small enough for the load. The competitors enter
-through the even moments of $\nu$ up to order $2(p-1)$, which fix
+Here $z$ is the target's latent amplitude, $b$ in~(a) and
+$N^{1/4}\eta$ in~(b), not its realized total spin. In~(a) the total
+spin is $\lfloor bN^{3/4}\rfloor$ plus a sum of
+$N-\lfloor bN^{3/4}\rfloor$ fair signs, so it differs from $bN^{3/4}$
+by $O_{\Pr}(\sqrt N)$; in~(b) it differs from $N\eta$ by
+$O_{\Pr}(\sqrt N)$ given $\eta$. After rescaling by $N^{-3/4}$ both
+differences vanish, so $\nu$ is the limit law of the amplitude and of
+the rescaled magnetization alike. A target of latent amplitude $z$ is
+stable when $c=1/\alpha$ exceeds $2C_p(z)$, and the limit is the
+$\nu$-mass of the targets whose amplitude is small enough for the
+load. The competitors enter through the even moments of $\nu$ up to order $2(p-1)$, which fix
 $C_p$, and the target through the whole law $\nu$; \cref{sec:physics}
 explains the two roles. Convergence in law
 of the rescaled magnetization alone does not suffice
-(\cref{rem:rare-mass}). The most natural law in class~(b) needs no
-chosen block size.
+(\cref{rem:rare-mass}).
+
+Because $C_p$ is an even polynomial with nonnegative coefficients and
+$C_p(0)=(2p-3)!!$, the stable set $\{z:2\alpha C_p(z)<1\}$ is a
+symmetric interval, empty when $2\alpha(2p-3)!!\ge1$. If
+$\nu\ne\delta_0$, $C_p$ is strictly increasing in $|z|$, so
+$\{z:2\alpha C_p(z)=1\}$ has at most two points $\pm z_c$, and the
+hypothesis only excludes atoms of $\nu$ there; if $\nu=\delta_0$, then
+$C_p\equiv(2p-3)!!$ and the hypothesis is $2\alpha(2p-3)!!\ne1$, the
+case excluded in \cref{thm:intro-sharp}. Under the hypothesis a
+uniformly chosen pattern has a strictly energy-lowering flip with
+probability tending to $\nu(\{z:2\alpha C_p(z)>1\})$
+(\cref{cor:fraction}), so the two outcomes exhaust the limit; in
+particular, when $2\alpha(2p-3)!!\ge1$ the limit is zero and a typical
+pattern fails with probability tending to one. Loads off the critical
+scale are outside the theorem. For block-amplitude laws,
+\cref{rem:subcritical} gives typical stability when
+$P\log N/N^{p-1}\to0$, and \cref{cor:above-window} gives failure when
+$P\log N/N^{p-1}\to\infty$ with $P\le N^A$ for a fixed $A$.
+
+The most natural law in class~(b) needs no chosen block size.
 
 \begin{theorem}[Critical Curie--Weiss patterns]\label{thm:intro-cw}
-Let $p=3$, let the snapshots be iid draws from the critical
+Let $p\ge3$ be odd, let the snapshots be iid draws from the critical
 Curie--Weiss law $\Prob(u)\propto\exp((\sum_iu_i)^2/(2N))$ on
-$\{\pm1\}^N$, and let $P\sim N^2/(c\log N)$. Let $\lambda$ be the law
-with density proportional to $e^{-z^4/12}$ and
-$m_2=\int z^2\,d\lambda=\sqrt{12}\,\Gamma(3/4)/\Gamma(1/4)\approx1.171$.
-The probability that a uniformly chosen stored pattern is a strict
-fixed point tends to
+$\{\pm1\}^N$, and let $P\sim N^{p-1}/(c\log N)$. Let $\lambda$ be the
+law with density proportional to $e^{-z^4/12}$, and put
+$C_p^{\mathrm{CW}}(z)=\E[(zB+G)^{2(p-1)}]$ with $B\sim\lambda$ and $G$
+an independent standard normal. The probability that a uniformly chosen
+stored pattern is a strict fixed point tends to
 \[
- \lambda\bigl(\{z:6+12m_2z^2+6z^4<c\}\bigr).
+ \lambda\bigl(\{z:2C_p^{\mathrm{CW}}(z)<c\}\bigr).
 \]
-The limit vanishes for $c\le6$, is continuous and strictly increasing
-for $c>6$, and tends to one as $c\to\infty$.
+The limit vanishes for $c\le2(2p-3)!!$, is continuous and strictly
+increasing for $c>2(2p-3)!!$, and tends to one as $c\to\infty$. For
+$p=3$, $2C_3^{\mathrm{CW}}(z)=6+12m_2z^2+6z^4$ with
+$m_2=\int z^2\,d\lambda=\sqrt{12}\,\Gamma(3/4)/\Gamma(1/4)\approx1.171$,
+and the threshold is $c=6$.
 \end{theorem}
 
 The law $\lambda$ is the limit of $N^{-3/4}\sum_iu_i$
 \cite{EllisNewman1978}, and the critical Curie--Weiss law is a product
-mixture with $\nu=\lambda$, so \cref{thm:intro-cw} is the case $p=3$ of
-\cref{thm:intro-general}(b), with $2C_3(z)=6+12m_2z^2+6z^4$. Its
+mixture with $\nu=\lambda$, so \cref{thm:intro-cw} is the case
+$\nu=\lambda$ of \cref{thm:intro-general}(b), for every odd $p$. Its
 magnetization has order $N^{3/4}$ because the law is critical, not by
 construction.
 
@@ -339,7 +378,8 @@ critical Curie--Weiss & continuous, positive exactly for $c>6$ & every $c$ & no 
 \Cref{thm:intro-sharp} and case~(a) of \cref{thm:intro-general} are
 \cref{thm:sharp}, case~(b) is \cref{thm:mixture}, the statement on the
 fraction is \cref{cor:fraction}, and
-\cref{thm:intro-cw} is the case $p=3$ of \cref{thm:cw}.
+\cref{thm:intro-cw} is \cref{thm:cw} with $c=1/\alpha$, together with
+the remarks after it.
 \Cref{thm:intro-reversal} is derived from \cref{thm:sharp} in
 \cref{sec:reversal}, where \cref{prop:odd-reversal} extends it to
 every odd $p$. Further results use the same estimates; the constants
@@ -415,7 +455,7 @@ the quenched disorder.
 Spatial alignment decides how strongly a magnetization couples two
 patterns. The total spin of a pattern is its overlap with the uniform
 direction, which all patterns share, so two exchangeable patterns with
-total spins $zN^{3/4}$ and $BN^{3/4}$ overlap in mean by about
+total spins about $zN^{3/4}$ and $BN^{3/4}$ overlap in mean by about
 $zB\,N^{1/2}$, the size of the fluctuations. At total spin of order
 $N^{3/4}$ the magnetization therefore changes the constant, $2C_p(z)$
 in place of $2(2p-3)!!$, but not the scale. The fixed-block law of
@@ -468,8 +508,8 @@ gives the details.
 \begin{table}[!htbp]
 \centering
 \caption{Results closest to ours. \emph{Update}: the exact energy-flip
-rule \eqref{eq:update}, the induced-field update, or the
-energy-difference update; \emph{proof} marks rigorous results.
+rule \eqref{eq:update} or the induced-field update; \emph{proof} marks
+rigorous results.
 \emph{All} refers to every stored pattern being a fixed point.
 Constants refer to $P\sim N^{p-1}/(c\log N)$; a prefactor is $1/c$.}
 \label{tab:literature}
@@ -492,9 +532,11 @@ for $c>2p(2p-3)!!$\\\addlinespace[2pt]
 Upgang \cite{Upgang2020} & Curie--Weiss, $\beta<1$ & induced field;
 proof & specified pattern for $c>2(2p-3)!!(1-\beta)^{-(p-1)}$, all for
 $p$ times this; corrupted cues\\\addlinespace[2pt]
-Bao--Zhang--Mao \cite{BaoZhangMao2022} & random & energy difference;
-proof & lower and upper capacity bounds for one-step convergence within
-a Hamming radius; for $p=3$ the upper bound is $N^2/6$\\\addlinespace[2pt]
+Bao--Zhang--Mao \cite{BaoZhangMao2022} & random & exact flip;
+Gaussian approximation &
+one-step capacity at failure probability $\varepsilon$ per pattern;
+for $p=3$ and no probe noise, bounds $N^2/(-3\log(2\pi\varepsilon^2))$
+and $N^2/6$ (see \cref{sec:prior})\\\addlinespace[2pt]
 De Marzo--Iannelli \cite{DeMarzoIannelli2023} & correlated Ising &
 induced field; signal-to-noise & criterion, Eq.~(6), with an ensemble
 aligned-field variance\\\addlinespace[2pt]
@@ -538,13 +580,37 @@ exact flip rule without proof (their Theorem~1.1)
 bound over targets in their polynomial proof gives $c_p>2p(2p-3)!!$
 for the induced-field rule, so the factor $p$ between the one-pattern
 and all-pattern constants is already present there. Bao, Zhang and
-Mao study the energy-difference update with convergence in one step
-from probes within a given Hamming radius of a stored pattern, radius
-zero included, and give the capacity bounds of \cref{tab:literature}
-(their Theorem~1) \cite{BaoZhangMao2022}. The converse in \cref{thm:sharp} locates the
-instability on a finer scale: for $p=3$ a typical stored pattern
-already has a strictly energy-lowering flip at $P\sim N^2/(c\log N)$
-for every fixed $c<6$.
+Mao use the same rule: their update
+$T_i(\sigma)=\operatorname{sgn}(H_{i-}(\sigma)-H_{i+}(\sigma))$, with
+$H_{i\pm}(\sigma)=E(\sigma^{i,\pm})$, is \eqref{eq:update}
+\cite{BaoZhangMao2022}. Their capacity requires that one step from a
+probe $\bar\xi^\mu$, the stored pattern $\xi^\mu$ with each spin
+flipped independently with probability $\delta$, $\delta=0$ included,
+fail with probability below $\varepsilon$, where failure is the event
+$\{\exists i:T_i(\bar\xi^\mu)\ne\xi^\mu_i\}$ (their Section~2.2). At
+$\delta=0$ their Theorem~1, Eq.~(10), bounds this capacity between
+$N^{p-1}/(-\log(2\pi\varepsilon^2)\,(2p-3)!!)$, for
+$\varepsilon<1/\sqrt{2\pi e^2}$, and $N^{p-1}/(2(2p-3)!!)$; for
+$\delta>0$ both bounds carry the factor $(1-2\delta)^{2(p-1)}$. At
+$\delta=0$, one step from a stored pattern returns it exactly when the
+pattern is a strict fixed point, up to ties, and our converses produce
+a strictly energy-lowering flip, so they apply under any convention for
+$\operatorname{sgn}0$. For fixed $\varepsilon$ both bounds are of order
+$N^{p-1}$. By \cref{thm:sharp} a stored pattern already fails with
+probability tending to one at $P\sim N^{p-1}/(c\log N)$ for every
+$c<2(2p-3)!!$, and by \cref{cor:above-window} at every $P\le N^A$ with
+$P\log N/N^{p-1}\to\infty$, which includes the load of the lower
+bound. For large $N$ the lower bound therefore does not hold, and the
+upper bound exceeds the threshold $N^{p-1}/(2(2p-3)!!\log N)$ by the
+factor $\log N$. Their Eq.~(19) identifies the probability of the
+failure event, a union of $N$ site events, with the Gaussian
+approximation of the probability that one site fails, and their
+Eqs.~(20)--(28) derive the bounds from that single-site probability.
+The lower bound coincides with the condition that the single-site
+estimate $e^{-x^2/2}/\sqrt{2\pi}$ be at most $\varepsilon$, where
+$x^2=N^{p-1}/(P(2p-3)!!)$ is the inverse of the variance $\sigma^2$ of
+\cref{sec:physics} for an iid fair target; requiring stability at all
+$N$ sites at once is what produces the factor $\log N$.
 McEliece, Posner, Rodemich and Venkatesh separate most-pattern from
 all-pattern recovery in the quadratic model \cite{McEliece1987}, and
 Bovier proves a sharp converse there \cite{Bovier1999}. Gardner and
@@ -685,7 +751,11 @@ storage scale. \Cref{sec:open} collects the open problems.
 
 \subsection{Flip costs}
 
-Fix an odd integer $p\ge3$. The snapshots $u^0,\dots,u^{P-1}$ are iid
+Fix an odd integer $p\ge3$. Throughout, $N\to\infty$ with
+$P=P_N\ge1$, and every limit, every $o$, $O$, $o_{\Pr}$, $O_{\Pr}$,
+every $a_N\asymp b_N$ (meaning $c\le a_N/b_N\le C$ for constants
+$0<c\le C$), and every statement made with probability tending to one refers to
+$N\to\infty$. The snapshots $u^0,\dots,u^{P-1}$ are iid
 draws from a law on $\{\pm1\}^N$, the global signs $g_0,\dots,g_{P-1}$
 are iid fair and independent of them, and $\xi^j=g_ju^j$. By
 exchangeability of the patterns, typical stability is the stability of
@@ -715,8 +785,11 @@ a_{ji}=x_{ji}\,w_p(q_j-x_{ji}),
 \end{equation}
 and we put $\sigma_i^2=\sum_ja_{ji}^2$. The target is a strict fixed
 point if and only if $1+Z_i>0$ for every $i$, and has a strictly
-energy-lowering flip if $Z_i<-1$ for some $i$. Every weight lies in
-$(0,1]$, and there is a constant $C_{w,p}$ with
+energy-lowering flip if $Z_i<-1$ for some $i$. Since
+$q_j-x_{ji}=\sum_{k\ne i}t_ku^j_k$ has modulus at most $N-1$, and
+$W_p\ge W_p(0)=2$ increases in $|y|$, every weight
+$|a_{ji}|=w_p(q_j-x_{ji})$ lies in $(0,1]$; and there is a constant
+$C_{w,p}$ with
 \begin{equation}\label{eq:max-variance}
 \max_i\sigma_i^2\le\frac{C_{w,p}}{N^{2(p-1)}}\sum_{j=1}^{P-1}\bigl(1+|q_j|^{2(p-1)}\bigr).
 \end{equation}
@@ -798,7 +871,7 @@ $\sigma_i^2=\sum_ja_{ji}^2$.
 \begin{enumerate}
 \item \emph{Stability.} Suppose that, with probability tending to one,
 $\min_is_i\ge s$ and $\max_i\sigma_i^2\le\tau/\log N$ for a constant
-$\tau<s^2/2$. Then $s_i+Z_i>0$ for every $i$ with probability tending
+$\tau\in(0,s^2/2)$. Then $s_i+Z_i>0$ for every $i$ with probability tending
 to one.
 \item \emph{Failure.} Let $h_N>0$ be deterministic, $I$ a
 deterministic set of sites, $\mathcal A$ a $\sigma$-field, and $Y_i$,
@@ -876,7 +949,8 @@ directly; \cref{thm:fixed-block} does this with a local limit theorem.
 
 \subsection{Moment tensors and shuffling}
 
-Expanding the overlap gives
+For independent patterns $\xi,\xi'$ with the same law, expanding
+$(\xi\cdot\xi')^r$ gives
 \begin{equation}\label{eq:tensor-moment}
 M_r=N^{-r}\|T_r\|_F^2,\qquad T_r=\E[\xi^{\otimes r}].
 \end{equation}
@@ -916,11 +990,12 @@ of \eqref{eq:orbit-variance} over the integers \cite{Lean4}.
 
 \begin{definition}\label{def:amplitude}
 Fix a finite set $\mathcal B\subset[0,\infty)$ of \emph{amplitudes}
-and probabilities $\nu_N$ on $\mathcal B$ converging to a law $\nu$.
+and probabilities $\nu_N$ on $\mathcal B$ converging to a law $\nu$,
+put $k_b=\lfloor bN^{3/4}\rfloor$, and take $N\ge(2\max\mathcal B)^4$,
+so that $k_b\le N/2$ for every $b\in\mathcal B$.
 A snapshot of the \emph{block-amplitude law} draws $B\sim\nu_N$ and,
-given $B=b$, sets a uniformly random set $A$ of
-$k_b=\lfloor bN^{3/4}\rfloor$ sites to $+1$ and the other spins
-independently and fairly. Each pattern carries a fair global sign, and
+given $B=b$, sets a uniformly random set $A$ of $k_b$ sites to $+1$
+and the other spins independently and fairly. Each pattern carries a fair global sign, and
 the signs are independent of each other and of the amplitudes, block
 positions and snapshot spins.
 \end{definition}
@@ -928,7 +1003,7 @@ positions and snapshot spins.
 Iid fair spins are $\nu_N\equiv\delta_0$ and the shuffled block law is
 $\nu_N\equiv\delta_1$. Every block-amplitude law is
 coordinate-exchangeable, and every pattern has probability at most
-$2^{-(N-K)}$ with $K=\max_bk_b$.
+$2^{-(N-K)}\le2^{-N/2}$ with $K=\max_bk_b$.
 
 \begin{lemma}[Intersection moments]\label{lem:intersection}
 Let $I\subseteq\{1,\dots,N\}$ be fixed with $|I|=m$, and let $A,A'$ be
@@ -1564,9 +1639,9 @@ $P\log N/N^{p-1}\to\alpha\in(0,\infty)$, fix $\rho\in[0,1/2)$ and put $a=1-2\rho
 is $\xi^0$ with a uniformly random set $D$ of $\lfloor\rho N\rfloor$
 spins flipped, $D$ independent of the codebook and its latent
 variables, and \eqref{eq:update}
-is applied once at every site of $\sigma$, synchronously, with
-$\operatorname{sgn}0=0$; a site with $E(\sigma^{i,-})=E(\sigma^{i,+})$
-therefore counts as an error. Conditional
+is applied once at every site of $\sigma$, synchronously; since
+$\operatorname{sgn}0=0$, a site with $E(\sigma^{i,-})=E(\sigma^{i,+})$
+counts as an error. Conditional
 on a target amplitude $z$ with $\nu_N(z)>0$ for all large $N$, the
 output equals $\xi^0$ with probability tending to one if
 $2\alpha C_p(az)<a^{2(p-1)}$, and differs from $\xi^0$ with
@@ -1873,7 +1948,11 @@ which the probability that the target is a strict fixed point reaches
 $1/2$, by law and size $N$. \emph{Limiting variance} and \emph{trial
 variance} are the two Gaussian approximations described in the text;
 \emph{observed} is the crossing of the empirical frequency over $200$
-trials. All three are interpolated linearly in $c$ between grid loads.
+trials. Grid loads are $P=\mathrm{round}(N^2/(c\log N))$ at nominal
+$c\in\{2.5,\allowbreak 3.5,\allowbreak 5,\allowbreak 6,\allowbreak 8,\allowbreak 10,\allowbreak 12.5,\allowbreak 15,\allowbreak 20,\allowbreak 25,\allowbreak
+30,\allowbreak 40,\allowbreak 55,\allowbreak 75,\allowbreak 105.3,\allowbreak 140,\allowbreak 180,\allowbreak 182,\allowbreak 220,\allowbreak 260\}$, and all three crossings are interpolated linearly in the
+realized $c$, which the supplement records; near the large-block
+crossings the grid spacing is $15$ to $35$.
 The large-block rows use the large-block-target trials of
 $\mathcal L_2^{(2)}$. The asymptotic thresholds are $6$, $20$ and
 $182$.}
@@ -1913,10 +1992,16 @@ and single-block trial-variance crossings lie inside the observed
 $95\%$ intervals and the large-block one above it, as predicted before
 the run. The remaining
 discrepancy is largest where the number of competitors is smallest,
-about $19$ for the large-block stratum at $N=64$. Its sign and
-magnitude are not explained by the variance comparison. Neither
-approximation
-includes dependence across sites.
+about $19$ for the large-block stratum at $N=64$. There about four
+large-block competitors carry most of the variance of each $Z_i$, so
+$Z_i$ is nearly a sum of a few bounded terms: its tails are lighter
+than those of the Gaussian with the same variance, and
+$|Z_i|\le\sum_j|a_{ji}|$, which at the crossing is not much larger than
+the deviation that failure requires. The sites also share the signs
+$g_0g_j$ and, through the blocks, most of the dominant terms, so their
+costs are positively correlated and their minimum is less extreme than
+that of $N$ independent sites. Both effects make the target more stable
+than either approximation predicts.
 
 \begin{figure}[!htbp]
 \centering
@@ -2358,12 +2443,17 @@ give continuity in $\alpha$, and $C_p^{\mathrm{CW}}\ge(2p-3)!!$ makes the
 limit vanish when $2\alpha(2p-3)!!\ge1$.
 \end{proof}
 
-For $p=3$, $C_3^{\mathrm{CW}}(z)=3+6z^2\E[B^2]+3z^4$, using $\E[B^4]=3$
-from integration by parts in the quartic density. This gives
-\cref{thm:intro-cw}, with $m_2=\E[B^2]$; the limit is strictly
-increasing for $c>6$ because $\lambda$ has a positive density and the
-sets $\{z:2C_3^{\mathrm{CW}}(z)<c\}$ are intervals that grow strictly
-with $c$. The limit is about $0.30$ at $c=10$, $0.51$ at $c=20$, where
+For every odd $p$, $C_p^{\mathrm{CW}}$ is an even polynomial with
+nonnegative coefficients, strictly increasing and unbounded in $|z|$
+because $\lambda\ne\delta_0$, with $C_p^{\mathrm{CW}}(0)=(2p-3)!!$. With
+$c=1/\alpha$, the sets $\{z:2C_p^{\mathrm{CW}}(z)<c\}$ are therefore
+intervals that are empty for $c\le2(2p-3)!!$ and grow strictly and
+continuously to $\mathbb R$ as $c$ increases; since $\lambda$ has a
+positive density, the limit is strictly increasing for $c>2(2p-3)!!$
+and tends to one as $c\to\infty$. For $p=3$,
+$C_3^{\mathrm{CW}}(z)=3+6z^2\E[B^2]+3z^4$, using $\E[B^4]=3$ from
+integration by parts in the quartic density, which gives the formula
+in \cref{thm:intro-cw} with $m_2=\E[B^2]$. The limit is about $0.30$ at $c=10$, $0.51$ at $c=20$, where
 the shuffled block law switches, and $0.79$ at $c=60$.
 
 On the critical scale the two notions of stability thus separate
@@ -2408,7 +2498,9 @@ are independent with mean $\eta$, so this entry is
 $\E\eta^2=N^{-1/2}\E B_N^2>0$; a block of size $k$ gives
 $k(k-1)/(N(N-1))$, as in \cref{sec:reversal}. Let $k_N$ be the largest
 $k$ with $k(k-1)\le N(N-1)\E\eta^2$; a unique $w_N\in[0,1)$ then
-matches the entry. Since $\E B_N^2\to m_2$, $k_N^2\sim m_2N^{3/2}$.
+matches the entry. Since the Curie--Weiss law satisfies
+\eqref{eq:mixture-tail}, $\E B_N^2\to m_2$ as noted after it, so
+$k_N^2\sim m_2N^{3/2}$.
 
 Both block sizes are $(\sqrt{m_2}+o(1))N^{3/4}$, the size is drawn
 independently of everything else, and given its size the block is
@@ -2575,7 +2667,7 @@ $\max_{i>k}|Z_i-Y_i|\le L/\log N$ with high probability.
 Set $\varrho_N=(1+3L/\log N)/L$. For $\gamma>1/2$, $\varrho_N=O(\sqrt{\log
 N})$ and $n\gtrsim N^{(p-1)/2}/\log N$. Stirling's formula, uniformly
 for lattice points $s/\sqrt n=O(\sqrt{\log N})$, gives
-$\Prob(R_n=s)\asymp n^{-1/2}\exp[-s^2/(2n)]$, since
+$\Prob(R_n=s)=(1+o(1))\sqrt{2/(\pi n)}\exp[-s^2/(2n)]$, since
 $s^4/n^3=O(\log^2N/n)=o(1)$. Summing over the order-$\sqrt n$ points
 with $-s/\sqrt n\in[\varrho_N,\varrho_N+1]$ bounds the lower tail below by
 a constant times $\exp[-(\varrho_N+1)^2/2]$, which is at least
@@ -2665,8 +2757,9 @@ the limit $\nu(\{z:2\alpha C_p(z)<1\})$ for block laws and for product
 mixtures with a tail bound, and \cref{rem:rare-mass} shows that
 convergence in law of the rescaled magnetization alone does not
 suffice. Every coordinate-exchangeable law is a mixture, over its total
-spin, of uniform laws with a fixed total spin. Whether a tail bound on
-the rescaled magnetization gives the same limit for all such laws is
+spin, of uniform laws with a fixed total spin. Whether a tail bound of
+the form \eqref{eq:mixture-tail} for $N^{-3/4}\sum_iu_i$ gives the
+same limit for all such laws is
 open, as is the scale for shuffled blocks of size $N^a$ with
 $a>3/4$; for $a<3/4$, \cref{cor:subcritical-blocks} gives the iid
 constants.
@@ -2677,8 +2770,9 @@ are not treated, nor a lower bound for the fraction of wrong bits.
 cancel (\cref{rem:evenp}).
 \item \emph{Finite size.} For the block laws the observed transitions
 lie below both Gaussian approximations of \cref{sec:simulation}, most
-where the number of competitors is smallest. The sign and magnitude of
-this discrepancy are not explained by the variance comparison. For
+where the number of competitors is smallest. \Cref{sec:simulation} attributes this heuristically to tails
+lighter than Gaussian and to positive dependence between sites; a
+quantitative account is open. For
 the critical Curie--Weiss laws the trial-variance approximation
 underestimates the stability probability at most grid loads, at every
 size simulated (\cref{sec:cw}).
